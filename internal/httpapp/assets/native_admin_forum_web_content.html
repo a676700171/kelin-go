@@ -1,0 +1,59 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>{{.Title}}</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link href="/NetCSS/style.css" rel="stylesheet" type="text/css" />
+<style type="text/css" id="native-admin-forum-web-content-style">{{.Style}}</style></head>
+<body><form id="form1" method="post" action="{{.Action}}" enctype="application/x-www-form-urlencoded" accept-charset="utf-8" data-query-token="{{.QueryToken}}">
+<table{{if not .Global}} height="100%"{{end}} cellspacing="0" cellpadding="0" width="100%" border="0"><tbody><tr><td colspan="4">
+<table width="100%" border="0" cellpadding="0" cellspacing="0"><tbody><tr><td width="12"><img src="/NetImages/main_title_01.gif" width="12" height="24" alt="" /></td><td width="100%" background="/NetImages/main_title_02.gif"><table width="100%" border="0" align="center" cellpadding="0" cellspacing="0"><tbody><tr><td width="2%"><div align="center"><img src="/NetImages/i08.gif" width="16" height="16" alt="" /></div></td><td width="98%" height="24" valign="middle">{{.Heading}}
+{{if not .Global}}&nbsp;&nbsp;&nbsp;&nbsp;<a data-pending="cache-update" title="{{text "notwired"}}"><font color="red"><b>{{text "cache"}}{{if .Cache.Enabled}}{{text "cacheopen"}}{{else}}{{text "cacheclosed"}}{{end}}&#12305;</b></font></a>{{end}}
+</td></tr></tbody></table></td><td width="13"><img src="/NetImages/main_title_03.gif" width="13" height="24" alt="" /></td></tr></tbody></table>
+</td></tr><tr><td valign="top" align="left"{{if not .Global}} style="width:100%"{{end}}><div class="txt4">{{if not .Global}}<font face="&#23435;&#20307;">{{end}}
+<table id="Table1" width="100%" class="TABLE6"><tbody><tr><td colspan="4">
+<table id="tblManageRanks" class="tableBorder" cellspacing="1" cellpadding="3" border="0" height="100%" width="100%"><tbody><tr><td class="column" colspan="4">
+{{if .Global}}{{text "query"}}{{else}}<a style="cursor:hand" data-navigation="{{.ContentURL}}" data-navigation-input="TextBox4">{{text "contentmanage"}}</a>&nbsp; <a style="cursor:hand"{{if .ReplyURL}} data-navigation="{{.ReplyURL}}" data-navigation-input="TextBox4"{{else}} data-pending="reply-management" title="{{text "notwired"}}"{{end}}>{{text "replymanage"}}</a>&nbsp; <a style="cursor:hand" data-pending="recycle-management" title="{{text "notwired"}}">{{text "recyclemanage"}}</a>&nbsp;&nbsp;{{end}}
+</td></tr><tr><td class="fh" colspan="{{if .Global}}2{{else}}4{{end}}"{{if .Global}} style="width:100%"{{end}}>
+<label for="DropDownList1">{{text "check"}}</label><select id="DropDownList1" name="DropDownList1">
+<option value="{{if not .Global}} {{end}}"{{if or (eq .Controls.Check "") (eq .Controls.Check " ")}} selected="selected"{{end}}>{{text "unselected"}}</option><option value="0"{{if eq .Controls.Check "0"}} selected="selected"{{end}}>{{text "checked"}}</option><option value="1"{{if eq .Controls.Check "1"}} selected="selected"{{end}}>{{text "unchecked"}}</option>{{if not .Global}}<option value="2"{{if eq .Controls.Check "2"}} selected="selected"{{end}}>{{text "recycled"}}</option>{{end}}
+</select>{{if .Global}}<label for="TextBox3">{{text "site"}}&#65306;</label><input type="text" id="TextBox3" name="TextBox3" style="width:64px" value="{{.Controls.SiteID}}" />{{end}}
+<label for="{{.ClassInput}}">{{text "class"}}&#65306;</label><input type="text" id="{{.ClassInput}}" name="{{.ClassInput}}" size="20" maxlength="8" style="width:64px" value="{{.Controls.ClassID}}" />
+{{if not .Global}}<label for="totopic">{{text "topic"}}&#65306;</label><input type="text" id="totopic" name="totopic" size="20" maxlength="8" style="width:64px" value="{{.Controls.TopicID}}" />{{end}}
+<label for="{{.KeywordInput}}">{{text "keyword"}}</label><input type="text" id="{{.KeywordInput}}" name="{{.KeywordInput}}" size="20" maxlength="8" style="width:{{.KeywordWidth}}px" value="{{.Controls.Keyword}}" />
+<input type="submit" id="bt_DoSearch" name="bt_DoSearch" style="width:60px" class="bt" value="{{text "find"}}" />
+{{if not .Global}}<input id="Button5" type="button" class="bt" value="{{text "ad"}}" data-pending="advertisement" title="{{text "notwired"}}" /> <input id="Button14" type="button" class="bt" value="{{text "properties"}}" data-pending="class-properties" title="{{text "notwired"}}" />{{end}}
+</td></tr><tr><td class="fh" colspan="4">
+{{if .Global}}<input id="Button1" type="button" value="{{text "contentmanage"}}" class="bt" data-navigation="{{.ContentURL}}" />&nbsp;&nbsp; <input id="Button3" type="button" value="{{text "replymanage"}}" class="bt"{{if .ReplyURL}} data-navigation="{{.ReplyURL}}"{{else}} data-pending="reply-management" title="{{text "notwired"}}"{{end}} />&nbsp;&nbsp;{{end}}
+{{template "commandbutton" (index .Buttons "check")}} {{if .Global}}&nbsp;&nbsp;{{end}}{{template "commandbutton" (index .Buttons "uncheck")}} {{if .Global}}&nbsp;&nbsp;{{end}}
+{{if not .Global}}<input id="Button12" type="button" value="{{text "report"}}" class="bt" data-pending="report-management" title="{{text "notwired"}}" />
+<input id="Button13" type="button" value="{{text "new1"}}" class="bt" data-pending="add-wap-article" title="{{text "notwired"}}" />
+<input id="Button7" type="button" value="{{text "new2"}}" class="bt" data-pending="add-web-article" title="{{text "notwired"}}" />
+<input id="Button11" type="button" value="{{text "upload"}}" class="bt" data-pending="upload" title="{{text "notwired"}}" />
+<input id="Button18" type="button" value="{{text "directoryupload"}}" class="bt" data-pending="directory-upload" title="{{text "notwired"}}" />
+<input id="Button6" type="button" value="{{text "modify"}}" class="bt" data-pending="modify-web-article" title="{{text "notwired"}}" />{{end}}
+{{template "commandbutton" (index .Buttons "del")}}
+{{if not .Global}}{{template "commandbutton" (index .Buttons "top")}} {{template "commandbutton" (index .Buttons "canceltop")}} {{template "commandbutton" (index .Buttons "good")}} {{template "commandbutton" (index .Buttons "cancelgood")}}
+<input id="Button8" type="button" value="{{text "import"}}" class="bt" data-pending="batch-import" title="{{text "notwired"}}" /><br /><br />
+<select id="DropDownList2" name="DropDownList2">{{range .Choices.Classes}}<option value="{{.Value}}"{{if eq .Value $.Controls.TransferClassID}} selected="selected"{{end}}>{{.Text}}</option>{{end}}</select> {{template "commandbutton" (index .Buttons "myitem")}}
+<select id="DropDownList3" name="DropDownList3">{{range .Choices.Topics}}<option value="{{.Value}}"{{if eq .Value $.Controls.TransferTopicID}} selected="selected"{{end}}>{{.Text}}</option>{{end}}</select> {{template "commandbutton" (index .Buttons "mytopic")}}{{end}}
+</td></tr></tbody></table>
+</td></tr><tr><td colspan="4" valign="top" align="left">{{if .Message}}<div role="alert">{{.Message}}</div>{{end}}
+<table id="DataGrid1" class="tableBorder" cellspacing="0" cellpadding="0" rules="all" border="1" width="100%" data-original-column-count="{{.ColumnCount}}"><thead><tr>
+{{range .Columns}}<td class="column"{{if .Width}} style="width:{{.Width}}px"{{end}} data-column="{{.Key}}">{{if eq .Key "selection"}}<input type="checkbox" id="chkAll" name="chkAll" value="checkbox" aria-label="{{text "selectall"}}" />{{else}}{{if .SortURL}}<a href="{{.SortURL}}" data-sort="{{.Key}}">{{text .Label}}</a>{{else}}{{text .Label}}{{end}}{{end}}</td>{{end}}
+</tr></thead><tbody>{{range .Rows}}{{$row := .}}<tr{{if .Alternate}} class="fh"{{end}} data-post-id="{{.ID}}" data-raw-column-count="31">
+{{range .Cells}}<td{{if .Width}} style="width:{{.Width}}px"{{end}}{{if or (eq .Key "ischeck") (eq .Key "book_good") (eq .Key "book_top") (eq .Key "islock")}} align="center"{{end}} data-column="{{.Key}}">
+{{if eq .Key "selection"}}<input type="checkbox" name="chkSelect" value="{{$row.ID}}" aria-label="{{text "selectpost"}}" />
+{{else if eq .Key "sequence"}}{{$row.Sequence}}
+{{else if .Image}}<img src="{{.Image}}" alt="{{if eq .Key "ischeck"}}{{text "checkalt"}}{{else if eq .Key "book_good"}}{{text "goodalt"}}{{else if eq .Key "book_top"}}{{text "topalt"}}{{else}}{{text "lockalt"}}{{end}}" />
+{{else if or (eq .Key "book_title") (eq .Key "book_classid") (eq .Key "userid") (eq .Key "wap")}}<a{{if .URL}} href="{{.URL}}"{{else}} data-pending="original-row-destination" title="{{text "notwired"}}"{{end}} target="{{if eq .Key "wap"}}_blank{{else}}_self{{end}}"{{if .URL}} title="{{if eq .Key "book_title"}}{{if $.Global}}{{text "viewpost"}}{{else}}{{text "view"}}{{end}}{{else if eq .Key "wap"}}{{text "view"}}{{else}}{{text "quickclass"}}{{end}}"{{end}}>{{.Value}}</a>
+{{else}}{{.Value}}{{end}}</td>{{end}}</tr>{{end}}</tbody>
+<tfoot><tr>{{range .Columns}}<td></td>{{end}}</tr></tfoot></table>
+{{if not .Global}}</td></tr><tr><td>{{end}}
+<div id="AspNetPager1-container" data-pager-source="metadata-candidate" data-pending-parity="PAGER_COMPONENT_RUNTIME_BINDING_UNVERIFIED">{{if .NumericPager}}{{.PagerSummary}}{{range .NumericPager}}{{.Before}}{{if .Selected}}<font color="Red"><b>{{.Label}}</b></font>{{else}}<a{{if .Disabled}} disabled="true"{{else}} href="{{.URL}}"{{end}}>{{.Label}}</a>{{end}}{{.After}}{{end}}&nbsp;&nbsp;&nbsp;&nbsp; <label for="AspNetPager1">Go To Page: </label>
+{{if .Global}}<select id="AspNetPager1">{{range .PageChoices}}<option value="{{.URL}}"{{if .Selected}} selected="selected"{{end}}>{{.Label}}</option>{{end}}</select>{{else}}<input type="text" id="AspNetPager1" value="{{.Page.List.Page}}" data-page-base="{{.PageBaseURL}}" style="width:30px" />{{end}}{{end}}</div>
+<small data-pager-pending="PAGER_COMPONENT_RUNTIME_BINDING_UNVERIFIED">{{text "pagerpending"}}</small><br />
+<label for="tb_page">{{text "goto"}}</label><input type="text" id="tb_page" name="tb_page" style="width:30px" value="{{.Page.List.Page}}" /> <label for="tb_pagecount">{{text "eachpage"}}</label><input type="text" id="tb_pagecount" name="tb_pagecount" style="width:30px" value="{{.Page.List.PageSize}}" /> <input type="submit" id="bt_go" name="bt_go" class="bt" value="Go" />
+</td></tr></tbody></table>{{if not .Global}}</font>{{end}}</div></td></tr>
+<tr><td colspan="4" align="{{if .Global}}center{{else}}right{{end}}"></td></tr><tr><td colspan="4" align="center">{{text "runtime"}}{{.LoadTime}}&nbsp;{{if .Global}}&nbsp;{{end}}{{text "milliseconds"}}</td></tr></tbody></table>
+<input type="hidden" id="CommandType" name="CommandType" value="" /><input type="hidden" id="hidHangBiaoShis" name="hidHangBiaoShis" value="" /><input type="hidden" id="csrf" name="csrf" value="{{.QueryToken}}" />
+</form><script type="text/javascript" id="native-admin-forum-web-content-script">{{.Script}}</script></body></html>
+{{define "commandbutton"}}<input id="{{.ID}}" type="button" class="bt" value="{{.Label}}" data-command="{{.State.Command}}" data-command-token="{{.State.Token}}" data-command-implemented="{{if .State.Implemented}}true{{else}}false{{end}}"{{if .State.PendingReason}} data-pending-reason="{{.State.PendingReason}}" title="{{.State.PendingReason}}"{{end}} data-empty-message="{{.Empty}}"{{if .Confirm}} data-confirm-message="{{.Confirm}}"{{end}}{{if .Choice}} data-choice="{{.Choice}}" data-choice-empty-message="{{.ChoiceEmpty}}"{{end}} />{{end}}

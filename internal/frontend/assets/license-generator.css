@@ -1,0 +1,31 @@
+/* Original sms.aspx display rules; no shared account shell is imported. */
+body { font-family: 'Microsoft YaHei', Arial, sans-serif; margin: 0; padding: 10px; background-color: #f0f0f0; color: #333; }
+.container { max-width: 100%; margin: 0 auto; background: white; padding: 15px; border-radius: 5px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+h1 { font-size: 18px; padding-bottom: 10px; margin-bottom: 15px; border-bottom: 2px solid #0066cc; }
+.section { background: #f9f9f9; padding: 15px; margin: 15px 0; border-radius: 5px; border-left: 4px solid #0066cc; }
+.form-group { margin-bottom: 15px; }
+label { display: block; margin-bottom: 5px; font-weight: bold; color: #444; }
+input[type="text"], input[type="password"], select { width: 100%; padding: 8px 10px; border: 1px solid #ccc; border-radius: 3px; font-size: 14px; box-sizing: border-box; }
+.btn { display: inline-block; padding: 10px 15px; background: #0066cc; color: white; border: none; border-radius: 3px; cursor: pointer; font-size: 14px; text-decoration: none; margin-right: 8px; }
+.btn-success { background: #28a745; }
+.result { padding: 15px; border-radius: 5px; margin: 15px 0; }
+.result.success { background: #d4edda; border: 1px solid #c3e6cb; color: #155724; }
+.result.error { background: #f8d7da; border: 1px solid #f5c6cb; color: #721c24; }
+.result.warning { background: #fff3cd; border: 1px solid #ffeaa7; color: #856404; }
+.info-box { background: white; padding: 15px; border-radius: 3px; margin: 10px 0; border: 1px solid #e2e8f0; }
+.form-row { margin: 10px 0; display: flex; gap: 15px; }
+.form-row > div { flex: 1; }
+.license-output { width: 100%; min-height: 80px; padding: 10px; font-family: 'Consolas', monospace; font-size: 12px; background: #1a202c; color: #81e6d9; border: 1px solid #2d3748; border-radius: 3px; margin: 10px 0; white-space: pre-wrap; }
+code { background: #f1f1f1; color: #d63384; padding: 2px 4px; border-radius: 3px; font-family: 'Consolas', monospace; }
+.hint { color: #666; font-size: 12px; margin-top: 3px; }
+.stats { display: flex; justify-content: space-between; background: #e8f4fd; padding: 10px 15px; margin: 10px 0; border-radius: 5px; font-size: 14px; }
+.stat-item { text-align: center; }
+.stat-label { font-size: 12px; color: #666; }
+.stat-value { font-size: 18px; font-weight: bold; color: #0066cc; }
+.footer { text-align: center; margin-top: 20px; padding-top: 10px; border-top: 1px solid #eee; color: #888; font-size: 12px; }
+
+/* User-approved compact controls only; keep output/stats/ancestor opacity intact. */
+.license-generator input[type="text"],
+.license-generator input[type="password"],
+.license-generator select { height: 32px; padding: 6px 10px; line-height: 18px; color: #333; background-color: #fff; }
+.license-generator .btn { box-sizing: border-box; height: 32px; padding: 6px 15px; line-height: 20px; }

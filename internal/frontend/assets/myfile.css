@@ -1,0 +1,57 @@
+/* Restore the original outer shell; the sticky header already occupies 44px. */
+main.kl-native-main.kl-myfile-reference { width: 100%; max-width: 720px; min-width: 0; margin: 0 auto; padding: 0; box-shadow: 0 7px 17px #ccc; background: #f9f8f8; }
+.kl-myfile-reference .kl-myfile { width: 100%; max-width: none; min-width: 0; margin: 0; padding: 0; border: 0; border-radius: 0; overflow-wrap: anywhere; }
+.kl-myfile-reference .kl-myfile-top { display: grid; grid-template-columns: 40px minmax(0, 1fr) 40px; align-items: center; min-height: 40px; }
+.kl-myfile-reference .kl-myfile-top h1 { min-width: 0; margin: 0; padding: 0; text-align: center; font-size: 18px; font-weight: normal; line-height: 40px; color: inherit; }
+.kl-myfile-reference .kl-myfile-top a, .kl-myfile-reference .kl-myfile-top button { display: flex; align-items: center; justify-content: center; width: 32px !important; height: 32px !important; min-width: 0 !important; min-height: 0 !important; margin: 0 4px; padding: 0 !important; background: transparent !important; border: 0 !important; border-radius: 0; box-shadow: none; cursor: pointer; }
+.kl-myfile-reference .kl-myfile-top img { width: 24px; height: 24px; border: 0; }
+.kl-myfile-reference .kl-myfile-user { display: flex; align-items: center; gap: 11px; height: auto; min-height: 84px; margin: 0 0 1px; padding: 10px; overflow: visible; }
+.kl-myfile-reference .kl-myfile-user > div { min-width: 0; position: static; }
+.kl-myfile-reference .kl-myfile-user .name { height: auto; line-height: 32px; font-size: 18px; }
+.kl-myfile-reference .kl-myfile-user strong { font-weight: normal; }
+.kl-myfile-reference .kl-myfile-user p { margin: 0; line-height: 18px; font-size: 12px; overflow: visible; }
+.kl-myfile-reference .kl-myfile-avatar { flex: 0 0 64px; width: 64px; height: 64px; object-fit: cover; border: 0; border-radius: 0; }
+.kl-myfile-reference .kl-myfile-sex { font-size: 12px; }
+.kl-myfile-reference .kl-myfile-sex img { width: 20px; height: 20px; vertical-align: middle; border-radius: 10px; }
+.kl-myfile-reference .kl-myfile-quick { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; height: auto; margin: 0 0 6px; padding: 4px 0; overflow: visible; }
+.kl-myfile-reference .kl-myfile-quick > div { display: flex; align-items: center; justify-content: center; min-width: 0; padding: 0 3px; text-align: center; }
+.kl-myfile-reference .kl-myfile-quick > div:last-child { border-right: 0; }
+.kl-myfile-reference .kl-myfile-quick a { display: inline-flex; align-items: center; width: auto; max-width: 100%; min-height: 32px; font-size: 14px; }
+.kl-myfile-reference .kl-myfile-count { display: inline-block; font-size: 13px; }
+.kl-myfile-reference .kl-myfile-quick .Mail { margin-left: 3px; padding: 0 5px; border-radius: 15px; font-size: 12px; }
+.kl-myfile-reference .kl-myfile-values { margin: 0; }
+.kl-myfile-reference .list { min-width: 0; height: auto; min-height: 40px; padding: 5px 10px; line-height: 30px; overflow: visible; }
+.kl-myfile-reference .kl-myfile-values > div { display: flex; align-items: center; gap: 8px; }
+.kl-myfile-reference .kl-myfile-values dt { flex-shrink: 0; font-size: 15px; }
+.kl-myfile-reference .kl-myfile-values dd { min-width: 0; max-width: 75%; margin: 0 0 0 auto; text-align: right; font-size: 13px; }
+.kl-myfile-reference .kl-myfile-medal { max-width: 24px; max-height: 24px; vertical-align: middle; }
+.kl-myfile-reference .kl-myfile-display-image { display: inline-block; max-width: 100%; max-height: 24px; width: auto; height: auto; vertical-align: middle; }
+.kl-myfile-reference .kl-myfile-fold { margin: 0; border: 0; }
+.kl-myfile-reference .kl-myfile-fold summary { display: flex; align-items: center; gap: 8px; min-height: 40px; list-style: none; cursor: pointer; }
+.kl-myfile-reference .kl-myfile-fold summary::-webkit-details-marker { display: none; }
+.kl-myfile-reference .kl-myfile-fold summary::after { content: ""; flex: 0 0 10px; width: 10px; height: 10px; margin: 0 4px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); }
+.kl-myfile-reference .kl-myfile-fold[open] summary::after { transform: rotate(225deg); }
+.kl-myfile-reference .kl-myfile-fold summary strong { min-width: 0; max-width: 70%; margin-left: auto; font-size: 13px; font-weight: normal; text-align: right; overflow-wrap: anywhere; }
+.kl-myfile-reference .kl-myfile-fold summary:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+.kl-myfile-reference #myfile-other summary::after { margin-left: auto; }
+.kl-myfile-reference .kl-myfile-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; padding: 4px 5px; }
+.kl-myfile-reference .kl-myfile-fold:not([open]) > .kl-myfile-links { display: none; }
+.kl-myfile-reference .kl-myfile-fold[open] > .kl-myfile-links { display: grid; height: auto; opacity: 1; overflow: visible; }
+.kl-myfile-reference .kl-myfile-money-links { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.kl-myfile-reference .kl-myfile-links > a, .kl-myfile-reference .kl-myfile-links > span { width: auto; min-width: 0; min-height: 32px; padding: 0 3px; text-align: center; font-size: 14px; line-height: 32px; }
+/* Pending spans keep the original anchor color only inside the three fold skins. */
+.kl-myfile-reference .kl-myfile-links:is(.listcd, .listrmb, .listmore) > span.kl-myfile-pending { color: #EFEFEF; }
+.kl-myfile-reference .kl-myfile-links:is(.listcd, .listrmb, .listmore) > span.kl-myfile-pending > small { color: inherit; }
+.kl-myfile-reference .kl-myfile-links > :nth-child(2n+1), .kl-myfile-reference .kl-myfile-money-links > :nth-child(4n+1) { border-left: 0; }
+.kl-myfile-reference .kl-myfile-money-links > :nth-child(3) { border-left-width: 1px; }
+.kl-myfile-reference .kl-myfile-links.listmore { padding: 5px; }
+.kl-myfile-reference .kl-myfile-activities > div { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.kl-myfile-reference .kl-myfile-activities > div > :first-child { min-width: 0; }
+.kl-myfile-reference .kl-myfile-activities .Output { flex-shrink: 0; margin-left: auto; }
+.kl-myfile-reference .kl-myfile-activities a, .kl-myfile-reference .kl-myfile-admin a, .kl-myfile-reference .kl-myfile-logout a { font-size: 15px; }
+.kl-myfile-reference .kl-myfile-menu-icon { display: inline-block; width: 24px; height: 24px; margin: 0 8px 0 0; border: 0; border-radius: 15px; vertical-align: middle; }
+.kl-myfile-reference .kl-myfile-admin-mark { display: inline-block; min-width: 24px; margin-right: 8px; text-align: center; }
+.kl-myfile-reference .kl-myfile-pending small { font-size: 11px; line-height: 16px; }
+.kl-myfile-reference .kl-myfile-admin, .kl-myfile-reference .kl-myfile-logout { margin: 0; }
+.kl-myfile-reference .mb { margin-bottom: 6px; }
+.kl-myfile-reference :is(input:not([type]), input[type="text"], input[type="password"], input[type="search"], input[type="email"], input[type="url"], input[type="tel"], input[type="number"], input[type="date"], input[type="time"], input[type="datetime-local"], input[type="month"], input[type="week"], input[type="submit"], input[type="button"], button), .kl-myfile-reference select:not([multiple]):is(:not([size]), [size=""], [size="0"], [size="1"]) { box-sizing: border-box; height: 32px !important; min-height: 0 !important; max-width: 100%; }

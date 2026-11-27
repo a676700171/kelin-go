@@ -1,0 +1,91 @@
+/* User-requested compact controls; keep the original skin and form semantics. */
+/* The collapsed absolute search box otherwise has no in-flow width. */
+html[data-kelin-unified="1"] #header #search-box:not(.on) {
+  width: 32px;
+}
+
+html[data-kelin-unified="1"] #header #search-box img {
+  width: 30px !important;
+  height: 30px !important;
+  max-width: none !important;
+}
+
+html[data-kelin-unified="1"] input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]):not([type="image"]):not([type="range"]):not([type="color"]),
+html[data-kelin-unified="1"] select:not([multiple]):is(:not([size]), [size="1"]),
+html[data-kelin-unified="1"] button {
+  box-sizing: border-box !important;
+  min-height: 0 !important;
+  height: 32px !important;
+  max-width: 100% !important;
+  padding: 4px 8px !important;
+  margin-top: 2px;
+  margin-bottom: 2px;
+  font-size: 14px !important;
+  line-height: 20px !important;
+  border-radius: 4px !important;
+  vertical-align: middle;
+}
+
+html[data-kelin-unified="1"] input[type="submit"],
+html[data-kelin-unified="1"] input[type="reset"],
+html[data-kelin-unified="1"] input[type="button"],
+html[data-kelin-unified="1"] button {
+  min-width: 0 !important;
+  width: auto !important;
+  padding-right: 10px !important;
+  padding-left: 10px !important;
+  white-space: nowrap;
+}
+
+html[data-kelin-unified="1"] select:not([multiple]):is(:not([size]), [size="1"]) {
+  width: auto !important;
+}
+
+html[data-kelin-unified="1"] form .line1,
+html[data-kelin-unified="1"] form .line2 {
+  padding: 3px 5px !important;
+  line-height: 20px !important;
+}
+
+html[data-kelin-unified="1"] textarea {
+  box-sizing: border-box !important;
+  min-height: 64px !important;
+  height: 80px !important;
+  max-width: 100% !important;
+  padding: 6px 8px !important;
+  font-size: 14px !important;
+  line-height: 20px !important;
+  border-radius: 4px !important;
+  resize: vertical;
+}
+
+html[data-kelin-unified="1"] select[multiple] {
+  box-sizing: border-box !important;
+  max-width: 100% !important;
+  padding: 4px 8px !important;
+  font-size: 14px !important;
+  line-height: 20px !important;
+}
+
+/* Original action-link groups are buttons, not the forum category cards. */
+html[data-kelin-unified="1"] .bt1 a,
+html[data-kelin-unified="1"] .bt2 a,
+html[data-kelin-unified="1"] .bt3 a,
+html[data-kelin-unified="1"] .bt4 a,
+html[data-kelin-unified="1"] .bt5 a,
+html[data-kelin-unified="1"] a.button,
+html[data-kelin-unified="1"] a.bt,
+html[data-kelin-unified="1"] a.btn {
+  box-sizing: border-box !important;
+  display: inline-block !important;
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  min-height: 0 !important;
+  height: 32px !important;
+  padding: 0 10px !important;
+  margin: 2px 3px 2px 0 !important;
+  font-size: 14px !important;
+  line-height: 30px !important;
+  vertical-align: middle;
+}

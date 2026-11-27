@@ -1,0 +1,9 @@
+{{define "native_admin_settings_mobile.html"}}
+<!doctype html><html lang="{{.Chrome.HTMLLang}}" data-kelin-unified="1"><head>{{template "native-head" .Chrome}}</head><body class="kl-native">
+{{template "native-header" .Chrome}}{{template "native-page-body" .}}{{template "native-footer" .Chrome}}</body></html>
+{{end}}
+{{define "native-page-body"}}
+<main id="main" data-native-slot="body" class="kl-native-main kl-native-page" data-native-page="admin-settings-mobile" data-source-version="{{.SourceVersion}}">
+{{if .Gate}}{{template "al-gate-body" .}}{{else}}{{.Menu}}{{end}}
+</main>
+{{end}}

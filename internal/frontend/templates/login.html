@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="{{.Layout.HTMLLang}}" data-kelin-unified="1">
+<head>
+  {{template "native-head" .Layout}}
+  {{if .Success}}<meta http-equiv="refresh" content="2;url={{.ContinueURL}}">{{end}}
+</head>
+<body class="kl-native kl-native-reference{{if .MainSite}} kl-native--main-login{{else}} kl-native--general-login{{end}}">
+  {{template "native-header" .Layout}}
+  {{template "login-body" .}}
+  {{template "native-footer" .Layout}}
+</body>
+</html>
+{{define "native-page-body"}}{{template "login-body" .}}{{end}}
+{{define "login-body"}}
+  <main class="kl-native-main kl-native-login-page{{if .MainSite}} kl-native-main--login{{else}} kl-native-login-page--general{{end}}" id="main" data-native-slot="body">
+    <section class="kl-native-login{{if .MainSite}} lz-form{{end}}" id="login-form" aria-labelledby="login-title">
+      {{if and (not .MainSite) (ne .Outcome "DENIED")}}{{template "native-breadcrumb" .Layout}}{{end}}
+      {{if .MainSite}}<div class="kl-native-login-logo"><img src="{{.LogoURL}}" alt="{{.SiteName}}"></div>{{end}}
+      {{if .MainSite}}<h1 id="login-title" class="kl-native-visually-hidden">{{.Labels.Title}}</h1>
+      {{else}}<div id="login-title" class="subtitle">{{.Labels.Title}}</div>{{end}}
+      {{if .Success}}
+        <div class="tip kl-native-message--success" role="status"><b>{{.Labels.Success}}</b></div>
+        <div class="{{if .MainSite}}lz-login-btn{{else}}bt1{{end}}"><a class="kl-native-button" href="{{.ContinueURL}}">{{.Labels.Continue}}</a></div>
+      {{else}}
+        {{if .ErrorMessage}}<div class="tip" role="alert"><b>{{.ErrorMessage}}</b></div>{{end}}
+        {{if .InfoMessage}}<div class="tip" role="status">{{.InfoMessage}}</div>{{end}}
+        {{if .ConfigWarning}}<div class="tip" role="alert"><b>{{.Labels.ConfigHint}}</b></div>{{end}}
+        <form name="f" action="{{.LoginURL}}" method="post" accept-charset="utf-8"{{if .MainSite}} class="lz-box"{{end}}>
+          {{if .MainSite}}
+          <ul>
+            <li class="kl-native-field">
+              <label for="logname" class="kl-native-visually-hidden">{{.Labels.Account}}</label>
+              <input id="logname" type="text" name="logname" class="txt" value="{{.Username}}" placeholder="{{.Labels.Account}}*" autocomplete="username">
+            </li>
+            <li class="kl-native-field">
+              <label for="logpass" class="kl-native-visually-hidden">{{.Labels.Password}}</label>
+              <input id="logpass" type="password" name="logpass" class="txt" placeholder="{{.Labels.Password}}*" autocomplete="current-password">
+            </li>
+          </ul>
+          {{else}}
+          <div class="content">
+            <div class="kl-native-field">
+              <label for="logname">{{.Labels.Account}}*:</label>
+              <input id="logname" type="text" name="logname" class="txt" value="{{.Username}}" autocomplete="username">
+            </div>
+            <div class="kl-native-field">
+              <label for="logpass">{{.Labels.Password}}*:</label>
+              <input id="logpass" type="password" name="logpass" class="txt" autocomplete="current-password">
+            </div>
+            <div class="kl-native-login-mode"><label for="savesid"><input id="savesid" type="checkbox" name="savesid" value="0" checked> {{.Labels.AutomaticCheckbox}}</label></div>
+          {{end}}
+          <input type="hidden" name="action" value="login">
+          <input type="hidden" name="siteid" value="{{.SiteID}}">
+          <input type="hidden" name="classid" value="{{.ClassID}}">
+          <input type="hidden" name="sid" value="{{.SID}}">
+          <input type="hidden" name="backurl" value="{{.BackURL | urlquery}}">
+          {{if .MainSite}}<div id="lz-login-btn" class="lz-login-btn">{{end}}
+          <input class="{{if .MainSite}}lz-login-btn kl-native-button{{else}}btn kl-native-button{{end}}" type="submit" name="g" value="{{.Labels.Login}}">
+          </div>
+        </form>
+      {{end}}
+      {{if or .MainSite (not .Success)}}
+        {{if .MainSite}}
+          <div class="lz-qt">
+            {{if .RegisterURL}}<a class="lz-left" href="{{.RegisterURL}}">{{.Labels.Register}}</a>{{else}}<span class="lz-left kl-native-nav-pending" aria-disabled="true" title="{{.RegistrationPendingReason}}">{{.Labels.Register}}</span>{{end}}
+            {{if .RecoverURL}}<a data-login-capability="recovery" class="lz-right" href="{{.RecoverURL}}">{{.Labels.Recover}}</a>{{else}}<span data-login-capability="recovery" class="lz-right kl-native-nav-pending" aria-disabled="true" title="{{.AuxiliaryPendingReason}}">{{.Labels.Recover}}</span>{{end}}
+          </div>
+        {{end}}
+        {{if .ShowQQLogin}}<div class="btBox"><div class="bt1">{{if .QQLoginURL}}<a data-login-capability="qq" href="{{.QQLoginURL}}">{{.Labels.QQLogin}}</a>{{else}}<span data-login-capability="qq" class="kl-native-nav-pending" aria-disabled="true" title="{{.AuxiliaryPendingReason}}">{{.Labels.QQLogin}}</span>{{end}}</div></div>{{end}}
+        {{if and .ShowWXLogin (not .MainSite)}}<div class="btBox"><div class="bt1"><a href="{{.WXLoginURL}}">{{.Labels.WXLogin}}</a></div></div>{{end}}
+        {{if not .MainSite}}
+          <div class="btBox"><div class="bt1">{{if .RegisterURL}}<a href="{{.RegisterURL}}">{{.Labels.Register}}</a>{{else}}<span class="kl-native-nav-pending" aria-disabled="true" title="{{.RegistrationPendingReason}}">{{.Labels.Register}}</span>{{end}}</div></div>
+          <div class="btBox"><div class="bt1">{{if .RecoverURL}}<a data-login-capability="recovery" href="{{.RecoverURL}}">{{.Labels.Recover}}</a>{{else}}<span data-login-capability="recovery" class="kl-native-nav-pending" aria-disabled="true" title="{{.AuxiliaryPendingReason}}">{{.Labels.Recover}}</span>{{end}}</div></div>
+        {{end}}
+        {{if .ShowSiteRegistration}}<div class="btBox"><div class="bt1">{{if .SiteRegistrationURL}}<a data-login-capability="site-creation" href="{{.SiteRegistrationURL}}">{{.Labels.RegisterSite}}</a>{{else}}<span data-login-capability="site-creation" class="kl-native-nav-pending" aria-disabled="true" title="{{.AuxiliaryPendingReason}}">{{.Labels.RegisterSite}}</span>{{end}}</div></div>{{end}}
+        {{if not .MainSite}}<div class="btBox"><div class="bt1"><a href="{{.HomeURL}}">{{.Labels.Home}}</a></div></div>{{end}}
+      {{end}}
+    </section>
+  </main>
+{{end}}

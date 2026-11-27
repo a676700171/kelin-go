@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="{{.Layout.HTMLLang}}" data-kelin-unified="1"><head>{{template "native-head" .Layout}}</head>
+<body class="kl-native{{if .Ready}} kl-native-reference{{end}}">{{template "native-header" .Layout}}{{template "native-page-body" .}}{{template "native-footer" .Layout}}</body></html>
+{{define "games-directory-link"}}{{if .URL}}<a href="{{.URL}}">{{.Label}}</a>{{else}}<span aria-disabled="true" title="{{.PendingReason}}">{{.Label}} <small>{{.PendingReason}}</small></span>{{end}}{{end}}
+{{define "games-directory-ready-body"}}
+{{if .LogoURL}}<div class="logo"><img src="{{.LogoURL}}" alt="LOGO"/></div>{{end}}{{.IntroduceHTML}}{{.AdTopHTML}}
+{{range .DisplayRows}}<div class="{{.RowClass}}" data-game-key="{{.Key}}"><img src="{{.ImageURL}}" alt="PIC"/>{{template "games-directory-link" .PrimaryDisplay}}{{range .ExtraDisplay}}.{{template "games-directory-link" .}}{{end}}{{.LinkSuffix}}<br/>{{if .Description}}{{.Description}}{{if .DescriptionBreak}}<br/>{{end}}{{end}}{{if .HasMetrics}}{{.CountLabel}}{{.Count}}{{.CountSuffix}}<br/>{{.AmountLabel}}{{.Amount}}{{$.MoneyName}}{{.AmountSuffix}}<br/>{{end}}</div>
+{{end}}{{.AdDownHTML}}
+<div class="btBox"><div class="bt2">{{template "games-directory-link" .ParentDisplay}} {{template "games-directory-link" .HomeDisplay}}</div></div>
+{{.DownTipHTML}}{{if .ShowManagerTip}}<div class="tip">提示:在WEB/WAP【页面综合排版】，点击此栏目进去，点击【顶】【底】可录入UBB内容！【插入广告】也可以。有专门的游戏UBB调用。</div>{{end}}
+{{end}}
+{{define "native-page-body"}}
+<main id="main" class="kl-native-main kl-games-directory" data-native-slot="body" data-source-version="{{.SourceVersion}}">
+{{if .Ready}}{{if .ConvertedBody}}{{.ConvertedBodyHTML}}{{else}}{{template "games-directory-ready-body" .}}{{end}}
+{{else}}<section class="kl-native-card"><div class="kl-native-message" role="alert">{{.Message}}</div></section>{{end}}{{.ErrorHTML}}
+</main>
+{{end}}

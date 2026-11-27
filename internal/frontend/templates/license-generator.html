@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh-CN">
+<head>
+  <title>CMS&#23436;&#25972;&#25480;&#26435;&#30721;&#29983;&#25104;&#22120;</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="{{.CSS}}">
+  <script defer src="{{.JS}}"></script>
+</head>
+<body class="license-generator" data-license-generator-page="1">
+  <form id="form1" action="{{.Form.ActionURL}}" method="post" accept-charset="utf-8">
+    <div class="container">
+      <h1>CMS&#25480;&#26435;&#30721;&#29983;&#25104;&#22120;</h1>
+      <div class="stats">
+        <div class="stat-item"><div class="stat-label">&#29983;&#25104;&#27425;&#25968;</div><div class="stat-value" id="lblUserCount">{{.Stats.GenerationCount}}</div></div>
+        <div class="stat-item"><div class="stat-label">&#24403;&#21069;IP&#22320;&#22336;</div><div class="stat-value" id="lblCurrentIP">{{.Stats.CurrentIP}}</div></div>
+        <div class="stat-item"><div class="stat-label">&#25805;&#20316;&#24050;&#35760;&#24405;</div><div class="stat-value">&#23601;&#32490;</div></div>
+      </div>
+      <div class="section">
+        <h2>&#29983;&#25104;&#21442;&#25968;</h2>
+        <div class="form-row">
+          <div><label for="txtDomain">&#22495;&#21517;&#65306;</label><input type="text" id="txtDomain" name="txtDomain" value="{{.Form.Domain}}" placeholder="&#22914;reference.example.invalid"></div>
+          <div><label for="ddlVersion">&#29256;&#26412;&#65306;</label><select id="ddlVersion" name="ddlVersion" onchange="updatePasswordHint(this)">
+            <option value="0"{{if eq .Form.Version "0"}} selected{{end}}>&#20225;&#19994;&#29256;</option>
+            <option value="1"{{if eq .Form.Version "1"}} selected{{end}}>&#26631;&#20934;&#29256;</option>
+            <option value="3"{{if eq .Form.Version "3"}} selected{{end}}>DIV&#29256;</option>
+            <option value="5"{{if eq .Form.Version "5"}} selected{{end}}>&#28304;&#30721;&#29256;</option>
+          </select></div>
+        </div>
+        <div class="form-row">
+          <div><label for="txtMachineCode">&#26426;&#22120;&#30721;&#65306;</label><input type="text" id="txtMachineCode" name="txtMachineCode" value="{{.Form.MachineCode}}" placeholder="&#35831;&#36755;&#20837;&#26426;&#22120;&#30721;"></div>
+          <div><label for="txtLicenseId">&#25480;&#26435;ID&#65306;</label><input type="text" id="txtLicenseId" name="txtLicenseId" value="{{.Form.LicenseID}}" placeholder="&#30041;&#31354;&#21017;&#33258;&#21160;&#22635;&#20805;"></div>
+        </div>
+        <div class="form-group" id="passwordGroup">
+          <label for="txtAuthPassword">&#25480;&#26435;&#23494;&#30721;&#65306;</label>
+          <input type="password" id="txtAuthPassword" name="txtAuthPassword" placeholder="&#35831;&#36755;&#20837;DIV&#29256;&#25480;&#26435;&#23494;&#30721;">
+          <div class="hint" id="passwordHint">&#25552;&#31034;&#65306;DIV&#29256;&#35831;&#36755;&#20837;&#19987;&#23646;&#23494;&#30721;&#65292;&#20225;&#19994;/&#26631;&#20934;/&#28304;&#30721;&#29256;&#35831;&#36755;&#20837;&#39640;&#32423;&#29256;&#26412;&#23494;&#30721;</div>
+        </div>
+        <div class="form-group"><input type="submit" id="btnGenerate" name="btnGenerate" value="&#29983;&#25104;&#23436;&#25972;&#25480;&#26435;&#30721;" class="btn btn-success"></div>
+      </div>
+      <div class="section">
+        <h2>&#29983;&#25104;&#32467;&#26524;</h2>
+        <div id="divResult">
+          {{if .Generated}}<div class="result success">
+            <h3>[&#25104;&#21151;] {{.VersionName}} &#23436;&#25972;&#25480;&#26435;&#30721;&#29983;&#25104;&#25104;&#21151;</h3>
+            <div class="info-box">
+              <p><strong>&#22495;&#21517;&#65306;</strong> {{.Receipt.Domain}}</p>
+              <p><strong>&#26426;&#22120;&#30721;&#65306;</strong> <code>{{.Receipt.MachineCode}}</code></p>
+              <p><strong>&#29256;&#26412;&#65306;</strong> {{.VersionName}}</p>
+              <p><strong>&#25480;&#26435;ID&#65306;</strong> {{.Receipt.LicenseID}}</p>
+            </div>
+            <p><strong>&#23436;&#25972;&#25480;&#26435;&#30721;&#65306;</strong></p>
+            <textarea class="license-output" id="generatedLicense" readonly>{{.Receipt.License}}</textarea>
+            <p><strong>&#38271;&#24230;&#65306;</strong> {{.Receipt.Length}} &#23383;&#31526;</p>
+            <a class="btn" href="javascript:void(0);" onclick="copyLicense()">[&#22797;&#21046;] &#22797;&#21046;&#25480;&#26435;&#30721;</a>
+          </div>{{else if .Warning}}<div class="result warning"><h3>[&#35686;&#21578;] {{.Message}}</h3></div>
+          {{else if .Failed}}<div class="result error"><h3>[&#38169;&#35823;] {{.Message}}</h3></div>
+          {{else}}<p style="color: #666; text-align: center; padding: 20px;">&#22635;&#20889;&#21442;&#25968;&#21518;&#28857;&#20987;&#29983;&#25104;&#25353;&#38062;</p>{{end}}
+        </div>
+      </div>
+      <div class="footer"><p>&#26412;&#31995;&#32479;&#20026;&#23398;&#20064;&#19987;&#29992;</p><p>&#19981;&#20801;&#35768;&#20256;&#25773;&#20197;&#21450;&#29992;&#20110;&#20219;&#20309;&#21830;&#19994;&#29992;&#36884;&#65292;&#35831;&#22312;&#20351;&#29992;&#21518;24&#23567;&#26102;&#20869;&#21024;&#38500;</p></div>
+    </div>
+    <input type="hidden" id="hfGeneratedLicense" name="hfGeneratedLicense" value="{{.Form.GeneratedLicense}}">
+  </form>
+</body>
+</html>

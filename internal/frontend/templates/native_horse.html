@@ -1,0 +1,106 @@
+<!doctype html><html lang="{{.Layout.HTMLLang}}" data-kelin-unified="1"><head>{{template "native-head" .Layout}}</head><body class="kl-native kl-native-reference">{{template "native-header" .Layout}}{{template "native-page-body" .}}{{template "native-footer" .Layout}}</body></html>
+{{define "horse-link"}}{{if .Link.Bound}}<a href="{{.Link.URL}}">{{.Label}}</a>{{else}}<span aria-disabled="true" data-native-pending="{{.Link.PendingReason}}">{{.Label}}</span>{{end}}{{end}}
+{{define "horse-chat-row"}}{{$r := .Row}}{{$v := .View}}
+[{{template "horse-link" (hlink $r.Game $r.GameName)}}]{{if $v.Compact}}{{hrich $r.Content $v.PageContext}}({{if $r.User.Bound}}<a href="{{$r.User.URL}}">{{hrich $r.Nickname $v.PageContext}}</a>{{else}}<span aria-disabled="true" data-native-pending="{{$r.User.PendingReason}}">{{hrich $r.Nickname $v.PageContext}}</span>{{end}}/{{$r.Time}})<br/>{{else}}{{if $r.User.Bound}}<a href="{{$r.User.URL}}">{{hrich $r.Nickname $v.PageContext}}</a>{{else}}<span aria-disabled="true" data-native-pending="{{$r.User.PendingReason}}">{{hrich $r.Nickname $v.PageContext}}</span>{{end}}:{{hrich $r.Content $v.PageContext}} <span class="right">{{$r.Time}}</span><br/>{{end}}
+{{end}}
+{{define "horse-bet-row"}}{{$r := .Row}}{{$v := .View}}
+{{$r.Number}}.第{{$r.PeriodID}}期{{if eq $r.UserID $v.UserID}}我{{else}}{{if $r.User.Bound}}<a href="{{$r.User.URL}}">{{hrich $r.Nickname $v.PageContext}}(ID{{$r.UserID}})</a>{{else}}<span aria-disabled="true" data-native-pending="{{$r.User.PendingReason}}">{{hrich $r.Nickname $v.PageContext}}(ID{{$r.UserID}})</span>{{end}}{{end}}压{{$r.TypesName}}{{$r.Money}}{{$v.MoneyName}},{{if eq $r.State 1}}赢{{$r.GetMoney}}{{$v.MoneyName}}{{else if eq $r.State 2}}输局{{else}}未开{{end}}
+{{end}}
+{{define "horse-chat-form"}}{{$p := .Index}}
+<form name="f"{{if $p.ChatForm.Bound}} action="/games/chat/book_re.html"{{else}} data-native-pending="{{$p.ChatForm.PendingReason}}"{{end}} method="post">
+{{if .Compact}}<input type="text" name="content" value="" size="8" maxlength="200"{{if not $p.ChatForm.Bound}} disabled{{end}}/>
+<input type="hidden" name="action" value="add"/><input type="hidden" name="nid" value="horse"/><input type="hidden" name="siteid" value="{{.SiteID}}"/><input type="hidden" name="classid" value="{{.ClassID}}"/><input type="hidden" name="sid" value="{{.SID}}"/>
+<input type="submit" value="快速提交"{{if not $p.ChatForm.Bound}} disabled{{end}}/>
+{{else}}<textarea name="content" rows="5" class="KL_textarea" style="width:100%"{{if not $p.ChatForm.Bound}} disabled{{end}}></textarea><br/>
+<input type="hidden" name="action" value="add"/><input type="hidden" name="classid" value="{{.ClassID}}"/><input type="hidden" name="siteid" value="{{.SiteID}}"/><input type="hidden" name="sid" value="{{.SID}}"/><input type="hidden" name="nid" value="horse"/>
+<br/><input type="submit" name="g" class="btn" value="{{hlang .Lang "发言" "submit"}}"{{if not $p.ChatForm.Bound}} disabled{{end}}/>
+{{end}}</form><br/>
+{{end}}
+{{define "horse-index-body"}}{{$p := .Index}}
+{{hrich $p.AdTop .PageContext}}{{if .Compact}}{{if htopad .HorsePageView}}<br/>{{end}}<b>赛马场游戏</b><br/>{{else}}<div class="subtitle">赛马场游戏</div><div class="content">{{end}}
+今日压注总数:{{$p.TodayTimes}}次 <br/>今日压注总量:{{$p.TodayMoney}}个{{.MoneyName}}<br/>
+{{if .Compact}}--------<br/><b>我的信息</b><br/>{{else}}</div><div class="subtitle">我的信息</div><div class="content">{{end}}
+我随身有 {{template "horse-link" (hlink $p.Bank $p.Balance)}} 个{{.MoneyName}}！<br/>{{template "horse-link" (hlink $p.Mine "我的投注记录")}}|{{template "horse-link" (hlink $p.History "历史查询")}}
+{{if .Compact}}<br/>--------<br/><b>第{{$p.PeriodID}}场-{{template "horse-link" (hlink $p.RefreshLink "刷新")}}</b><br/>{{else}}</div><div class="subtitle">第{{$p.PeriodID}}场-{{template "horse-link" (hlink $p.RefreshLink "刷新")}}</div><div class="content">{{end}}
+还有{{$p.LeftTime}}开赛!<br/><img src="/games/horse/dm.gif" alt="PIC"/>
+{{if .Compact}}<br/>{{else}}</div><div class="content">{{end}}
+{{range $i, $money := $p.PeriodBets}}压<b>{{hnum $i}}号马</b>共{{$money}}{{$.MoneyName}}<br/>{{end}}
+{{range $i, $odds := $p.Odds}}<b>{{hnum $i}}号马</b>(1赔{{$odds}}){{template "horse-link" (hlink (index $p.Enter $i) (printf "压%s" $.MoneyName))}}{{if gt $i 0}} {{end}}<br/>{{end}}
+{{template "horse-link" (hlink $p.CurrentBets "本期投注")}}/{{template "horse-link" (hlink $p.Mine "投注记录")}}<br/>{{template "horse-link" (hlink $p.History "历史查询")}}/{{template "horse-link" (hlink $p.Rules "游戏规则")}}<br/>
+{{if $p.Last}}<b>上{{$p.Last.PeriodID}}场开{{$p.Last.Result}}</b> {{template "horse-link" (hlink $p.Last.Winners "赢家")}}获{{$p.Last.WinAllMoney}}{{.MoneyName}}<br/><img src="/games/horse/{{$p.Last.Number}}.gif" alt="{{$p.Last.Number}}"/><br/>{{end}}
+{{if .Compact}}--------<br/><b>聊聊经验吧</b><br/>{{else}}</div><div class="subtitle">聊天交流 {{if $p.RefreshLink.Bound}}<a class="urlbtn" href="{{$p.RefreshLink.URL}}">刷新</a>{{else}}{{template "horse-link" (hlink $p.RefreshLink "刷新")}}{{end}}</div><div class="content">{{end}}
+{{template "horse-chat-form" .}}
+{{if gt $p.ShowChat 0}}{{range $i, $row := $p.ChatRows}}{{if not $.Compact}}<div class="{{hline $i}}">{{end}}{{template "horse-chat-row" (hchat $row $ $i)}}{{if not $.Compact}}</div>{{end}}{{end}}
+{{if hnil $p.ChatRows}}{{if .Compact}}暂无聊天记录！<br/>{{else}}<div class="tip">暂无聊天记录！</div>{{end}}{{else}}{{if .Compact}}{{template "horse-link" (hlink $p.ChatMore "更多聊天...")}}<br/>{{else}}<div class="bt1">{{template "horse-link" (hlink $p.ChatMore "查看更多...")}}</div>{{end}}{{end}}{{end}}
+{{if .Compact}}--------<br/><b>玩家排行</b><br/>{{else}}</div><div class="subtitle">玩家排行</div><div class="content">{{end}}
+{{template "horse-link" (hlink $p.WinnerRank "赢家排行")}}|{{template "horse-link" (hlink $p.MoneyRank "赚币排行")}}
+{{if .Compact}}<br/>--------<br/>{{else}}</div>{{end}}{{hrich $p.AdDown .PageContext}}
+{{if $p.IsManager}}{{if not .Compact}}<div class="tip">{{end}}【{{template "horse-link" (hlink $p.Config "参数属性配置")}}|{{template "horse-link" (hlink $p.Clear "清空开奖记录")}}】<br/>{{if .Compact}}--------<br/>{{else}}</div>{{end}}{{end}}
+{{if not .Compact}}<div class="btBox"><div class="bt2">{{end}}{{template "horse-link" (hlink $p.Center "返回游戏中心")}}{{if .Compact}}-{{else}} {{end}}{{template "horse-link" (hlink $p.Home "首页")}}{{if not .Compact}}</div></div>{{end}}
+{{end}}
+{{define "horse-doit-message"}}{{$p := .Doit}}
+{{if eq $p.Info "NULL"}}{{if .Compact}}<b>只能数值且不能为0！</b><br/>{{else}}<div class="tip">只能数值且不能为0！  </div>{{end}}
+{{else if and .Compact (eq $p.Info "REPEAT")}}<b>请不要发重复内容！</b><br/>
+{{else if eq $p.Info "WAITING"}}{{if not .Compact}}<div class="tip">{{end}}<b>请再过{{$p.WaitSeconds}}秒后操作！</b><br/>{{if not .Compact}}</div>{{end}}
+{{else if eq $p.Info "NUMBER"}}{{if .Compact}}<b>只能数值，或不在范围内！</b><br/>{{else}}<div class="tip"><b>只能录入数值！或不在范围内</b></div>{{end}}
+{{else if eq $p.Info "NOMONEY"}}{{if not .Compact}}<div class="tip">{{end}}<b>抱歉，你的{{.MoneyName}}不够了！</b>{{if .Compact}}<br/>{{else}}</div>{{end}}
+{{else if eq $p.Info "OK"}}<div class="tip">压注成功，{{template "horse-link" (hlink $p.SuccessReturn "返回")}}</div>{{end}}
+{{end}}
+{{define "horse-doit-body"}}{{$p := .Doit}}
+{{if not .Compact}}<div class="subtitle">{{.Title}}</div>{{end}}{{hrich .Error .PageContext}}{{template "horse-doit-message" .}}
+{{if ne $p.Info "OK"}}{{if not .Compact}}<div class="content">{{end}}<form name="gt"{{if $p.Form.Bound}} action="/games/horse/doit.html"{{else}} data-native-pending="{{$p.Form.PendingReason}}"{{end}} method="post">
+您目前共有{{$p.Balance}}个{{.MoneyName}}！<br/>还有{{$p.LeftTime}}开赛！<br/>
+压<b>{{$p.Choice}}号马</b><img src="/games/horse/{{$p.Choice}}.gif" alt="PIC"/><br/>请输入{{.MoneyName}}数量({{$p.Min}}-{{$p.Max}}):<br/>
+<input type="" name="mymoney" value="{{$p.Min}}" size="6"{{if not $p.Form.Bound}} disabled{{end}}/><br/>
+<input type="hidden" name="action" value="gomod"/><input type="hidden" name="classid" value="{{.ClassID}}"/><input type="hidden" name="siteid" value="{{.SiteID}}"/><input type="hidden" name="id" value="{{$p.PeriodID}}"/><input type="hidden" name="myhorse" value="{{$p.Choice}}"/><input type="hidden" name="sid" value="{{.SID}}"/>
+<input type="submit"{{if not .Compact}} name="bt"{{end}} value="确定压注"{{if not $p.Form.Bound}} disabled{{end}}/></form>
+{{if .Compact}}<br/>{{end}}<br/>说明:如果您获胜,您将获得奖金的{{$p.Percent}}%金币。{{if .Compact}}<br/>{{else}}</div>{{end}}{{end}}
+{{if not .Compact}}<div class="btBox"><div class="bt2">{{end}}{{template "horse-link" (hlink $p.Return (hlang .Lang "返回上级" "Back to list"))}} {{template "horse-link" (hlink $p.Home (hlang .Lang "返回首页" "Back to list"))}}{{if not .Compact}}</div></div>{{end}}
+{{end}}
+{{define "horse-history-body"}}{{$p := .History}}
+{{hrich .Error .PageContext}}{{if .Compact}}<b>赛马场前10期提示记录</b><br/>{{else}}<div class="subtitle">{{.Title}}</div><div class="content">赛马场前10场提示记录</div>{{end}}
+{{range $i, $row := $p.Rows}}{{if ne $row.Result ""}}{{if not $.Compact}}<div class="{{hline $i}}">{{end}}第{{template "horse-link" (hlink $row.Record $row.PeriodID)}}场{{$row.Result}}<img src="/games/horse/{{$row.Number}}.gif" alt="PIC"/>胜出{{if $.Compact}}<br/>{{else}}</div>{{end}}{{end}}{{end}}
+{{if hnil $p.Rows}}{{if .Compact}}暂无记录！<br/>{{else}}<div class="tip">暂无记录！</div>{{end}}{{end}}{{hrich $p.Pagination .PageContext}}
+{{if not .Compact}}<div class="btBox"><div class="bt2">{{end}}{{template "horse-link" (hlink $p.Return "返回赛马场游戏")}}{{if .Compact}}-{{else}} {{end}}{{template "horse-link" (hlink $p.Center "游戏中心")}} {{if not .Compact}}</div></div>{{end}}
+{{end}}
+{{define "horse-bets-body"}}{{$p := .Bets}}
+{{hrich .Error .PageContext}}{{if not .Compact}}<div class="subtitle">{{.Title}}</div><div class="content">{{end}}
+<form name="f"{{if $p.Form.Bound}} action="/games/horse/book_list.html"{{else}} data-native-pending="{{$p.Form.PendingReason}}"{{end}} method="get">
+会员ID：<input type="text" name="touserid" value="{{$p.ToUserID}}" size="8"{{if not $p.Form.Bound}} disabled{{end}}/><br/>
+期数：<input type="text" name="toid" value="{{$p.ToID}}" size="8"{{if not $p.Form.Bound}} disabled{{end}}/><br/>
+状态：<select name="towin"{{if .Compact}} value="{{$p.ToWin}}"{{end}}{{if not $p.Form.Bound}} disabled{{end}}>{{if .Compact}}<option value=""{{if eq $p.ToWin ""}} selected{{end}}>所有</option><option value="1"{{if eq $p.ToWin "1"}} selected{{end}}>获胜</option><option value="0"{{if eq $p.ToWin "0"}} selected{{end}}>失败</option>{{else}}<option value="{{$p.ToWin}}">{{$p.ToWin}}</option><option value="">所有</option><option value="1">1_获胜</option><option value="0">0_失败</option>{{end}}</select><br/>
+<input type="hidden" name="action" value="class"/><input type="hidden" name="siteid" value="{{.SiteID}}"/><input type="hidden" name="classid" value="{{.ClassID}}"/><input type="hidden" name="sid" value="{{.SID}}"/>
+<input type="submit"{{if not .Compact}} name="g"{{end}} value="{{hlang .Lang "搜索" "Search"}}"{{if not $p.Form.Bound}} disabled{{end}}/></form>{{if .Compact}} <br/>--------<br/>{{else}}</div>{{end}}
+{{range $i, $row := $p.Rows}}{{if not $.Compact}}<div class="{{hline $i}}">{{end}}{{template "horse-bet-row" (hbet $row $)}}{{if $.Compact}}<br/>{{else}}</div>{{end}}{{end}}
+{{if hnil $p.Rows}}{{if .Compact}}暂无记录！<br/>{{else}}<div class="tip">暂无记录！</div>{{end}}{{end}}{{hrich $p.Pagination .PageContext}}
+{{if not .Compact}}<div class="btBox"><div class="bt2">{{end}}{{template "horse-link" (hlink $p.Return "返回赛马场游戏")}}{{if .Compact}}-{{else}} {{end}}{{template "horse-link" (hlink $p.Center "游戏中心")}} {{if not .Compact}}</div></div>{{end}}
+{{end}}
+{{define "horse-info-body"}}{{$p := .Info}}
+{{if .Compact}}<b>赛马场游戏规则</b><br/>{{else}}<div class="subtitle">赛马场游戏规则</div><div class="content">{{end}}
+1.每隔{{$p.Minutes}}分钟开赛<br/>2.压中点数赔对应的倍数<br/>3.每次赢家获得奖金{{$p.Percent}}%<br/>4.每注下注范围：({{$p.Min}}-{{$p.Max}}{{.MoneyName}})<br/>
+{{if eq $p.TimesLimit "0"}}5.每期不限次数<br/>{{else}}5.每期最多投{{$p.TimesLimit}}次<br/>{{end}}
+{{if eq $p.MoneyLimit "0"}}6.每期不限投{{.MoneyName}}数量<br/>{{else}}6.每期最多投{{$p.MoneyLimit}}{{.MoneyName}}<br/>{{end}}
+{{if .Compact}}<br/>--------<br/>{{else}}</div><div class="btBox"><div class="bt2">{{end}}{{template "horse-link" (hlink $p.Return "返回上级")}}{{if .Compact}}-{{else}} {{end}}{{template "horse-link" (hlink $p.Home "返回首页")}}{{if not .Compact}}</div></div>{{end}}
+{{end}}
+{{define "horse-config-body"}}{{$p := .Config}}
+{{if .Compact}}{{hrich .Error .PageContext}}{{else}}<div class="subtitle">{{.Title}}</div>{{end}}
+{{if eq $p.Info "OK"}}{{if not .Compact}}<div class="tip">{{end}}<b>{{hlang .Lang "更新成功！" "Successfully Update"}}</b>{{if .Compact}}<br/>{{else}}</div>{{end}}{{else if eq $p.Info "NUMBER"}}{{if not .Compact}}<div class="tip">{{end}}<b>只能数值！</b>{{if .Compact}}<br/>{{else}}</div>{{end}}{{end}}
+{{if not .Compact}}<div class="content">{{end}}<form name="f"{{if $p.Form.Bound}} action="/games/horse/classconfigall.html"{{else}} data-native-pending="{{$p.Form.PendingReason}}"{{end}} method="post">
+{{range $i, $value := $p.Parameters}}[{{$i}}]{{hconfiglabel $i}}:{{if lt $i 10}}<br/>{{end}}<input type="text" name="par{{$i}}" size="{{if lt $i 10}}8{{else}}5{{end}}" value="{{$value}}"{{if not $p.Form.Bound}} disabled{{end}}/>
+{{if eq $i 0}}%{{else if and (eq $i 7) (not $.Compact)}}分钟{{else if eq $i 11}}次(0不限制){{else if eq $i 12}}{{$.MoneyName}}(0不限制){{end}}<br/>{{if eq $i 10}}(0-10行)<br/>{{end}}{{end}}
+<input type="hidden" name="action" value="gomod"/>{{if .Compact}}<input type="hidden" name="siteid" value="{{.SiteID}}"/><input type="hidden" name="classid" value="{{.ClassID}}"/>{{else}}<input type="hidden" name="classid" value="{{.ClassID}}"/><input type="hidden" name="siteid" value="{{.SiteID}}"/>{{end}}<input type="hidden" name="backtype" value="{{$p.BackType}}"/>
+{{if .Compact}}<input type="hidden" name="chkall" value="{{$p.CheckAll}}"/>{{end}}<input type="hidden" name="sid" value="{{.SID}}"/>
+<input type="submit"{{if not .Compact}} name="g"{{end}} value="{{if .Compact}}{{hlang .Lang "保 存" "Save"}}{{else}}{{hlang .Lang "保 存" "save"}}{{end}}"{{if not $p.Form.Bound}} disabled{{end}}/></form>{{if not .Compact}}</div><div class="bt1">{{end}}
+{{if or (eq $p.BackType "wap") (eq $p.BackType "gamesadmin")}}{{if or .Compact (eq $p.BackType "wap")}}<br/>{{end}}{{template "horse-link" (hlink $p.Return (hlang .Lang "返回上级" "Back to set"))}} {{end}}{{hrich .VersionSwitch .PageContext}}{{if not .Compact}}</div>{{end}}
+{{end}}
+{{define "horse-original-body"}}
+{{if .Compact}}<div class="kl-native-original-text"{{if and (ne .Kind "doit") (ne .Kind "classconfigall")}} align="{{.Position}}"{{end}}>{{end}}
+{{if .Index}}{{template "horse-index-body" .}}{{else if .Doit}}{{template "horse-doit-body" .}}{{else if .History}}{{template "horse-history-body" .}}{{else if .Bets}}{{template "horse-bets-body" .}}{{else if .Info}}{{template "horse-info-body" .}}{{else if .Config}}{{template "horse-config-body" .}}{{end}}
+{{if and .Compact (ne .Kind "classconfigall")}}{{hrich .VersionSwitch .PageContext}}{{end}}{{if .Compact}}</div>{{end}}
+{{end}}
+{{define "native-page-body"}}
+<main id="main" class="kl-native-main" data-native-slot="body" data-horse-version="{{.SourceVersion}}" data-horse-page="{{.Kind}}">
+{{if .Whole}}{{.WholeBody}}{{else}}{{template "horse-original-body" .}}{{end}}
+{{if or .Index .Info}}{{hrich .Error .PageContext}}{{end}}
+</main>
+{{end}}

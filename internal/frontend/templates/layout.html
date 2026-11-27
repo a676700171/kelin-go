@@ -1,0 +1,142 @@
+{{define "native-head"}}
+  {{template "native-head-meta" .}}
+  {{template "native-head-styles" .}}
+{{end}}
+
+{{define "native-head-meta"}}
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{.Title}}{{if .SiteName}} - {{.SiteName}}{{end}}</title>
+{{end}}
+
+{{define "native-head-styles"}}
+  {{range .Stylesheets}}<link rel="stylesheet" href="{{.}}">{{end}}
+  {{range $index, $css := .InlineCSS}}<style data-native-style="{{$index}}">{{$css}}</style>{{end}}
+  <link rel="stylesheet" href="{{.FrontendCSS}}">
+  <link rel="stylesheet" href="{{.CompactCSS}}">
+  {{if .HeaderScriptURL}}<script defer src="{{.HeaderScriptURL}}"></script>{{end}}
+{{end}}
+
+{{define "native-page-head"}}
+  {{template "native-head" .Layout}}
+  {{if .RefreshURL}}<meta http-equiv="refresh" content="2;url={{.RefreshURL}}">{{end}}
+{{end}}
+
+{{define "native-page-meta"}}
+  {{template "native-head-meta" .Layout}}
+  {{if .RefreshURL}}<meta http-equiv="refresh" content="2;url={{.RefreshURL}}">{{end}}
+{{end}}
+
+{{define "native-page-styles"}}{{template "native-head-styles" .Layout}}{{end}}
+
+{{define "native-header"}}
+  {{if .Header}}
+  {{template "native-selected-header" .}}
+  {{else}}
+  <header class="kl-native-header" data-native-slot="header">
+    <div class="kl-native-header__inner">
+      <a class="kl-native-brand" href="{{.HomeURL}}">{{if .SiteName}}{{.SiteName}}{{else}}{{.Labels.Home}}{{end}}</a>
+      <nav class="kl-native-nav" aria-label="{{.Labels.Home}}">
+        <a href="{{.HomeURL}}">{{.Labels.Home}}</a>
+        {{if .HasAccountNavigation}}
+          {{if .Member}}
+            <a data-account-link="myfile" href="{{.MyFileURL}}">{{.Labels.MyFile}}</a>
+            <a data-account-link="logout" href="{{.LogoutURL}}">{{.Labels.Logout}}</a>
+          {{else}}
+            <a data-account-link="login" href="{{.LoginURL}}">{{.Labels.Login}}</a>
+            {{if .RegisterURL}}<a data-account-link="register" href="{{.RegisterURL}}">{{.Labels.Register}}</a>{{else}}<span data-account-link="register" class="kl-native-nav-pending" aria-disabled="true" title="{{.RegistrationPendingReason}}">{{.Labels.Register}}</span>{{end}}
+          {{end}}
+        {{else}}<a href="{{.RegisterURL}}">{{.Labels.Register}}</a>{{end}}
+        <a class="kl-native-search" href="{{.SearchURL}}" aria-label="{{.Labels.Search}}" title="{{.Labels.Search}}">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m16 16 5 5"></path></svg>
+        </a>
+      </nav>
+    </div>
+  </header>
+  {{end}}
+{{end}}
+
+{{define "native-selected-header"}}
+<header class="kl-native-header kl-native-header--reference kl-native-header--interactive" data-native-slot="header" data-header-interaction="1" data-siteid="{{.HeaderSiteID}}" data-classid="{{.HeaderClassID}}">
+  <div class="kl-native-header__logo"><a href="{{.HomeURL}}"><img src="{{.Header.LogoURL}}" alt="{{.Header.LogoAlt}}" width="100" height="34"></a></div>
+  <div class="kl-native-header__actions">
+    {{if .HasAccountNavigation}}<a class="kl-native-header__user" data-account-link="{{if .Member}}myfile{{else}}login{{end}}" href="{{if .Member}}{{.MyFileURL}}{{else}}{{.LoginURL}}{{end}}" aria-label="{{if .Member}}{{.Labels.MyFile}}{{else}}{{.Labels.Login}}{{end}}"><img src="/Template/default/img/user-btn.png" alt="" width="30" height="30"></a>{{end}}
+    <a class="kl-native-search" data-header-search-toggle href="{{.SearchURL}}" {{if .HeaderSearchForm}}aria-controls="kl-header-search-form" aria-expanded="false"{{end}} aria-label="{{.Labels.Search}}" title="{{.Labels.Search}}"><img src="/Template/default/img/search-btn.png" alt="" width="30" height="30"></a>
+  </div>
+  <button type="button" class="kl-native-header__mask" data-header-mask hidden aria-label="{{.HeaderCloseLabel}}" tabindex="-1"></button>
+  {{if .HeaderSearchForm}}<form id="kl-header-search-form" name="g" class="kl-native-header__search-form" data-header-search-form data-classid="{{.HeaderSearchForm.ClassID}}" action="{{.HeaderSearchForm.SubmitURL}}" method="get" role="search" hidden>
+    <input type="hidden" name="siteid" value="{{.HeaderSearchForm.SiteID}}">
+    <input type="hidden" name="classid" value="{{.HeaderSearchForm.ClassID}}">
+    <input type="hidden" name="action" value="search">
+    <input type="hidden" name="type" value="title">
+    <input type="text" name="key" placeholder="请输入关键字" aria-label="{{.Labels.Search}}">
+    <button type="submit" aria-label="{{.Labels.Search}}"><img src="/Template/default/img/search-btn.png" alt="" width="30" height="30"></button>
+    <button type="button" data-header-search-close aria-label="{{.HeaderCloseLabel}}">&#215;</button>
+  </form>{{end}}
+  <details class="kl-native-header__menu" data-header-menu>
+    <summary aria-label="{{.MenuLabel}}" data-header-toggle aria-controls="kl-header-panel"><img src="/Template/default/img/menu-btn.png" alt="" width="30" height="30"></summary>
+  </details>
+    <aside id="kl-header-panel" class="aside kl-native-header__panel" data-header-panel aria-label="{{.MenuLabel}}">
+      {{if and .HasAccountNavigation .Member .Header.Member}}
+        {{template "native-header-member" .}}
+      {{else}}
+      {{if .HasAccountNavigation}}<nav class="kl-native-header__account{{if not .Member}} kl-native-header__account--guest{{end}}">
+        {{if .Member}}<a data-account-link="myfile" href="{{.MyFileURL}}">{{.Labels.MyFile}}</a><a data-account-link="logout" href="{{.LogoutURL}}">{{.Labels.Logout}}</a>
+        {{else}}<a data-account-link="login" href="{{.LoginURL}}"><img src="/Template/default/img/dl.png" alt="" width="40" height="40">{{if .Header.GuestAccountLabels}}{{.Header.GuestAccountLabels.Login}}{{else}}{{.Labels.Login}}{{end}}</a>{{if .RegisterURL}}<a data-account-link="register" href="{{.RegisterURL}}"><img src="/Template/default/img/zc.png" alt="" width="40" height="40">{{if .Header.GuestAccountLabels}}{{.Header.GuestAccountLabels.Registration}}{{else}}{{.Labels.Register}}{{end}}</a>{{else}}<span data-account-link="register" aria-disabled="true" title="{{.RegistrationPendingReason}}"><img src="/Template/default/img/zc.png" alt="" width="40" height="40">{{if .Header.GuestAccountLabels}}{{.Header.GuestAccountLabels.Registration}}{{else}}{{.Labels.Register}}{{end}}</span>{{end}}{{end}}
+      </nav>{{end}}
+      {{end}}
+      {{if not .Member}}<div class="kl-native-header__third-party" data-header-public>{{range .Header.ThirdParty}}{{if .URL}}<a data-provider="{{.Provider}}" href="{{.URL}}"><img src="{{.IconURL}}" alt="" width="20" height="20"> {{.Label}}</a>{{else}}<span data-provider="{{.Provider}}" aria-disabled="true" title="{{.PendingReason}}"><img src="{{.IconURL}}" alt="" width="20" height="20"> {{.Label}}</span>{{end}}{{end}}</div>{{end}}
+      <div class="nv"><ul data-header-public>{{range .Header.Menu}}<li>{{if .URL}}<a href="{{.URL}}">{{.Label}}</a>{{else}}<span aria-disabled="true" title="{{.PendingReason}}">{{.Label}}</span>{{end}}</li>{{end}}</ul></div>
+    </aside>
+</header>
+{{end}}
+
+
+{{define "native-header-member"}}
+  <div class="xk_userbg kl-native-header__member" data-header-member>
+    <ul class="xk_user">
+      <li class="kl-native-header__member-profile"><a data-account-link="myfile" href="{{.MyFileURL}}" aria-label="{{.Labels.MyFile}}"><div>
+        <span class="tx">{{if .Header.Member.Avatar}}<img src="{{.Header.Member.Avatar.URL}}" alt="{{.Header.Member.Avatar.Alt}}">{{end}}</span>
+        <span class="name"><span class="p1" data-header-member-display="nickname">{{template "native-header-member-nickname" .Header.Member}}</span><span class="p2"><span data-header-member-display="ui0">{{template "native-header-member-content" .Header.Member.UI0}}</span> <span data-header-member-display="ui2">{{template "native-header-member-content" .Header.Member.UI2}}</span></span></span>
+      </div></a></li>
+      <li class="kl-native-header__member-exit"><a data-account-link="logout" href="{{.LogoutURL}}" aria-label="{{.Labels.Logout}}" title="{{.Labels.Logout}}"><img src="/Template/default/img/userzx.png" alt="" width="30" height="40"></a></li>
+    </ul>
+    <ul class="xk_usercd">{{range .Header.Member.QuickLinks}}<li>{{if .URL}}<a data-header-member-link="{{.Key}}" href="{{.URL}}">{{.Label}}</a>{{else}}<span data-header-member-link="{{.Key}}" aria-disabled="true" title="{{.PendingReason}}">{{.Label}}</span>{{end}}</li>{{end}}</ul>
+  </div>
+{{end}}
+
+{{define "native-header-member-content"}}{{range .Parts}}{{if .Image}}<img data-header-member-part="image" src="{{.Image.URL}}" alt="{{.Image.Alt}}">{{else}}<span data-header-member-part="text">{{.Text}}</span>{{end}}{{end}}{{end}}
+
+{{define "native-header-member-nickname"}}{{range .Nickname.Parts}}{{if .Image}}<img data-header-member-part="image" src="{{.Image.URL}}" alt="{{.Image.Alt}}">{{else}}<span data-header-member-part="text"{{if $.NicknameColor}} style="color: #{{$.NicknameColor}}"{{end}}>{{.Text}}</span>{{end}}{{end}}{{end}}
+
+{{define "native-footer"}}
+  {{if .Footer}}<div class="kl-native-footer-slot" data-native-slot="footer">
+  {{if not .PartnerInContent}}{{template "native-footer-partners" .}}{{end}}
+  <footer class="kl-native-footer kl-native-footer--reference xk_quandibg"><div class="xk_quandi">
+    {{if .Footer.Links}}<h1>{{range $index, $link := .Footer.Links}}{{if $index}} | {{end}}{{template "native-public-display-link" $link}}{{end}}</h1>{{end}}
+    {{if .Footer.Copyright}}<p>{{range .Footer.Copyright}}{{if .Link}}{{template "native-public-display-link" .Link}}{{else}}{{.Text}}{{end}}{{end}}</p>{{end}}
+  </div></footer></div>
+  {{else}}
+  <footer class="kl-native-footer" data-native-slot="footer"><a href="{{.HomeURL}}">{{if .SiteName}}{{.SiteName}}{{else}}{{.Labels.Home}}{{end}}</a></footer>
+  {{end}}
+{{end}}
+
+{{define "native-footer-partners"}}
+  {{if .Footer}}{{if or .Footer.PartnerTitle .Footer.Partners .Footer.PartnerTools}}
+  <section class="kl-native-reference-partners" aria-label="{{.Footer.PartnerTitle}}">
+    <div class="tabBox"><div class="hd">
+      {{if .Footer.PartnerIcon}}<i class="iconfont title-ico" aria-hidden="true">{{.Footer.PartnerIcon}}</i>{{end}}<span>{{.Footer.PartnerTitle}}</span>
+      <ul>{{range .Footer.PartnerTools}}<li>{{template "native-public-display-link" .}}</li>{{end}}</ul>
+    </div></div>
+    <ul class="hang">{{range .Footer.Partners}}<li>{{template "native-public-display-link" .}}</li>{{end}}</ul>
+  </section>
+  {{end}}{{end}}
+{{end}}
+
+{{define "native-public-display-link"}}
+  {{if .URL}}<a href="{{.URL}}"{{if .Target}} target="{{.Target}}"{{end}}{{if .External}} rel="noopener"{{end}}>{{.Label}}</a>{{else}}<span aria-disabled="true" title="{{.PendingReason}}">{{.Label}}</span>{{end}}
+{{end}}
+
+{{define "native-breadcrumb"}}
+  {{if .Breadcrumbs}}<nav class="breadcrumb" aria-label="{{.BreadcrumbLabel}}">{{range .Breadcrumbs}}<span class="crust">{{if .URL}}<a href="{{.URL}}">{{.Label}}</a>{{else}}<span class="crumb" aria-current="page">{{.Label}}</span>{{end}}<span class="arrow" aria-hidden="true"><span></span></span></span>{{end}}</nav>{{end}}
+{{end}}

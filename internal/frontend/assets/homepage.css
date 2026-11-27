@@ -1,0 +1,43 @@
+.kl-native-homepage { overflow-wrap: anywhere; }
+/* The type selector wins over the later shared rule; the sticky header already occupies 44px. */
+main.kl-native-main.kl-native-homepage--reference { width: 100%; max-width: 720px; margin: 0 auto; box-shadow: 0 7px 17px #ccc; background: #f9f8f8; padding: 0; }
+/* The stored banner's 150px content height excludes its original padding. */
+.kl-homepage-content .search2 { box-sizing: content-box; }
+.kl-homepage-content #search-form2.search-form2 { display: flex; align-items: center; box-sizing: content-box; min-height: 0; height: 33px; line-height: 30px; padding-top: 0; padding-bottom: 0; }
+.kl-homepage-content #search-form2 .search-input2 { box-sizing: border-box; width: auto; min-width: 0; flex: 1 1 auto; min-height: 0; border: 0; }
+/* Keep this original input's text metrics when the shared compact sheet loads last. */
+html[data-kelin-unified="1"] .kl-homepage-content #search-form2 .search-input2 { height: 30px !important; padding: 0 3px !important; margin: 0 38px 0 0 !important; border-radius: 0 !important; font-size: 15px !important; font-family: Arial, sans-serif; line-height: 30px !important; }
+.kl-homepage-content #search-form2 .search-btn2 { box-sizing: border-box; min-height: 32px; height: 32px; width: 40px; top: 0; right: 0; margin: 0; padding: 0; background-position: center center; }
+/* Compact CSS otherwise shrinks this absolute icon button to its text width. */
+html[data-kelin-unified="1"] .kl-homepage-content #search-form2 .search-btn2 { position: absolute; width: 40px !important; padding: 0 !important; margin: 0 2px !important; }
+.kl-homepage-content img { max-width: 100%; height: auto; vertical-align: middle; }
+/* Original QR avatar is 72px content plus 4px padding on each side. */
+.kl-homepage-content .comiis_tg_tximg img { box-sizing: content-box; }
+.kl-homepage-content .kl-home-section + .kl-home-section { margin-top: 14px; }
+.kl-homepage-content .kl-home-section h2 { margin: 0 0 8px; font-size: 16px; }
+.kl-homepage-content .kl-home-links { display: flex; flex-wrap: wrap; gap: 6px 12px; }
+.kl-homepage-content .kl-home-list { margin: 0; padding: 0; list-style: none; }
+.kl-homepage-content .kl-home-list > li { padding: 6px 0; border-bottom: 1px solid var(--kl-native-border); }
+.kl-homepage-content .kl-home-pending { color: var(--kl-native-muted); font-size: 12px; }
+.kl-homepage-content .native-module-pending { display: block; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+/* Menu notes must contribute to row height instead of escaping fixed floats. */
+.kl-homepage-content .index-nav { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.kl-homepage-content .index-nav > li { float: none; width: auto; height: auto; min-width: 0; }
+.kl-homepage-content .index-nav .native-module-pending { font-size: 12px; }
+/* Inactive tab tools remain visible and the title keeps its own line if needed. */
+.kl-homepage-content .tabBox > .hd { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; height: auto; min-height: 45px; line-height: 24px; }
+.kl-homepage-content .tabBox > .hd > h3 { float: none; min-width: 0; max-width: 100%; }
+.kl-homepage-content .tabBox > .hd > ul { display: flex; flex-wrap: wrap; float: none; min-width: 0; max-width: 100%; margin-left: auto; }
+.kl-homepage-content .tabBox > .hd > ul > li { float: none; min-width: 0; max-width: 100%; }
+.kl-homepage-content .kl-home-detail { color: var(--kl-native-muted); font-size: 12px; }
+.kl-homepage-content .kl-home-image { max-height: 160px; object-fit: contain; }
+/* Native fallback renders tab content in order, not as a fixed-width slide strip. */
+.kl-homepage-content .swipe-wrap { width: 100% !important; height: auto !important; transform: none !important; }
+.kl-homepage-content .swipe-wrap > .touch_roll { float: none; width: 100% !important; height: auto !important; }
+/* Only the confirmed original tab widget is enhanced; other pending tools stay. */
+.kl-homepage-content #tabBox1[data-native-tabs="1"] > .hd > ul > li > a { display: block; min-height: 32px; height: 32px; padding: 0; line-height: 30px; }
+.kl-homepage-content #tabBox1[data-native-tabs="1"] > .bd { width: 100%; height: auto; touch-action: pan-y; }
+.kl-homepage-content #tabBox1[data-native-tabs="1"] > .bd > .con { width: 100%; height: auto; float: none; }
+.kl-homepage-content #tabBox1[data-native-tabs="1"] > .bd > .con[hidden] { display: none !important; }
+/* Preserve the original content-box row while allowing wrapped notes and floated links. */
+.kl-homepage-content #tabBox1[data-native-tabs="1"] > .bd > .con .zix_more { box-sizing: content-box; display: flow-root; height: auto; min-height: 35px; }

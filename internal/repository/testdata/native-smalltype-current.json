@@ -1,0 +1,4 @@
+{
+  "raw_sha256": "FE59AF305B87C9B3640D82111EC6D2AF6893686E8A25D9BAB027468FF107F1C8",
+  "ddl": "CREATE TABLE `wap2_smalltype` (\n  `id` bigint NOT NULL AUTO_INCREMENT,\n  `siteid` bigint NOT NULL,\n  `subclassName` varchar(500) COLLATE utf8mb4_bin NOT NULL,\n  `maker` bigint NOT NULL,\n  `rank` bigint NOT NULL DEFAULT '0',\n  `systype` varchar(50) COLLATE utf8mb4_bin NOT NULL,\n  `addtime` datetime(3) DEFAULT NULL,\n  `HangBiaoShi` int DEFAULT NULL,\n  PRIMARY KEY (`id`)\n) ENGINE=InnoDB AUTO_INCREMENT=107 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin ROW_FORMAT=DYNAMIC"
+}

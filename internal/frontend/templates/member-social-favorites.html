@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="{{.Layout.HTMLLang}}" data-kelin-unified="1">
+<head>{{template "native-head" .Layout}}</head>
+<body class="kl-native kl-native-reference">
+{{template "native-header" .Layout}}
+{{template "native-page-body" .}}
+{{template "native-footer" .Layout}}
+</body></html>
+
+{{define "member-social-link"}}{{if .URL}}<a href="{{.URL}}" data-link-key="{{.Key}}">{{.Label}}</a>{{else}}<span class="member-social-pending" aria-disabled="true" title="{{.PendingReason}}" data-link-key="{{.Key}}">{{.Label}}</span>{{end}}{{end}}
+{{define "member-social-hidden"}}{{range .}}<input type="hidden" name="{{.Name}}" value="{{.Value}}">{{end}}{{end}}
+{{define "member-social-pager"}}{{if .}}<div class="pg" data-member-pager><span>{{.Summary}}</span>{{range .Links}}{{template "member-social-link" .}} {{end}}{{if .Jump}}<form action="{{.Jump.ActionURL}}" method="get">{{template "member-social-hidden" .Jump.HiddenFields}}<label>{{.Jump.PageLabel}}<input name="page" type="number" min="1" size="3"></label><input type="submit" value="{{.Jump.SubmitLabel}}"></form>{{end}}</div>{{end}}{{end}}
+{{define "member-social-confirm"}}<form class="member-social-confirm" action="{{.Form.ActionURL}}" method="post">{{template "member-social-hidden" .Form.HiddenFields}}<button type="submit" class="member-social-link-button">{{.Label}}</button></form>{{end}}
+{{define "member-favorite-options"}}{{range .}}<option value="{{.Value}}"{{if .Selected}} selected{{end}}>{{.Label}}</option>{{end}}{{end}}
+
+{{define "native-page-body"}}
+<main class="mains member-social-favorites{{if .Text}} member-social-text{{end}}" data-native-slot="body" data-member-outcome="{{.Outcome}}">
+{{if .Safe}}<div class="subtitle">{{.Title}}</div><div class="tip" role="alert">{{.Feedback.Text}}</div><div class="btBox"><div class="bt2">{{template "member-social-link" .SourceReturn}} {{template "member-social-link" .Home}}</div></div>
+{{else if .Social}}
+{{with .Social}}
+{{if not $.Text}}<div class="subtitle">{{$.Title}}</div>{{end}}
+{{if eq .Kind "LIST"}}
+{{if .Feedback.Text}}<div class="tip"><b>{{.Feedback.Text}}</b></div>{{end}}
+{{if $.Text}}{{template "member-social-link" .SourceReturn}}<br>{{end}}
+<div class="content"><form name="f" action="/bbs/friendlist.html" method="{{if $.Text}}get{{else}}post{{end}}">
+输入会员ID:<input type="text" name="key" value="{{.Search.Key}}" size="8">
+{{template "member-social-hidden" .Search.HiddenFields}}
+<input type="submit" name="g" value="{{$.Labels.Search}}">
+{{if eq .FriendType "1"}}<br><b>以下用户将不能给你发站内信息！</b><br>{{end}}
+</form></div>
+{{if $.Text}}---------<br>{{end}}
+{{template "member-social-pager" .TopPager}}
+{{range $i,$r:=.Rows}}<div class="{{if $.Text}}member-social-text-row{{else}}{{if eq (mod $i 2) 0}}line1{{else}}line2{{end}}{{end}}" data-social-row="{{.ID}}">
+{{.IndexText}}.{{template "member-social-link" (operation .Profile .Nickname)}}[{{template "member-social-link" (operation .Message "发信")}}]
+{{if .Delete}}[{{template "member-social-link" (operation .Delete "删除")}}]{{end}}{{if .RemarkLink}}[{{template "member-social-link" (operation .RemarkLink "备注")}}]{{end}}
+{{if .Remark}}<br>备注:{{.Remark}}{{end}}<br>({{.Date}}){{if $.Text}}<br>{{end}}</div>{{end}}
+{{if .RowsNull}}<div class="tip">没有{{$.Title}}</div>{{end}}
+{{template "member-social-pager" .BottomPager}}
+<div class="btBox"><div class="bt1">{{template "member-social-link" .SourceReturn}} {{if .Clear}}{{template "member-social-link" .Clear}} {{end}}{{template "member-social-link" .Home}}</div></div>
+{{else if eq .Kind "REMARK"}}
+{{if .Feedback.Text}}{{if not $.Success}}<div class="tip">{{.Feedback.Text}}</div>{{end}}{{end}}
+<div class="content">{{if $.Success}}<b>{{.Feedback.Text}}</b><br>{{else}}
+<form name="gt" action="/bbs/friendlist_mod.html" method="post">{{if $.Text}}备注:{{else}}备注：<br>{{end}}
+<input type="text" class="txt" name="remark" value="{{.RemarkForm.Remark}}"><br>
+{{template "member-social-hidden" .RemarkForm.HiddenFields}}<input type="submit" class="btn" name="bt" value="{{$.Labels.Save}}"></form>{{end}}</div>
+<div class="btBox"><div class="bt1">{{template "member-social-link" .SourceReturn}}</div></div>
+{{else if eq .Kind "DELETE"}}
+{{if .Confirmation}}<div class="btBox"><div class="bt1">{{template "member-social-confirm" (confirmation .Confirmation $.Labels.Delete)}}<br></div></div>{{end}}
+{{if .Feedback.Text}}<div class="tip"><b>{{.Feedback.Text}}</b><br></div>{{end}}
+<div class="btBox"><div class="bt1">{{template "member-social-link" .SourceReturn}}</div></div>
+{{end}}{{end}}
+{{else if .Favorite}}
+{{with .Favorite}}
+{{if eq .Kind "OVERVIEW"}}
+{{if not $.Text}}<div class="title">{{$.Title}}</div>{{else}}{{template "member-social-link" .SourceReturn}}<br>{{end}}
+{{if $.Text}}--最新收藏--<br>{{else}}<div class="subtitle">最新收藏</div>{{end}}
+<div class="content">{{range .RecentItems}}{{.IndexText}}.<a href="{{.URL}}">{{.Title}}</a><br>{{end}}{{if .RowsNull}}没有记录<br>{{end}}</div>
+{{if $.Text}}--我的分类--<br>{{else}}<div class="subtitle">我的分类</div>{{end}}
+<div class="content">{{template "member-social-link" (operation .DefaultCategory "默认分类所有")}}<br>{{range .Categories}}{{template "member-social-link" (operation .Link .Title)}}<br>{{end}}{{if .CategoriesNull}}没有建分类，请先建立<br>{{end}}</div>
+{{if $.Text}}----------<br>{{end}}
+<div class="btBox"><div class="bt2">{{template "member-social-link" (operation .Add "添加收藏")}} {{template "member-social-link" (operation .AddCategory "添加分类")}}<br>{{template "member-social-link" .SourceReturn}} {{template "member-social-link" .Home}}</div></div>
+{{else if eq .Kind "LIST"}}
+{{if not $.Text}}<div class="subtitle">{{$.Title}}</div>{{end}}
+<div class="content">{{template "member-social-link" .SourceReturn}}<br><form name="f" action="/bbs/favlist.html" method="{{if $.Text}}get{{else}}post{{end}}">
+关键字:<input type="text" name="key" value="{{.ListForm.Key}}" size="5">{{template "member-social-hidden" .ListForm.HiddenFields}}<input type="submit" name="f" value="{{$.Labels.Search}}"></form></div>
+{{if $.Text}}---------<br>{{end}}{{template "member-social-pager" .TopPager}}
+{{range $i,$r:=.Items}}<div class="{{if $.Text}}member-social-text-row{{else}}{{if eq (mod $i 2) 0}}line1{{else}}line2{{end}}{{end}}" data-favorite-row="{{.ID}}">{{.IndexText}}.<a href="{{.URL}}">{{.Title}}</a>[{{template "member-social-link" (operation .Move "转移")}}.{{template "member-social-link" (operation .Delete "删除")}}]<br>({{.Date}}){{if $.Text}}<br>{{end}}</div>{{end}}
+{{if .RowsNull}}<div class="tip">没有记录</div>{{end}}{{template "member-social-pager" .BottomPager}}
+<div class="btBox"><div class="bt1">{{template "member-social-link" (operation .Add "添加本分类收藏")}} {{template "member-social-link" (operation .Clear (printf "清空%s" $.Title))}} {{template "member-social-link" (operation .Overview "返回上级")}} {{template "member-social-link" .Home}}</div></div>
+{{else if eq .Kind "ADD"}}
+{{if not $.Text}}<div class="subtitle">{{$.Title}}</div>{{end}}
+<div class="tip">{{if .Feedback.Text}}<b>{{.Feedback.Text}}</b><br>{{end}}</div>
+<div class="subtitle">{{template "member-social-link" .SourceReturn}}</div>
+<div class="content">{{if .AddForm}}<form name="f" action="/bbs/favlist_add.html" method="post">
+<select name="favtypeid" value="{{.FavTypeID}}">{{template "member-favorite-options" .AddForm.Options}}</select><br>
+说明*:<br><input type="text" name="title" value="{{.AddForm.Title}}"><br>
+地址*:<br><input type="text" name="url" value="{{.AddForm.URL}}"><br>
+{{template "member-social-hidden" .AddForm.HiddenFields}}<input type="submit" name="g" value="{{$.Labels.Add}}"></form>{{end}}</div>
+<div class="btBox"><div class="bt2">{{template "member-social-link" .Overview}} {{template "member-social-link" .Home}}</div></div>
+{{else if eq .Kind "MOVE"}}
+{{if not $.Text}}<div class="subtitle">{{$.Title}}</div>{{end}}
+<div class="tip">{{if .Feedback.Text}}<b>{{.Feedback.Text}}</b>{{end}}{{if $.Success}}<br>{{template "member-social-link" .SourceReturn}}<br>{{template "member-social-link" .Overview}}<br>{{end}}</div>
+<div class="content">原分类ID: {{.FavTypeID}}<br>转移后分类*:<br>
+<form name="go" action="/bbs/favlist_change.html" method="post"><select name="tofavtypeid" value="{{.FavTypeID}}">{{template "member-favorite-options" .MoveForm.Options}}</select><br>
+{{template "member-social-hidden" .MoveForm.HiddenFields}}<input type="submit" name="bt" value="{{$.Labels.Confirm}}"></form></div>
+<div class="btBox"><div class="bt1">{{template "member-social-link" .SourceReturn}}</div></div>
+{{else if eq .Kind "DELETE"}}
+{{if not $.Text}}<div class="subtitle">{{$.Title}}</div>{{end}}
+<div class="tip">{{if .Confirmation}}{{template "member-social-confirm" (confirmation .Confirmation $.Labels.Delete)}}<br>{{end}}{{if .Feedback.Text}}<b>{{.Feedback.Text}}</b><br>{{end}}</div>
+<div class="btBox"><div class="bt1">{{template "member-social-link" .SourceReturn}}</div></div>
+{{end}}{{end}}
+{{end}}
+</main>
+{{end}}
+

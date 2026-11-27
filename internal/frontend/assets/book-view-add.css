@@ -1,0 +1,33 @@
+/* Latest original post/editor structure; all rules are confined to this page. */
+.kl-book-view-add#main{max-width:720px;padding:0;box-shadow:none}
+.kl-book-view-add>.mains{padding:0}
+.kl-book-view-add [hidden]{display:none!important}
+.kl-book-view-add .content{overflow-wrap:anywhere}
+.kl-book-view-add input[type=text],.kl-book-view-add select,.kl-book-view-add button,.kl-book-view-add input[type=submit]{min-height:32px;box-sizing:border-box;max-width:100%;font:inherit}
+.kl-book-view-add input[name=book_title],.kl-book-view-add textarea{width:100%;box-sizing:border-box}
+.kl-book-view-add input[size="4"]{width:4.5em}
+.kl-book-view-add textarea{font:inherit;resize:vertical}
+.kl-book-view-add #editor-container{margin:10px 0;min-height:300px;border:1px solid #ddd;border-radius:4px;background:#fff;position:relative}
+.kl-book-view-add #editor-toolbar{padding:5px;background:#f5f5f5;border-bottom:1px solid #ddd;display:flex;flex-wrap:wrap;gap:2px;align-items:center}
+.kl-book-view-add .editor-btn{padding:4px 8px;min-width:32px;cursor:pointer;border:1px solid #ddd;border-radius:3px;background:#fff}
+.kl-book-view-add #editor-content{min-height:250px;padding:10px;outline:none;font-size:16px;line-height:1.5;cursor:text;overflow-y:auto;white-space:pre-wrap}
+.kl-book-view-add #editor-content img{max-width:100%;height:auto;display:block;margin:8px 0;border-radius:4px}
+.kl-book-view-add #editor-content ul,.kl-book-view-add #editor-content ol{padding-left:20px}
+.kl-book-view-add #editor-content table{border-collapse:collapse;width:100%}
+.kl-book-view-add #editor-content td,.kl-book-view-add #editor-content th{border:1px solid #ddd;padding:6px}
+.kl-book-view-add .kl-book-add-dialog{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:#fff;border:1px solid #ddd;padding:20px;border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,.15);z-index:1000;width:90%;max-width:400px;box-sizing:border-box}
+.kl-book-view-add .kl-book-add-dialog h4{margin-top:0}
+.kl-book-view-add .kl-book-add-dialog input{width:100%;margin-bottom:10px;padding:8px;border:1px solid #ddd;border-radius:4px}
+.kl-book-view-add .kl-book-add-dialog-actions{text-align:right}
+.kl-book-view-add .kl-book-add-dialog-actions button{padding:6px 12px;border:1px solid #ddd;background:#f5f5f5;border-radius:4px;cursor:pointer;margin-right:10px}
+.kl-book-view-add #insert-image,.kl-book-view-add #insert-link{border-color:#4caf50;background:#4caf50;color:#fff;margin-right:0}
+.kl-book-view-add #paste-mode-tip{border-color:#4caf50;z-index:1001;max-width:350px}
+.kl-book-view-add #paste-mode-tip h4{color:#4caf50}
+.kl-book-view-add #current-mode{font-weight:bold}
+.kl-book-view-add .kl-book-add-mode-tip{font-size:14px;margin:10px 0}
+.kl-book-view-add #paste-mode-tip .kl-book-add-dialog-actions{text-align:center;margin-top:15px}
+.kl-book-view-add #switch-to-text{border-color:#2196f3;background:#2196f3;color:#fff}
+.kl-book-view-add #editor-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:999}
+.kl-book-view-add .kl-book-add-pending{display:inline-block;overflow-wrap:anywhere}
+.kl-book-view-add .kl-book-add-pending small{display:block;font-size:11px;line-height:1.2}
+@media(max-width:768px){.kl-book-view-add #editor-container{min-height:250px}.kl-book-view-add #editor-content{min-height:200px}.kl-book-view-add #editor-toolbar{padding:4px;gap:3px}}

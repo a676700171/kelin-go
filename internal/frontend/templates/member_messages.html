@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="{{.Layout.HTMLLang}}" data-kelin-unified="1">
+<head>{{template "native-head" .Layout}}</head>
+<body class="kl-native kl-native-member-messages">
+{{template "native-header" .Layout}}
+{{template "native-page-body" .}}
+{{template "native-footer" .Layout}}
+</body>
+</html>
+
+{{define "MemberMessageLink"}}{{if .URL}}<a data-member-message-link="{{.Key}}" href="{{.URL}}">{{.Label}}</a>{{else}}<span data-member-message-link="{{.Key}}" aria-disabled="true" title="{{.PendingReason}}">{{.Label}}</span>{{end}}{{end}}
+{{define "MemberMessageHidden"}}{{range .}}<input type="hidden" name="{{.Name}}" value="{{.Value}}">{{end}}{{end}}
+{{define "MemberMessageContinue"}}<a class="urlbtn" data-member-message-link="{{.Key}}" href="{{.URL}}">{{.Label}}</a><br>{{end}}
+{{define "MemberMessageRow"}}<li data-member-message-row="{{.ID}}">{{if .Unread}}<div class="Unread" data-member-message-unread></div>{{end}}<a class="xinlist" href="{{.URL}}"><div class="icon-w"><img src="{{.Avatar.URL}}" alt="{{.Avatar.Alt}}"></div><div class="m-Contents"><h2>{{.Nickname}}<span class="right">{{.Date}}</span></h2><p>{{.Title}}</p></div></a></li>{{end}}
+{{define "MemberMessagePageLink"}}{{if .Current}}<strong data-member-message-current="{{.Label}}">{{.Label}}</strong>{{else}}<a data-member-message-link="{{.Key}}" href="{{.URL}}"{{if eq .Kind "previous"}} class="prev"{{else if eq .Kind "next"}} class="nxt"{{end}}>{{if eq .Kind "previous"}}&nbsp;&nbsp;{{else}}{{.Label}}{{end}}</a>{{end}}{{end}}
+
+{{define "native-page-body"}}
+<main class="main kl-member-messages" data-native-slot="body" data-member-message-kind="{{.Kind}}" data-member-message-outcome="{{.Outcome}}">
+{{.TopHTML}}
+{{if .Public}}<div class="subtitle">{{.Layout.Title}}</div><div class="tip" data-member-message-slot="message">{{.Message}}</div>
+{{else}}
+{{if .Password}}
+<div class="subtitle">{{.PasswordLabels.Title}}</div><div class="tip" role="alert" data-member-message-slot="password-message">{{.PasswordMessage}}</div>
+<div class="content"><form class="kl-member-message-password" name="go" action="{{.PasswordPrompt.FormActionURL}}" method="post" accept-charset="utf-8" autocomplete="off" data-member-message-slot="password-form">
+<label for="member-message-needpassword">{{.PasswordLabels.Password}}:</label><br><input type="password" id="member-message-needpassword" name="needpassword" autocomplete="current-password"><br>
+{{template "MemberMessageHidden" .PasswordPrompt.HiddenFields}}<input class="btn" type="submit" name="go" value="{{.PasswordLabels.Confirm}}"><br></form>
+{{.PasswordLabels.CurrentIP}}: {{.PasswordPrompt.ClientIP}}<br>{{.PasswordLabels.IPAdvice}}{{if .PasswordPrompt.ShowDisableHint}}<br>{{.PasswordLabels.DisableHint}}{{end}}</div>
+{{end}}
+{{if .IsList}}
+<div class="message-nav"><ul>{{range .List.Tabs}}<li{{if .Selected}} class="on"{{end}}>{{template "MemberMessageLink" .MemberMessageLink}}</li>{{end}}</ul></div>
+<div class="message-search"><form id="message-search-form" name="g" method="get" action="{{.List.Search.ActionURL}}" class="message-search-form" data-member-message-slot="search">
+<div id="search-hidden-params">{{template "MemberMessageHidden" .List.Search.HiddenFields}}</div>
+<input id="message-search-word" type="text" name="key" class="message-search-input" placeholder="{{.List.Search.Placeholder}}" aria-label="{{.Labels.Search}}">
+<input id="message-search-reset" type="reset" value=" " class="message-search-reset" hidden>
+<button type="submit" class="message-search-btn" aria-label="{{.Labels.Search}}"></button></form></div>
+<ul class="message-list" data-member-message-slot="rows">{{template "MemberMessageRow" .List.SystemNotice}}{{range .List.Rows}}{{template "MemberMessageRow" .}}{{end}}</ul>
+{{if eq .List.RowsState "EMPTY"}}<div class="tip" data-member-message-slot="empty">{{.List.EmptyMessage}}</div>{{end}}
+{{if .List.PageLinks}}<div class="kl-member-message-pages">{{range .List.PageLinks}}{{template "MemberMessageLink" .}}{{end}}</div>{{end}}
+{{if .List.PaginationFallbackText}}<div class="kl-member-message-pages" data-member-message-slot="pagination-fallback">{{.List.PaginationFallbackText}}</div>{{end}}
+{{with .List.Pagination}}{{if eq .Mode "html"}}
+<div class="pgs cl kl-member-message-pagination" data-member-message-slot="pagination"><div class="pg">
+{{range .Links}}{{if ne .Kind "next"}}{{template "MemberMessagePageLink" .}}{{end}}{{end}}
+<form name="go" method="get" action="{{.Jump.ActionURL}}" class="kl-member-message-page-jump" data-member-message-slot="page-jump">{{template "MemberMessageHidden" .Jump.HiddenFields}}
+<label><input type="text" name="page" class="px" size="2" title="&#x8F93;&#x5165;&#x9875;&#x7801;&#xFF0C;&#x6309;&#x56DE;&#x8F66;&#x5FEB;&#x901F;&#x8DF3;&#x8F6C;" value="{{.Jump.Value}}"><span title="&#x5171; {{.Pages}} &#x9875;"> / {{.Pages}} &#x9875;</span></label></form>
+{{range .Links}}{{if eq .Kind "next"}}{{template "MemberMessagePageLink" .}}{{end}}{{end}}
+</div></div>
+{{else}}{{if .Jump}}<div data-member-message-slot="pagination"><div class="btBox"><div class="bt2">{{range .Links}}<a data-member-message-link="{{.Key}}" href="{{.URL}}">{{.Label}}</a>{{end}}</div></div>
+<div class="showpage">&#x7B2C; {{.Page}}/{{.Pages}} &#x9875;&#xFF0C;&#x5171; {{.Total}} &#x6761;
+<form name="go" method="get" action="{{.Jump.ActionURL}}" class="kl-member-message-mobile-jump" data-member-message-slot="page-jump"><input type="text" name="page" value="{{.Jump.Value}}" data-role="none">{{template "MemberMessageHidden" .Jump.HiddenFields}}<input type="submit" name="go" class="urlbtn" value="&#x7FFB;&#x9875;" data-role="none"></form></div></div>{{end}}{{end}}{{end}}
+<div class="btBox"><div class="bt1">{{template "MemberMessageLink" .List.SendLink}}</div></div>
+<div class="btBox"><div class="bt1">{{template "MemberMessageLink" .List.ClearLink}}</div></div>
+{{end}}
+
+{{if .DiagnosticSend}}<div class="subtitle">{{.Labels.Compose}}</div><span data-member-message-slot="diagnostic">{{.DiagnosticHTML}}</span>{{if not .IsCompose}}<div class="tip" data-member-message-slot="message"><b>{{.Message}}</b>{{if .Diagnostic.Continue}}{{template "MemberMessageContinue" .Diagnostic.Continue}}{{end}}</div>{{end}}{{end}}
+{{if .IsCompose}}
+{{if not .DiagnosticSend}}<div class="subtitle">{{.Labels.Compose}}</div>{{end}}<div class="tip" data-member-message-slot="message">{{if .Message}}<b>{{.Message}}</b>{{if .DiagnosticSend}}<br>{{end}}{{end}}</div>
+<div class="content"><div class="bt1">{{range .Compose.Imports}}{{template "MemberMessageLink" .}}<br>{{end}}</div>
+<form name="f" action="{{.Compose.Form.ActionURL}}" method="post" data-member-message-slot="compose-form">
+<label for="member-message-recipient">{{.Labels.Recipient}}*:</label><br>
+<input id="member-message-recipient" type="text" name="touseridlist" value="{{.Compose.Form.Recipients}}"><br>{{.Labels.RecipientsHelp}}<br>
+<label for="member-message-content">{{.Labels.Content}}*:</label><br><textarea id="member-message-content" name="content" rows="5">{{.Compose.Form.Content}}</textarea><br>
+<label for="member-message-title">{{.Labels.Title}}:</label><br><input id="member-message-title" type="text" name="title" class="txt" value="{{.Compose.Form.Title}}"><br>
+{{if .Compose.Form.NeedPassword}}<label for="member-message-password">{{.Labels.Password}}*:</label><input id="member-message-password" type="password" name="needpw" value="" size="10" autocomplete="off"><br>{{end}}
+{{template "MemberMessageHidden" .Compose.Form.HiddenFields}}<input type="submit" name="g" class="btn" value="{{.Labels.Send}}">
+</form></div>
+{{end}}
+
+{{if .IsDetail}}
+<div class="message-top"><div class="back"><a href="{{.Detail.BackLink.URL}}" aria-label="{{.Labels.Back}}"></a></div>{{.Detail.PeerNickname}}
+<p class="data">ID:{{.Detail.PeerID}} {{if .Detail.Online}}{{.Labels.Online}}{{else}}{{.Labels.Offline}}{{end}}</p>
+<div class="home"><a href="{{.Detail.RefreshLink.URL}}" aria-label="{{.Labels.Refresh}}"></a></div></div>
+{{if .Detail.ReplyForm}}<div class="message-search"><form name="f" action="{{.Detail.ReplyForm.ActionURL}}" method="post" class="message-search-form message-reply-form" data-member-message-slot="reply-form">
+<textarea name="content" rows="3" class="message-search-input" placeholder="{{.Labels.Reply}}" aria-label="{{.Labels.Reply}}">{{.Detail.ReplyForm.Content}}</textarea>
+<div id="search-hidden-params">{{template "MemberMessageHidden" .Detail.ReplyForm.HiddenFields}}</div>
+<input type="submit" name="g" class="message-search-huifu" value=" " aria-label="{{.Labels.Send}}"></form></div>
+{{else}}<div class="tip" data-member-message-slot="reply-pending" aria-disabled="true">{{.Detail.ReplyPendingReason}}</div>{{end}}
+<div class="bfff" data-member-message-slot="chat">{{.ConversationHTML}}{{range .Chats}}<div class="message-chat" data-member-message-row="{{.ID}}">
+<span class="usertx {{if .Outgoing}}userrm{{else}}userlm{{end}}"><a href="{{.ProfileLink.URL}}"><img src="{{.Avatar.URL}}" alt="{{.Avatar.Alt}}"></a></span>
+<div class="{{if .Outgoing}}r{{else if .Selected}}l2{{else}}l{{end}}">{{.HTML}}<span class="date{{if not .Outgoing}} dl{{end}}">{{.Date}}</span></div></div>{{end}}
+<div class="tip">{{.Labels.Recent}}</div></div>
+<div class="btBox"><div class="bt2">{{range .Detail.DeleteLinks}}{{template "MemberMessageLink" .}}{{end}}</div></div>
+<div class="btBox"><div class="bt2">{{range .Detail.ViewLinks}}{{template "MemberMessageLink" .}}{{end}}</div></div>
+{{end}}
+
+{{if .IsDelete}}<div class="subtitle">{{.Labels.Delete}}</div>{{if .Message}}<div class="tip">{{.Message}}</div>{{end}}
+<div class="btBox"><div class="bt1" data-member-message-slot="delete-confirmation">
+{{if eq .Delete.Confirmation.Method "GET"}}<a href="{{.Delete.Confirmation.ActionURL}}">{{.Delete.Confirmation.Label}}</a>
+{{else}}<form method="post" action="{{.Delete.Confirmation.ActionURL}}">{{template "MemberMessageHidden" .Delete.Confirmation.HiddenFields}}<button type="submit" class="urlbtn">{{.Delete.Confirmation.Label}}</button></form>{{end}}
+</div></div>{{end}}
+{{if .Receipt}}<div class="subtitle">{{.Layout.Title}}</div><div class="tip" data-member-message-slot="receipt"><b>{{.Receipt.Message}}</b>{{if .Receipt.Continue}}{{template "MemberMessageContinue" .Receipt.Continue}}{{end}}</div>{{end}}
+{{if .Terminal}}<div class="subtitle">{{.Layout.Title}}</div><div class="tip" data-member-message-slot="terminal"><b>{{.Terminal.Message}}</b>{{if .Terminal.Continue}}{{template "MemberMessageContinue" .Terminal.Continue}}{{end}}</div>{{end}}
+{{end}}
+{{if .ShowReturns}}<div class="btBox"><div class="{{if or .Password (eq .Kind "DELETE")}}bt1{{else}}bt2{{end}}" data-member-message-slot="return">{{range .ReturnLinks}}{{template "MemberMessageLink" .}}{{end}}</div></div>{{end}}
+{{if .DiagnosticList}}<span data-member-message-slot="diagnostic">{{.DiagnosticHTML}}</span>{{end}}
+{{.BottomHTML}}
+</main>
+{{end}}

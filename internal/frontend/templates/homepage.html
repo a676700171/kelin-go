@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="{{.Layout.HTMLLang}}" data-kelin-unified="1">
+<head>{{template "native-head" .Layout}}</head>
+<body class="kl-native{{if .Ready}} kl-native-reference{{end}}">
+{{template "native-header" .Layout}}
+{{template "native-page-body" .}}
+{{template "native-footer" .Layout}}
+</body>
+</html>
+{{define "native-page-body"}}
+<main class="kl-native-main kl-native-homepage{{if .Ready}} kl-native-homepage--reference{{end}}" id="main" data-native-slot="body"{{if .Ready}} aria-label="{{.Layout.Title}}"{{end}}>
+  {{if .Ready}}
+    <div class="kl-homepage-content">
+      {{template "native-breadcrumb" .Layout}}
+      {{.ContentHTML}}
+      {{if .PartnerInContent}}{{template "native-footer-partners" .Layout}}{{end}}
+    </div>
+    <script src="{{.TabsScriptURL}}"></script>
+  {{else}}
+  <section class="kl-native-card" aria-labelledby="homepage-title">
+    <h1 id="homepage-title">{{.Layout.Title}}</h1>
+    {{if .Password}}
+      <div class="kl-native-message{{if eq .Outcome "PASSWORD_REQUIRED"}} kl-native-message--info{{end}}" role="alert">{{if .Message}}{{.Message}}{{else if eq .Outcome "PASSWORD_REJECTED"}}{{.PasswordLabels.Rejected}}{{else}}{{.PasswordLabels.Required}}{{end}}</div>
+      <form id="homepage-password-form" action="{{.Prompt.FormActionURL}}" method="post" accept-charset="utf-8">
+        {{range .Prompt.HiddenFields}}<input type="hidden" name="{{.Name}}" value="{{.Value}}">{{end}}
+        <div class="kl-native-field"><label for="homepage-password">{{.PasswordLabels.Password}}</label><input id="homepage-password" type="password" name="needpassword" autocomplete="current-password"></div>
+        <input class="kl-native-button" type="submit" name="go" value="{{.PasswordLabels.Confirm}}">
+      </form>
+      <p class="kl-native-help">{{.PasswordLabels.CurrentIP}}: {{.Prompt.ClientIP}}<br>{{.PasswordLabels.IPAdvice}}{{if .Prompt.ShowDisableHint}}<br>{{.PasswordLabels.DisableHint}}{{end}}</p>
+    {{else}}
+      <div class="kl-native-message" role="alert">{{.Message}}</div>
+    {{end}}
+  </section>
+  {{end}}
+</main>
+{{end}}

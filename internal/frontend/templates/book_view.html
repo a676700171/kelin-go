@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="{{.Layout.HTMLLang}}" data-kelin-unified="1">
+<head>{{template "book-view-head" .}}</head>
+<body class="kl-native">
+  {{template "native-header" .Layout}}
+  {{template "native-page-body" .}}
+  {{template "native-footer" .Layout}}
+</body>
+</html>
+
+{{define "book-view-head"}}
+  {{template "native-head" .Layout}}
+  {{if and .Ready .QuickReply}}<link rel="stylesheet" href="/Template/unified/kelin-book-replies-face.css?v=20261118-face-popup-v1"><script defer src="/Template/unified/kelin-book-replies-face.js?v=20261118-face-popup-v1"></script>{{end}}
+{{end}}
+
+{{define "native-page-head"}}{{template "book-view-head" .Page}}{{end}}
+
+{{define "book-replies-face-control"}}
+  <input type="hidden" name="face" value="{{.Face}}">
+  <span id="showfacelist"></span>
+  <button type="button" class="bbsface kl-replies-face-open" data-face-open aria-controls="SmohanFaceBox" aria-expanded="false" aria-label="{{.FaceLabel}}" title="{{.FaceLabel}}"></button>
+  <div id="SmohanFaceBox" class="kl-replies-face-box" data-face-box hidden role="dialog" aria-label="常用表情">
+    <span class="Corner"></span><div class="Content"><h3><span>常用表情</span><button type="button" class="close" data-face-close aria-label="关闭" title="关闭"></button></h3><ul>
+      {{range .FaceOptions}}<li><button type="button" data-face-insert="{{.InsertText}}"><img src="{{.ImageURL}}" alt="{{.Label}}"></button></li>{{else}}<li>无图</li>{{end}}
+    </ul></div>
+  </div>
+{{end}}
+
+{{define "book-view-link"}}
+  {{if .URL}}<a href="{{.URL}}" data-link-key="{{.Key}}">{{.Label}}</a>{{else}}<span class="kl-view-pending" data-link-key="{{.Key}}" aria-disabled="true" title="{{.PendingReason}}">{{.Label}} <small>{{.PendingReason}}</small></span>{{end}}
+{{end}}
+
+{{define "book-view-original-action"}}
+  {{if .URL}}<a class="{{.Class}}" href="{{.URL}}" data-link-key="{{.Key}}">{{.Label}}</a>{{else}}<span class="kl-view-pending" data-link-key="{{.Key}}" aria-disabled="true" title="{{.PendingReason}}">{{.Label}} <small>{{.PendingReason}}</small></span>{{end}}
+{{end}}
+
+{{define "book-view-original-field"}}
+  <span class="kl-view-field" data-field-key="{{.Key}}"><span class="kl-view-field-label">{{.Label}}:</span> {{if .Text}}{{.Text}}{{end}}{{if .Link}}{{template "book-view-link" .Link}}{{end}}</span>
+{{end}}
+
+{{define "book-view-original-name"}}
+  {{if and .ProfileLink .ProfileLink.URL}}<a class="kl-view-nickname" href="{{.ProfileLink.URL}}" data-link-key="{{.ProfileLink.Key}}" title="{{.ProfileLink.Label}}"{{if .Color}} style="color:#{{.Color}}"{{end}}>{{.Nickname}}</a>{{else}}<span class="kl-view-nickname"{{if .Color}} style="color:#{{.Color}}"{{end}}>{{.Nickname}}</span>{{end}}
+  <span class="Sex">{{range .Icons}}<img class="kl-view-author-icon" src="{{.URL}}" alt="{{.Alt}}" loading="lazy">{{end}}</span>
+{{end}}
+
+{{define "book-view-original-author"}}
+  <div class="bbslouzhu" data-author-id="{{.ID}}">
+    <div class="Head">{{if .Avatar}}<img class="kl-view-avatar" src="{{.Avatar.URL}}" alt="{{.Avatar.Alt}}" loading="lazy">{{else}}<span class="native-image-pending" aria-label="{{$.Nickname}}">{{$.ID}}</span>{{end}}</div>
+    <div class="r-item">
+      <div class="name">{{template "book-view-original-name" .}}</div>
+      {{if .Signature}}<p data-author-signature>{{.Signature}}</p>{{end}}
+    </div>
+  </div>
+  <div class="bbsdata" id="book-view-author-details" data-author-details>
+    <span class="kl-view-author-id">ID{{.ID}}</span>
+    {{range .Fields}}{{template "book-view-original-field" .}}{{end}}
+    {{if and .ProfileLink (not .ProfileLink.URL)}}{{template "book-view-link" .ProfileLink}}{{end}}
+    {{if .RelatedLinks}}<nav class="info" data-tools="author">{{range .RelatedLinks}}{{template "book-view-link" .}}{{end}}</nav>{{end}}
+  </div>
+{{end}}
+
+{{define "book-view-original-form"}}
+  <form class="kl-view-form" action="{{.ActionURL}}" method="post">
+    {{range $key, $value := .Hidden}}<input type="hidden" name="{{$key}}" value="{{$value}}">{{end}}
+    {{if .Message}}<p class="tip" role="status">{{.Message}}</p>{{end}}
+    {{if .ContentLabel}}<label class="kl-view-control" for="book-view-content"><span class="kl-native-visually-hidden">{{.ContentLabel}}</span><textarea class="KL_textarea" id="book-view-content" name="content" rows="5"></textarea></label>{{end}}
+    {{if .SecretLabel}}<label class="kl-view-secret" for="book-view-secret"><span>{{.SecretLabel}}</span><input id="book-view-secret" type="text" name="secret" autocomplete="off"></label>{{end}}
+    <div class="gdpl">
+      <div class="kl-view-reply-input-tools">
+        {{if .LeadingTools}}<nav data-tools="form">{{range .LeadingTools}}{{template "book-view-link" .}}{{end}}</nav>{{end}}
+        {{if .SendMessageLabel}}<label class="kl-view-checkbox"><input type="checkbox" name="sendmsg" value="1"><span>{{.SendMessageLabel}}</span></label>{{end}}
+      </div>
+      <button class="kl-view-reply-submit" type="submit">{{.SubmitLabel}}</button>
+      {{if .AttachmentTools}}<nav class="fujian" data-tools="form-attachments">{{range .AttachmentTools}}{{template "book-view-link" .}}{{end}}</nav>{{end}}
+    </div>
+  </form>
+{{end}}
+
+{{define "book-view-quick-reply"}}
+  {{$query := .OriginalQueryURL}}{{with .Form}}{{$form := .}}
+    {{if .Message}}<p class="tip" role="status">{{.Message}}</p>{{end}}
+    <form name="f" id="book-view-quick-form" class="kl-view-form" action="{{.ActionURL}}" method="post" accept-charset="utf-8" data-view-form-purpose="QUICK_REPLY" data-original-show-ajax="{{.ShowAjax}}" data-view-original-query="{{$query}}">
+      {{if .ShowAjax}}<p class="tip" data-view-quick-init-note role="status">&#24555;&#36895;&#22238;&#22797;&#23578;&#26410;&#23601;&#32490;&#65292;&#35831;&#21047;&#26032;&#39029;&#38754;&#21518;&#20877;&#35797;&#12290;</p>{{end}}
+      <p class="num">{{.ReplyLabel}}</p>
+      <textarea name="content" id="content" rows="5" class="KL_textarea" aria-label="{{.ContentLabel}}">{{.Content}}</textarea><br>
+      {{if .SecretLabel}}<label>{{.SecretLabel}}*:<input type="text" name="secret" value="" size="10" autocomplete="off"></label><br>{{end}}
+      <input type="hidden" name="action" value="{{index .Hidden "action"}}">
+      <input type="hidden" name="id" value="{{index .Hidden "id"}}">
+      <input type="hidden" name="siteid" value="{{index .Hidden "siteid"}}">
+      <input type="hidden" name="lpage" value="{{index .Hidden "lpage"}}">
+      <input type="hidden" name="classid" value="{{index .Hidden "classid"}}">
+      <input type="hidden" name="reply" value="{{index .Hidden "reply"}}">
+      <input type="hidden" name="replyid" value="{{index .Hidden "replyid"}}">
+      <input type="hidden" name="touserid" value="{{index .Hidden "touserid"}}">
+      <input type="hidden" name="sid" value="{{index .Hidden "sid"}}">
+      <input type="hidden" name="csrf" value="{{index .Hidden "csrf"}}">
+      <div class="gdpl">
+        {{template "book-replies-face-control" .}}
+        <label><input type="checkbox" name="sendmsg" value="1"{{if .SendMessage}} checked{{end}}> <y>{{.SendMessageLabel}}</y></label>
+        {{if .SendMessage2Label}}<label><input type="checkbox" name="sendmsg2" value="1"{{if .SendMessage2}} checked{{end}}> <y>{{.SendMessage2Label}}</y></label>{{end}}
+        {{if .ShowAjax}}<input type="button" name="g" class="open2" id="submit" value="{{.SubmitLabel}}">{{else}}<input type="submit" name="g" class="open2" id="submit" value="{{.SubmitLabel}}">{{end}}
+        {{if .Tools}}<nav class="fujian" id="reset" data-tools="quick-reply">{{range .Tools}}{{template "book-view-link" .}}{{end}}</nav>{{end}}
+      </div>
+    </form>
+  {{end}}
+{{end}}
+
+{{define "native-page-body"}}
+  <main class="aside-left kl-native-main kl-book-view kl-book-view--reference" id="main" data-native-slot="body" data-book-state="{{.Outcome}}" data-view-outcome="{{.Outcome}}" data-post-id="{{if .Ready}}{{.ID}}{{end}}" data-view-site-id="{{.SiteID}}" data-view-class-id="{{if .Ready}}{{.ClassID}}{{end}}">
+    <div class="mains">
+      {{template "native-breadcrumb" .Layout}}
+      {{if .Ready}}
+        {{if .TopHTML}}<div class="kl-view-fragment" data-view-slot="top">{{.TopHTML}}</div>{{end}}
+        {{if .Message}}<div class="tip" role="status" data-view-slot="message">{{.Message}}</div>{{end}}
+        <div class="content2">
+          <header class="bbsvivetop" data-view-slot="heading">
+            <h2 class="titleview" id="book-view-title">{{.Title}}</h2>
+            <div class="subtitleview2"><time>{{.Date}}</time> <span>{{.Labels.Popularity}} {{.Views}}</span> <span class="kl-view-class">{{if .ClassLink}}{{template "book-view-link" .ClassLink}}{{else}}{{.ClassName}}{{end}}</span></div>
+          </header>
+          <div class="bbscontent">
+            {{if .Metadata}}<div class="kl-view-metadata" data-view-slot="metadata">{{range .Metadata}}<div class="con">{{template "book-view-original-field" .}}</div>{{end}}</div>{{end}}
+            <div class="kl-view-content" data-view-slot="content" data-view-content="body">{{.BodyHTML}}</div>
+            {{if .BodyLinks}}<nav class="fujian" data-view-slot="body-links">{{range .BodyLinks}}{{template "book-view-link" .}}{{end}}</nav>{{end}}
+            {{if .Vote}}<section class="fujian kl-view-vote" data-view-slot="vote" aria-label="{{.Labels.Vote}}"><h3>{{.Vote.Title}}</h3>{{if .Vote.Message}}<p>{{.Vote.Message}}</p>{{end}}<ol>{{range .Vote.Options}}<li data-vote-id="{{.ID}}">[{{template "book-view-link" .Action}}] <span>{{.Sequence}}. {{.Title}} ({{.Count}})</span></li>{{end}}</ol></section>{{end}}
+            {{if .LockReason}}<div class="Record" data-view-slot="lock">{{.LockReason}}{{if .LockMore}} {{template "book-view-link" .LockMore}}{{end}}</div>{{end}}
+          </div>
+          <section class="kl-view-author-section" data-view-slot="author" aria-label="{{.Labels.Author}}">
+            {{if .OriginalAuthor}}{{template "book-view-original-author" .OriginalAuthor}}{{else}}<p class="kl-view-pending">{{.AuthorPendingReason}}</p>{{end}}
+          </section>
+          <div class="share-area" data-view-slot="actions">
+            {{range .ShareActions}}{{template "book-view-original-action" .}}{{end}}
+            {{if .OriginalAuthor}}<button class="bbs-data" type="button" data-view-toggle="author" aria-controls="book-view-author-details" aria-expanded="true" aria-label="{{.Labels.AuthorDetails}}" title="{{.Labels.AuthorDetails}}" hidden><span class="kl-native-visually-hidden">{{.Labels.AuthorDetails}}</span></button>{{end}}
+            {{if .MoreActions}}<button class="bbs-more" type="button" data-view-toggle="more" aria-controls="book-view-more-actions" aria-expanded="true" aria-label="{{.Labels.MoreActions}}" title="{{.Labels.MoreActions}}" hidden><span class="kl-native-visually-hidden">{{.Labels.MoreActions}}</span></button>{{end}}
+          </div>
+          {{if .HTMLActionPending}}<p class="native-widget-pending" data-view-action-pending>{{.Labels.HTMLActionPending}}: {{.HTMLActionPending}}</p>{{end}}
+          {{if .MoreActions}}<nav class="listcd" id="book-view-more-actions" data-view-more-actions>{{range .MoreActions}}{{template "book-view-original-action" .}}{{end}}</nav>{{end}}
+          {{if .OtherActions}}<nav class="kl-view-extra-actions" data-view-extra-actions>{{range .OtherActions}}{{template "book-view-original-action" .}}{{end}}</nav>{{end}}
+          {{if .PreviousNext}}<nav class="nexttitle" data-view-slot="previous-next" aria-label="{{.Labels.PreviousNext}}">{{range .PreviousNext}}{{template "book-view-link" .}}{{end}}</nav>{{end}}
+        </div>
+        <section class="pj" data-view-slot="reply-entry">
+          <div id="comments"><div class="comment-post" id="comment-post">
+            <h3>{{if .QuickReply}}{{.QuickReply.Form.Title}}{{else}}{{.Labels.PublishReply}}{{end}}</h3>
+            {{if .QuickReply}}{{template "book-view-quick-reply" .QuickReply}}{{else if .OriginalReplyForm}}{{template "book-view-original-form" .OriginalReplyForm}}{{else}}<p class="kl-view-pending">{{.ReplyPendingReason}}</p>{{end}}
+          </div></div>
+        </section>
+        <section id="bbsrelist" data-view-slot="replies" data-reply-state="{{.ReplyState}}" aria-label="{{.Labels.Replies}}">
+          {{if .ReplySummary}}<p class="kl-view-reply-summary">{{.ReplySummary}}</p>{{end}}
+          {{if .ReplyMessage}}<p class="tip">{{.ReplyMessage}}</p>{{end}}
+          {{range .ReplyRows}}
+            <article class="{{.RowClass}} kl-view-reply" data-reply-id="{{.ID}}">
+              <table class="kl-view-reply-table"><tbody><tr>
+                <td class="kl-view-reply-left">
+                  {{if .Author.Avatar}}<img class="kl-view-avatar" src="{{.Author.Avatar.URL}}" alt="{{.Author.Avatar.Alt}}" loading="lazy">{{else}}<span class="native-image-pending">{{.Author.ID}}</span>{{end}}
+                  <p class="kl-view-floor">{{.DisplayFloor}}</p>
+                </td>
+                <td class="kl-view-reply-right">
+                  <header class="kl-view-reply-name">{{template "book-view-original-name" .OriginalAuthor}}<time class="right" datetime="{{.Date}}">{{.DisplayDate}}</time></header>
+                  {{if .Author.Fields}}<div class="kl-view-reply-author-fields">{{range .Author.Fields}}{{template "book-view-original-field" .}}{{end}}</div>{{end}}
+                  {{if and .OriginalAuthor.ProfileLink (not .OriginalAuthor.ProfileLink.URL)}}{{template "book-view-link" .OriginalAuthor.ProfileLink}}{{end}}
+                  {{if .OriginalAuthor.RelatedLinks}}<nav class="kl-view-reply-author-links">{{range .OriginalAuthor.RelatedLinks}}{{template "book-view-link" .}}{{end}}</nav>{{end}}
+                  {{if .Author.Signature}}<p class="kl-view-reply-signature">{{.Author.Signature}}</p>{{end}}
+                  <div class="kl-view-content">{{.ContentHTML}}</div>
+                  {{if .Attachments}}<div class="fujian kl-view-attachments" aria-label="{{$.Labels.Attachments}}">{{template "book-view-link" .Attachments}}</div>{{end}}
+                  <div class="kl-view-reply-actions">{{if .Reward}}<strong class="kl-view-reward">{{$.Labels.Reward}}: {{.Reward}}</strong>{{end}}{{if .Actions}}<nav data-tools="reply">{{range .Actions}}{{template "book-view-link" .}}{{end}}</nav>{{end}}</div>
+                </td>
+              </tr></tbody></table>
+            </article>
+          {{end}}
+        </section>
+        {{if .ReplyPageLinks}}<div class="btBox"><nav class="bt2" data-view-slot="reply-pages">{{range .ReplyPageLinks}}{{template "book-view-link" .}}{{end}}</nav></div>{{end}}
+        {{if .ReplyTools}}<div class="btBox"><nav class="bt2" data-view-slot="reply-tools">{{range .ReplyTools}}{{template "book-view-link" .}}{{end}}</nav></div>{{end}}
+        {{if .BottomHTML}}<div class="kl-view-fragment" data-view-slot="bottom">{{.BottomHTML}}</div>{{end}}
+        {{if .DownHTML}}<div class="kl-view-fragment" data-view-slot="down">{{.DownHTML}}</div>{{else if .ReturnLinks}}<div class="btBox"><nav class="bt2" data-view-slot="return" data-tools="return" aria-label="{{.Labels.Return}}">{{range .ReturnLinks}}{{template "book-view-link" .}}{{end}}</nav></div>{{end}}
+        {{if .FooterHTML}}<div class="kl-view-fragment" data-view-slot="note">{{.FooterHTML}}</div>{{end}}
+      {{else}}
+        <section class="content" aria-labelledby="book-view-title">
+          <h1 id="book-view-title">{{.Labels.PageTitle}}</h1>
+          <div class="tip" role="alert" data-view-slot="message">{{.Message}}</div>
+          {{if .LockReason}}<div class="Record" data-view-slot="lock">{{.LockReason}}{{if .LockMore}} {{template "book-view-link" .LockMore}}{{end}}</div>{{end}}
+          {{if eq .Outcome "CONFIRM"}}{{if .OriginalConfirmation}}<section data-view-slot="confirmation">{{template "book-view-original-form" .OriginalConfirmation}}</section>{{end}}{{end}}
+          {{if .ReturnLinks}}<div class="btBox"><nav class="bt2" data-view-slot="return" data-tools="return" aria-label="{{.Labels.Return}}">{{range .ReturnLinks}}{{template "book-view-link" .}}{{end}}</nav></div>{{end}}
+        </section>
+      {{end}}
+    </div>
+    {{if .Ready}}<script defer src="{{.ScriptURL}}"></script>{{end}}
+  </main>
+{{end}}

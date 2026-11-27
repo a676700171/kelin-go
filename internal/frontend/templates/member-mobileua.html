@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="{{.Layout.HTMLLang}}" data-kelin-unified="1">
+<head>{{template "native-head" .Layout}}</head>
+<body class="kl-native kl-native-reference">
+{{template "native-header" .Layout}}
+{{template "member-mobileua-body" .}}
+{{template "native-footer" .Layout}}
+</body>
+</html>
+{{define "native-page-body"}}{{template "member-mobileua-body" .}}{{end}}
+{{define "member-mobileua-link"}}{{if .URL}}<a href="{{.URL}}" data-mobileua-operation="{{.Key}}">{{.Label}}</a>{{else}}<span data-mobileua-operation="{{.Key}}" data-pending-reason="{{.PendingReason}}" title="{{.PendingReason}}">{{.Label}}</span>{{end}}{{end}}
+{{define "member-mobileua-body"}}
+<main class="kl-native-main kl-member-mobileua" id="main" data-native-slot="body">
+{{if .Text}}<p align="left">{{else}}<div class="subtitle">{{.Title}}</div>{{end}}
+{{if .Detail}}
+{{if not .Text}}<div class="content">{{end}}
+{{with .Data}}<span data-mobileua-row="mode">型号:{{.Mode}}</span><br>
+<span data-mobileua-row="brand">品牌:{{.NameCN}}({{.NameEN}})</span><br>
+<span data-mobileua-row="series">系列:{{.Series}}</span><br>
+<span data-mobileua-row="system">系统:{{.OSystem}}</span><br>
+<span data-mobileua-row="screen">屏幕:{{.WidthPX}}X{{.HeightPX}} 像素</span><br>
+<span data-mobileua-row="version">上网:{{.Version}}</span>{{end}}{{.Description}}
+{{if not .Text}}</div><div class="line2">{{else}}<br>{{end}}
+<b data-mobileua-timer-url="{{.Timer.URL}}" data-mobileua-timer-seconds="{{.Timer.Seconds}}" data-mobileua-site="{{.SiteID}}">30秒后自动跳转...<br>你还可以：</b><br>
+{{template "member-mobileua-link" .Data.SelectScreen}}<br>
+{{template "member-mobileua-link" .Data.SelectFullWidth}}<br>
+{{if not .Text}}</div><div class="line1">{{end}}
+{{template "member-mobileua-link" .Data.Correct}}<br>
+{{template "member-mobileua-link" .Data.Reselect}}<br>
+{{if not .Text}}</div><div class="tip">提醒:要保存到我的资料中请点击以上按钮！</div>{{end}}
+{{else}}
+{{if not .Text}}<div class="tip">{{end}}{{if .Message}}<b role="status">{{.Message}}</b><br>{{end}}{{if not .Text}}</div>{{end}}
+{{if .AddForm}}
+{{if not .Text}}<div class="content">{{end}}
+<form name="f" action="{{.Form.ActionURL}}" method="post">
+中文品牌{{if not .Text}}*{{end}}:<br><select name="namecn">{{if not .Text}}<option value="{{.Form.NameCN}}">{{.Form.NameCN}}</option>{{end}}{{range .Form.Brands}}<option value="{{.Value}}">{{.Label}}</option>{{end}}<option value="">留空-暂时不知道</option></select><br>
+英文品牌:<br><input type="text" name="nameen" value="{{.Form.NameEN}}"><br>
+手机型号:<br><input type="text" name="mode" value="{{.Form.Mode}}"><br>
+所属系列:<br><select name="series">{{if not .Text}}<option value="{{.Form.Series}}">{{.Form.Series}}</option>{{end}}{{range .Form.Serials}}<option value="{{.Value}}">{{.Label}}</option>{{end}}<option value="">留空-暂时不知道</option></select><br>
+操作系统:<br><select name="osystem">{{if not .Text}}<option value="{{.Form.OSystem}}">{{.Form.OSystem}}</option>{{end}}{{range .Form.Platforms}}<option value="{{.Value}}">{{.Label}}</option>{{end}}<option value="">留空-暂时不知道</option></select><br>
+{{if .Text}}手机屏幕{{else}}屏幕宽度{{end}}:<br><select name="screen">{{if not .Text}}<option value="{{.Form.Screen}}">{{.Form.Screen}}</option>{{end}}{{range .Form.Screens}}<option value="{{.Value}}">{{.Label}}</option>{{end}}<option value="0X0">留空-暂时不知道</option></select><br>
+浏览器支持:<br><select name="version"><option value="不清楚">不清楚</option><option value="WAP1.0">WAP1.0</option><option value="WAP2.0">WAP2.0</option><option value="电脑WEB">电脑WEB</option><option value="全支持">全支持</option></select><br>
+{{range .Hidden}}<input type="hidden" name="{{.Name}}" value="{{.Value}}">{{end}}
+<input type="submit" name="g" class="btn" value="{{if eq .Lang "2"}}submit{{else}}提 交{{end}}">
+</form>{{if not .Text}}</div>{{end}}
+{{end}}
+{{end}}
+{{if .Text}}<br>{{template "member-mobileua-link" .SourceReturn}} {{if .HasParent}}<br>{{template "member-mobileua-link" .Parent}} {{end}}{{template "member-mobileua-link" .Home}}{{range .Tail}}{{if .Break}}<br>{{else if .Link}}{{template "member-mobileua-link" .Link}}{{else}}{{.Text}}{{end}}{{end}}</p>
+{{else}}<div class="btBox"><div class="bt2">{{template "member-mobileua-link" .SourceReturn}} {{if .HasParent}}{{template "member-mobileua-link" .Parent}}{{else}}{{template "member-mobileua-link" .Home}}{{end}}</div></div>{{end}}
+{{if .Detail}}<script defer src="{{.ScriptURL}}"></script>{{end}}
+</main>
+{{end}}

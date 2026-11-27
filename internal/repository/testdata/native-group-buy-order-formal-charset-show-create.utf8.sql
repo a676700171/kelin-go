@@ -1,0 +1,20 @@
+CREATE TABLE `chinabank_wap_order` (
+  `id` bigint NOT NULL AUTO_INCREMENT,
+  `siteid` bigint NOT NULL,
+  `userid` bigint NOT NULL,
+  `orderID` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL,
+  `Amount` decimal(19,4) NOT NULL,
+  `cardNO` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL,
+  `cardPwd` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL,
+  `FrpID` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL,
+  `Code` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL DEFAULT '0',
+  `CodeInfo` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL,
+  `addtime` datetime(3) NOT NULL,
+  `bankType` int NOT NULL DEFAULT '0',
+  `HangBiaoShi` int DEFAULT NULL,
+  `leftmoney` decimal(19,4) DEFAULT NULL,
+  `opera_userid` bigint DEFAULT '0',
+  `opera_nickname` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL,
+  `IP` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin ROW_FORMAT=DYNAMIC

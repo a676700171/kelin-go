@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="{{.Layout.HTMLLang}}" data-kelin-unified="1">
+<head>{{template "native-head" .Layout}}</head>
+<body class="kl-native kl-native-reference">
+{{template "native-header" .Layout}}
+{{template "member-editors-body" .}}
+{{template "native-footer" .Layout}}
+</body>
+</html>
+{{define "native-page-body"}}{{template "member-editors-body" .}}{{end}}
+{{define "member-editor-link"}}{{if .URL}}<a href="{{.URL}}" data-member-editor-link="{{.Key}}">{{.Label}}</a>{{else}}<span data-member-editor-link="{{.Key}}" data-pending-reason="{{.PendingReason}}" title="{{.PendingReason}}">{{.Label}}</span>{{end}}{{end}}
+{{define "member-editor-hidden"}}{{range .}}<input type="hidden" name="{{.Name}}" value="{{.Value}}">{{end}}{{end}}
+{{define "member-editor-tail"}}{{range .}}{{if .Break}}<br>{{else if .Link}}{{template "member-editor-link" .Link}}{{else}}{{.Text}}{{end}}{{end}}{{end}}
+{{define "member-editor-avatar"}}
+&#25105;&#29616;&#22312;&#30340;&#22836;&#20687;&#65306;<br>{{.Current}}<br>
+<div class="linkbtn"><b>A.&#36873;&#25321;&#31995;&#32479;&#22836;&#20687;&#65306;</b><br>
+<img src="{{.SystemImageURL}}" alt="">
+{{if .Male.URL}}<a href="{{.Male.URL}}" data-member-editor-link="male">&#30007;</a>{{end}}
+{{with .Previous}}<a href="{{.URL}}" data-member-editor-link="previous">&#19978;&#19968;&#24352;</a>{{end}}
+{{with .Next}}<a href="{{.URL}}" data-member-editor-link="next">&#19979;&#19968;&#24352;</a>{{end}}
+{{if .Female.URL}}<a href="{{.Female.URL}}" data-member-editor-link="female">&#22899;</a>{{end}}</div>
+<b>B.&#33258;&#23450;&#20041;&#29031;&#29255;&#22320;&#22336;&#65306;</b><br>
+{{.HTTPPrefix}}<input type="text" name="toheadimg" class="txt" value=""><br>
+(&#26041;&#27861;&#19968;:&#35770;&#22363;&#19978;&#20256;&#30456;&#29255;&#20363;&#36755;&#20837;:bbs/upload/123.gif)<br>
+(&#26041;&#27861;&#20108;:&#30456;&#20876;&#19978;&#20256;&#21518;&#65292;&#30452;&#25509;&#35774;&#20026;&#22836;&#20687;)<br>
+{{end}}
+{{define "member-editor-form"}}
+{{if .Card}}<strong>&#31227;&#21160;&#21517;&#29255;(&#21517;&#29255;&#25628;&#32034;)&#65306;</strong><br>{{end}}
+<form name="f" action="{{.Form.ActionURL}}" method="post">
+{{if .HiddenFirst}}{{template "member-editor-hidden" .Hidden}}{{end}}
+{{with .Avatar}}{{template "member-editor-avatar" .}}{{end}}
+{{range .Fields}}<span data-member-editor-field="{{.Name}}">{{.Label}}</span>{{if .BreakBefore}}<br>{{end}}
+{{if .Options}}<select name="{{.Name}}">{{range .Options}}<option value="{{.Value}}">{{.Label}}</option>{{end}}</select>{{.Suffix}}
+{{else if eq .Type "textarea"}}<textarea name="{{.Name}}" rows="{{.Rows}}" style="width:100%">{{.Value}}</textarea>
+{{else}}<input type="{{.Type}}" name="{{.Name}}"{{if .Class}} class="{{.Class}}"{{end}}{{if ne .Type "password"}} value="{{.Value}}"{{end}}{{if .MaxLength}} maxlength="{{.MaxLength}}"{{end}}>{{end}}{{if and (ne .Name "Y") (ne .Name "M")}}<br>{{end}}
+{{if .Hint}}{{.Hint}}<br>{{end}}{{end}}
+{{if not .HiddenFirst}}{{template "member-editor-hidden" .Hidden}}{{end}}
+<input type="submit" name="submit" class="btn" value="{{.Submit}}"><br>
+{{if .Password}}<br>&#27880;&#24847;&#65306;&#20462;&#25913;&#23494;&#30721;&#21518;&#65292;&#26087;&#20070;&#31614;&#22320;&#22336;&#23558;&#26080;&#25928;&#65292;&#35831;&#30331;&#24405;&#21518;&#37325;&#26032;&#21152;&#20837;&#20070;&#31614;&#65281;{{end}}
+</form>
+{{if .Avatar}}&#27880;&#24847;&#65306;&#20248;&#20808;&#32423;&#26368;&#39640;&#20026;B(7&#20010;&#23383;&#31526;&#20197;&#19978;)&#12290;<br>
+&#22914;&#26524;&#35201;&#36873;A&#20013;&#22836;&#20687;&#35201;&#20445;&#35777;B&#20013;&#30340;&#36755;&#20837;&#26694;&#26159;&#31354;&#30340;&#65281;<br>{{end}}
+{{end}}
+{{define "member-device-fast"}}
+{{range $i,$group := .FastGroups}}{{if $i}}<br>{{end}}&#12304;{{template "member-editor-link" $group.Brand}}&#12305;{{range $j,$model := $group.Models}}{{if eq (editorMod $j 4) 0}}<br>{{end}}{{template "member-editor-link" $model}} {{end}}{{end}}
+{{range .OtherBrands}}<br>&#12304;{{range $i,$brand := .}}{{if $i}}.{{end}}{{template "member-editor-link" $brand}}{{end}}&#12305;{{end}}
+<br>&#12304;{{with .MoreBrands}}<a href="{{.URL}}" data-member-editor-link="{{.Key}}">&#26356;&#22810;&#21697;&#29260;...</a>{{end}}&#12305;
+{{end}}
+{{define "member-device-body"}}
+{{$text := .Text}}{{$device := .Device}}
+{{if not $text}}<div class="subtitle">{{.Subtitle}}</div><div class="content"><div class="bt1">{{template "member-editor-link" $device.Unset}}</div>{{end}}
+&#25105;&#30340;&#24403;&#21069;&#35774;&#32622;:<b>{{$device.CurrentDisplay}}</b><br>&#33258;&#21160;&#26816;&#27979;:{{if $device.HasDetected}}{{$device.DetectedDisplay}}{{else}}&#25265;&#27465;,&#26080;&#27861;&#33258;&#21160;&#35782;&#21035;&#12290;{{end}}<br>
+{{if $text}}{{template "member-editor-link" $device.Unset}}<br>----------<br>{{else}}<br>{{end}}
+&#35774;&#32622;&#25163;&#26426;&#22411;&#21495;&#21487;&#35753;&#24744;&#24555;&#36895;&#30340;&#25214;&#21040;&#36866;&#21512;&#24744;&#33258;&#24049;&#25163;&#26426;&#22411;&#21495;&#30340;&#20016;&#23500;&#36164;&#28304;!<br>
+&#36755;&#20837;&#24744;&#25163;&#26426;&#22411;&#21495;(&#22914;:&#35834;&#22522;&#20122; N73,&#36755;&#20837;N73):<br>
+<form name="f" action="{{$device.Search.ActionURL}}" method="get"><input type="text" name="key" value="{{$device.Search.Key}}" size="{{if $text}}8{{else}}15{{end}}">{{template "member-editor-hidden" $device.Hidden}}<input type="submit" name="g" value="{{$device.SearchLabel}}"></form>
+{{if not $text}}</div><div class="btBox"><div class="bt5">{{else}}&#25353;{{end}}
+{{range $i,$tab := $device.Tabs}}{{if and $text $i}}|{{end}}{{if and $text (eq $device.Type $tab.Type)}}{{$tab.Link.Label}}{{else}}<a href="{{$tab.Link.URL}}"{{if eq $device.Type $tab.Type}} class="btSelect"{{end}} data-member-editor-link="{{$tab.Link.Key}}">{{$tab.Link.Label}}</a>{{end}}{{end}}
+{{if not $text}}</div></div>{{else}}<br>---------<br>{{end}}
+{{$device.Top}}
+{{if and (not $text) (ne $device.Type "0")}}<div class="content">{{end}}
+{{if eq $device.Type "4"}}{{template "member-device-fast" $device}}{{else}}
+{{range $i,$row := $device.Rows}}{{if and (not $text) (eq $device.Type "0")}}<div class="{{if eq (editorMod $i 2) 0}}line1{{else}}line2{{end}}">{{end}}
+{{if $row.Heading}}{{$row.Heading}}<br>{{end}}{{if eq $device.Type "0"}}{{$row.Index}}.{{end}}{{template "member-editor-link" $row.Link}}
+{{if eq $device.Type "0"}}{{if $text}}<br>{{else}}</div>{{end}}{{else}} {{if eq (editorMod $i 2) 0}}<br>{{end}}{{end}}{{end}}
+{{end}}
+{{if and (not $text) (ne $device.Type "0")}}</div>{{end}}
+{{if $device.NoRecords}}{{if not $text}}<div class="tip">{{end}}&#26597;&#26080;&#35760;&#24405;&#65281;{{if $text}}<br>{{else}}</div>{{end}}{{end}}
+{{$device.Bottom}}
+{{if $text}}<br>&#27809;&#26377;&#25628;&#32034;&#21040;&#25105;&#30340;&#26426;&#22411;&#65311;<br>{{template "member-editor-link" $device.Add}}<br>{{template "member-editor-link" $device.Return}}<br>{{template "member-editor-link" $device.Home}}{{template "member-editor-tail" .TextTail}}
+{{else}}<div class="btBox"><div class="bt1">{{template "member-editor-link" $device.Add}}<br></div></div><div class="btBox"><div class="bt2">{{template "member-editor-link" $device.Return}} {{template "member-editor-link" $device.Home}}</div></div>{{end}}
+{{if $device.ErrorText}}<span role="alert">{{$device.ErrorText}}</span>{{end}}
+{{end}}
+{{define "member-editors-body"}}
+<main class="kl-native-main kl-member-editors-page" id="main" data-native-slot="body"><div class="mains kl-member-editors" data-member-editor="{{.Kind}}">
+{{if .Device}}{{template "member-device-body" .}}{{else}}
+{{if not .Text}}<div class="subtitle">{{.Subtitle}}</div>{{else}}{{if .Nickname}}{{with .SourceReturn}}<a href="{{.URL}}" data-member-editor-link="source">[{{.Label}}]</a><br>{{end}}{{end}}{{end}}
+{{if .ErrorText}}<div class="tip" role="alert">{{.ErrorText}}</div>{{end}}{{if .Message}}<div class="tip" role="status"><b>{{.Message}}</b></div>{{end}}
+{{if .PasswordPrompt}}<div class="content"><form name="go" action="{{.PasswordPrompt.FormActionURL}}" method="post" accept-charset="utf-8"><label>{{.PasswordLabels.Password}}<input type="password" name="needpassword" class="txt"></label>{{template "member-editor-hidden" .PasswordPrompt.HiddenFields}}<input type="submit" name="go" class="btn" value="{{.PasswordLabels.Confirm}}"></form>{{.PasswordLabels.CurrentIP}}: {{.PasswordPrompt.ClientIP}}<br>{{.PasswordLabels.IPAdvice}}{{if .PasswordPrompt.ShowDisableHint}}<br>{{.PasswordLabels.DisableHint}}{{end}}</div>
+{{else if .Form}}{{if not .Text}}<div class="content">{{end}}{{template "member-editor-form" .}}{{if not .Text}}</div>{{end}}
+{{else if .FriendsText}}{{with .WAP2Editor}}{{template "member-editor-link" .}}<br>{{end}}{{end}}
+{{if not .Text}}<div class="btBox"><div class="{{if .Nickname}}bt2{{else}}bt1{{end}}">{{if .Nickname}}{{with .SourceReturn}}{{template "member-editor-link" .}} {{end}}{{end}}{{template "member-editor-link" .Directory}}</div></div>
+{{else}}{{template "member-editor-link" .Directory}}{{template "member-editor-tail" .TextTail}}{{end}}
+{{end}}</div></main>
+{{end}}

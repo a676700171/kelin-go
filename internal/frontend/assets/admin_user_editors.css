@@ -1,0 +1,12 @@
+/* Original tables and WAP content flow; only the authorized compact controls. */
+.kl-original-admin-user-modify{font-size:12px}
+.kl-original-admin-user-modify input,.kl-original-admin-user-modify select,.kl-original-admin-user-modify textarea{box-sizing:border-box;max-width:100%;font-size:12px}
+.kl-original-admin-user-modify input:not([type=hidden]),.kl-original-admin-user-modify select{height:32px;min-height:32px}
+.kl-original-admin-user-modify textarea{padding:2px;vertical-align:top}
+.kl-original-admin-user-modify input[type=submit],.kl-original-admin-user-modify input[type=button]{padding:2px 6px}
+.kl-original-admin-user-modify [data-editor-popup],.kl-original-admin-user-modify [data-editor-date]{cursor:pointer}
+.kl-original-admin-message{margin:0 0 4px;color:#a00}
+.kl-original-admin-user-add .content{display:block}
+.kl-original-admin-user-add form{margin:0;display:block}
+.kl-original-admin-user-add input:not([type=hidden]),.kl-original-admin-user-add select{box-sizing:border-box;height:32px;min-height:32px;max-width:100%;font:inherit;padding:2px 6px}
+.kl-original-admin-user-add [data-admin-user-add-captcha] img{vertical-align:middle;max-width:100%}

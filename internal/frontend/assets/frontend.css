@@ -1,0 +1,255 @@
+:root {
+  --kl-native-primary: var(--kl-primary, #2463eb);
+  --kl-native-border: var(--kl-border, #dce3ed);
+  --kl-native-text: var(--kl-text, #243247);
+  --kl-native-muted: var(--kl-text-2, #64748b);
+  --kl-native-surface: var(--kl-surface, #fff);
+}
+:where(.kl-native) { margin: 0; background: #f5f7fb; color: var(--kl-native-text); font: 14px/1.5 Arial, sans-serif; }
+.kl-native *, .kl-native *::before, .kl-native *::after { box-sizing: border-box; }
+:where(.kl-native a) { color: var(--kl-native-primary); text-decoration: none; }
+:where(.kl-native a:hover) { text-decoration: underline; }
+.kl-native-header { border-bottom: 1px solid var(--kl-native-border); background: var(--kl-native-surface); }
+.kl-native-header__inner { max-width: 960px; min-height: 48px; margin: auto; padding: 8px 16px; display: flex; align-items: center; gap: 12px; }
+.kl-native-brand { flex: 1; min-width: 0; overflow-wrap: anywhere; font-size: 17px; font-weight: 700; }
+.kl-native-nav { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+.kl-native-nav > a:not(.kl-native-search) { font-size: 13px; }
+.kl-native-nav-pending { font-size: 13px; color: var(--kl-native-muted); }
+.kl-native .kl-native-search { display: inline-flex; width: 30px; height: 30px; flex: 0 0 30px; align-items: center; justify-content: center; color: var(--kl-native-primary); border-radius: 5px; }
+.kl-native-search svg { display: block; width: 20px; height: 20px; }
+.kl-native-search:hover { background: #eef3ff; }
+.kl-native-main { max-width: 960px; margin: 20px auto; padding: 0 16px; }
+.kl-native-card { padding: 16px; border: 1px solid var(--kl-native-border); border-radius: 8px; background: var(--kl-native-surface); }
+.kl-native-login, .kl-native-search-page { max-width: 460px; margin: auto; }
+.kl-native-login-logo { text-align: center; margin-bottom: 12px; }
+.kl-native-login-logo img { display: inline-block; max-width: 35%; height: auto; }
+.kl-native .lz-form input[type=submit] { width: 100%; }
+.kl-native-login-mode input[type=checkbox] { width: auto; height: auto; vertical-align: middle; }
+.kl-native-message.kl-native-message--info { border-color: var(--kl-native-border); background: #f5f7fb; color: var(--kl-native-text); }
+.kl-native-visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.kl-native--main-login { min-height: 100vh; background: #f5f7fb url('/Template/unified/kelin-login-background.jpg') no-repeat center / cover !important; background-attachment: fixed; color: #243244; font: 14px/30px -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", Arial, sans-serif; }
+.kl-native-main--login { min-height: calc(100vh - 140px); display: grid; place-items: center; margin: 16px auto; }
+.kl-native .lz-form { position: relative; top: auto; left: auto; transform: none; width: 100%; max-width: 340px; padding: 22px; background: rgba(255, 255, 255, .94); border: 1px solid #dce5f1; border-radius: 18px; box-shadow: 0 22px 60px rgba(31, 49, 72, .14); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.lz-form .kl-native-field { position: relative; }
+.lz-form .kl-native-field input { padding-left: 30px !important; }
+.kl-native #login-form.lz-form .kl-native-field input { padding-left: 30px !important; }
+.kl-native #login-form.lz-form input[type=submit] { width: 100% !important; }
+.kl-native-input-icon { position: absolute; left: 8px; top: 8px; color: var(--kl-native-primary); pointer-events: none; }
+.lz-form .kl-native-links { justify-content: space-between; padding: 8px 0; }
+.kl-native .lz-form .kl-native-links a { display: inline-flex; min-height: 32px; align-items: center; padding: 3px 6px; background: rgba(255, 255, 255, .85); border-radius: 5px; }
+.kl-native-card h1 { margin: 0 0 14px; padding-bottom: 10px; border-bottom: 1px solid var(--kl-native-border); font-size: 18px; }
+.kl-native-field { margin-bottom: 10px; }
+.kl-native-field label { display: block; margin-bottom: 4px; font-size: 13px; }
+:where(.kl-native input:not(.txt):not([type=hidden]):not([type=checkbox]):not([type=radio]):not([type=image]):not([type=range]):not([type=color]):not([type=submit]):not([type=button]):not([type=reset])), :where(.kl-native select:not([multiple]):is(:not([size]), [size="0"], [size="1"])) { width: 100%; min-height: 32px; height: 32px; padding: 4px 8px; border: 1px solid var(--kl-native-border); border-radius: 5px; font: inherit; background: var(--kl-native-surface); color: var(--kl-native-text); }
+:where(.kl-native select[size="0"]:not([multiple])) { width: auto; }
+/* Listboxes keep their native row count instead of the single-line height. */
+:where(.kl-native select[multiple]), :where(.kl-native select[size]:not([size="0"]):not([size="1"])) { width: auto; max-width: 100%; min-height: 32px; height: auto; padding: 4px 8px; border: 1px solid var(--kl-native-border); border-radius: 5px; font: inherit; background: var(--kl-native-surface); color: var(--kl-native-text); }
+:where(.kl-native textarea) { width: 100%; min-height: 80px; padding: 6px 8px; border: 1px solid var(--kl-native-border); border-radius: 5px; font: inherit; }
+.kl-native input:focus, .kl-native select:focus, .kl-native textarea:focus, .kl-native a:focus-visible { outline: 2px solid var(--kl-native-primary); outline-offset: 2px; }
+.kl-native .kl-native-button:not(.btn) { display: inline-flex; width: auto; min-height: 32px; height: 32px; padding: 4px 14px; align-items: center; justify-content: center; border: 1px solid var(--kl-native-primary); border-radius: 5px; background: var(--kl-native-primary); color: #fff; font: inherit; cursor: pointer; }
+.kl-native .kl-native-button:not(.btn):hover { filter: brightness(.95); text-decoration: none; }
+.kl-native-message { margin-bottom: 12px; padding: 8px 10px; border: 1px solid #f4c9c9; border-radius: 5px; background: #fff4f4; color: #a32525; overflow-wrap: anywhere; }
+.kl-native-message--success { border-color: #bde3cd; background: #f0fbf4; color: #1a6b3f; }
+.kl-native-links { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px 14px; font-size: 13px; }
+.kl-native-help { margin: 14px 0 0; color: var(--kl-native-muted); font-size: 12px; overflow-wrap: anywhere; }
+.kl-native-footer { margin: 20px 16px; text-align: center; color: var(--kl-native-muted); font-size: 12px; }
+@media (max-width: 480px) {
+  .kl-native-header__inner { padding: 8px 12px; gap: 8px; }
+  .kl-native-nav { gap: 8px; }
+  .kl-native-main { margin: 12px auto; padding: 0 12px; }
+  .kl-native-card { padding: 14px; }
+}
+
+/* Reference pages retain their selected skin and original content layout. */
+.kl-native-reference .kl-native-main { max-width: none; margin: 0; padding: 0; }
+.kl-native-login-page { width: 100%; max-width: none; margin: 0; padding: 0; }
+.kl-native-reference .kl-native-header__inner { max-width: none; }
+.kl-native--main-login .kl-native-header,
+.kl-native--main-login .kl-native-footer { display: none; }
+.kl-native--main-login .kl-native-main--login { min-height: 100vh; margin: 0; padding: 10px; }
+.kl-native #login-form.lz-form { width: 100%; max-width: 340px; margin: 0; color: #243244; }
+.kl-native--main-login .kl-native-login-logo { margin-bottom: 2px; }
+.kl-native--main-login .lz-box ul { margin: 0 0 10px; padding: 0; list-style: none; }
+.kl-native--main-login .lz-box li { margin-bottom: 12px; border-bottom: 0; }
+.kl-native #login-form.lz-form .lz-box input:not([type=hidden]):not([type=submit]) { width: 100%; height: 32px; min-height: 32px; margin: 0; padding: 4px 12px; padding-left: 30px !important; border: 1px solid #cfd9e6; border-radius: 10px; background-color: #fff; color: #1f2937; font: inherit; line-height: 22px; }
+.kl-native--main-login .lz-box input::placeholder { color: #8a98aa; opacity: 1; }
+.kl-native--main-login .lz-box #logname { background-image: url('/img/name.png'); background-repeat: no-repeat; background-position: 0 center; background-size: 20px 20px; }
+.kl-native--main-login .lz-box #logpass { background-image: url('/img/pass.png'); background-repeat: no-repeat; background-position: 0 center; background-size: 20px 20px; }
+.kl-native #login-form.lz-form .lz-login-btn { width: 100%; height: 32px; min-height: 32px; padding: 0 5px; border: 0; border-radius: 10px; background: #2f6fb2; color: #fff; line-height: 32px; font-weight: 700; cursor: pointer; }
+.kl-native #login-form.lz-form .lz-login-btn > .kl-native-button { background: transparent; border: 0; }
+.kl-native--main-login .lz-qt { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; margin-top: 0; padding: 20px 10px; }
+.kl-native--main-login .lz-qt > a, .kl-native--main-login .lz-qt > span { display: inline-flex; width: 100px; max-width: 100%; min-height: 32px; height: 32px; align-items: center; justify-content: center; padding: 0 4px; border-radius: 5px; background: #edf3fb; color: #2f6fb2; font-size: .9em; line-height: 32px; }
+.kl-native--main-login .lz-qt > a:hover { background: #2f6fb2; color: #fff; }
+.kl-native--main-login .lz-form .btBox { margin: 4px 0; padding: 0; text-align: left; }
+.kl-native--main-login .lz-form .btBox .bt1 { display: block; margin: 0; border: 0; background: transparent; overflow: visible; }
+.kl-native--main-login .lz-form .btBox a, .kl-native--main-login .lz-form .btBox .kl-native-nav-pending { display: inline-flex; float: none; width: auto; min-height: 32px; height: auto; padding: 0; border: 0; background: transparent; box-shadow: none; text-shadow: none; color: #00f; line-height: 32px; text-align: left; }
+.kl-native--main-login .lz-form .tip { margin: 4px 0; padding: 0; border: 0; background: transparent; color: #243244; }
+.kl-native--main-login .lz-form .tip[role=alert] { color: #f00; }
+.kl-native--main-login .lz-form .tip.kl-native-message--success { border: 0; color: #1f3a5f; }
+#main.kl-native-login-page--general .kl-native-login { max-width: none; margin: 0; }
+#main.kl-native-login-page--general .content { padding: 4px 8px; }
+#main.kl-native-login-page--general #login-form form { margin: 0; }
+#main.kl-native-login-page--general .kl-native-field { margin-bottom: 4px; }
+#main.kl-native-login-page--general #login-form .content input[type=text],
+#main.kl-native-login-page--general #login-form .content input[type=password] { width: 100%; max-width: 100%; height: 32px; margin-right: 0; }
+#main.kl-native-login-page--general #login-form input.btn { height: 32px; min-height: 32px; line-height: 30px; }
+#main.kl-native-login-page--general .btBox { margin: 4px 0; }
+
+/* The selected-site header keeps the original logo and three icon positions. */
+.kl-native-header--reference { position: sticky; top: 0; z-index: 999; width: 100%; height: 44px; border: 0; background: #fff; box-shadow: 0 0 7px rgba(0,0,0,.5); }
+.kl-native-header__logo { width: 110px; height: 44px; padding: 5px; }
+.kl-native-header__logo img { display: block; width: 100px; height: 34px; }
+.kl-native-header__actions { position: absolute; top: 0; right: 5px; height: 44px; display: flex; align-items: center; gap: 2px; }
+.kl-native-header__user { display: flex; align-items: center; justify-content: center; width: 30px; height: 44px; }
+.kl-native-header__user img, .kl-native-header__menu summary img { display: block; width: 30px; height: 30px; }
+.kl-native-header--reference .kl-native-search { display: inline-flex; width: 30px; height: 30px; min-width: 30px; flex: 0 0 30px; margin: 0; padding: 0; color: #329bff; }
+.kl-native-header__menu { margin: 0; padding: 0; }
+.kl-native-header__menu summary { display: flex; align-items: center; justify-content: center; width: 30px; height: 44px; padding: 0; list-style: none; cursor: pointer; }
+.kl-native-header__menu summary::-webkit-details-marker { display: none; }
+.kl-native-header__menu summary:focus-visible { outline: 2px solid #329bff; outline-offset: 1px; }
+.kl-native-header__panel { position: fixed; top: 44px; right: 0; bottom: 0; z-index: 1000; width: 282px; max-width: calc(100vw - 44px); overflow: auto; }
+.kl-native-header__panel:not(.aside) { background: #fff; }
+.kl-native-header__panel ul { margin: 0; padding: 0; list-style: none; }
+.kl-native-header__panel li { margin: 0; padding: 0; border-bottom: 1px solid #ddd; text-align: center; }
+.kl-native-header__panel li a, .kl-native-header__panel li span { display: block; padding: 8px; overflow-wrap: anywhere; }
+.kl-native-header__panel li span { color: var(--kl-native-muted); }
+.kl-native-header__account { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; padding: 16px 8px; border-bottom: 1px solid #ddd; }
+
+/* Keep the selected skin's partner grid and footer colours, not a new theme. */
+.kl-native-reference-partners > .mains { padding-top: 0; }
+.kl-native-reference-partners .title-ico { color: #0390d5; }
+.kl-native-footer--reference { margin: 0; font-size: inherit; }
+.kl-native--main-login .kl-native-footer-slot { display: none; }
+.kl-native-footer--reference .xk_quandi h1 { border: 0; }
+.kl-native-reference-partners span[aria-disabled="true"] { display: block; overflow-wrap: anywhere; }
+/* Append after the scoped header rules, not after/inside the login rules. */
+.kl-native-header-ready:not(.kl-native--main-login) { padding-top: 44px; --kl-header-panel-width: min(280px, calc(100vw - 44px)); }
+.kl-native-header-ready .kl-native-header--interactive { position: fixed; top: 0; left: 0; right: 0; }
+.kl-native-header--interactive { --kl-header-panel-width: min(280px, calc(100vw - 44px)); }
+.kl-native-header--interactive .kl-native-header__actions { right: 37px; gap: 2px; }
+.kl-native-header--interactive .kl-native-header__menu { position: absolute; top: 0; right: 5px; }
+.kl-native-header--interactive .kl-native-header__menu > summary { position: relative; z-index: 3003; }
+.kl-native-header--interactive .kl-native-header__user,
+.kl-native-header--interactive .kl-native-search,
+.kl-native-header--interactive .kl-native-header__menu summary { width: 30px; min-width: 30px; height: 44px; flex: 0 0 30px; }
+.kl-native-header--interactive .kl-native-search img { display: block; width: 30px; height: 30px; }
+/* Preserve the original 280px content box, two borders and selected skin. */
+.kl-native-header--interactive .kl-native-header__panel { top: 0; bottom: -200px; right: 0; z-index: 3002; width: calc(var(--kl-header-panel-width) + 2px); max-width: none; padding-bottom: 200px; border: 1px solid #b0bac6; box-shadow: none; overscroll-behavior: contain; }
+.kl-native-header--interactive:not([data-header-ready="1"]) .kl-native-header__panel { display: none; }
+.kl-native-header--interactive:not([data-header-ready="1"]) .kl-native-header__menu[open] + .kl-native-header__panel { display: block; }
+.kl-native-header--interactive[data-header-ready="1"] .kl-native-header__panel { display: block; visibility: hidden; transform: translateX(100%); transition: transform .5s ease-in-out, visibility .5s; }
+.kl-native-header--interactive[data-menu-open="1"] .kl-native-header__panel { visibility: visible; transform: translateX(0); }
+.kl-native-header--interactive .kl-native-header__mask { position: fixed; inset: 0; z-index: 3000; padding: 0; margin: 0; border: 0; background: rgba(0,0,0,.6); cursor: pointer; }
+/* Compact form controls must not shrink the full-screen dismiss target. */
+html[data-kelin-unified="1"] .kl-native-header--interactive .kl-native-header__mask { width: auto !important; height: auto !important; padding: 0 !important; margin: 0 !important; border-radius: 0 !important; }
+.kl-native-header--interactive [hidden] { display: none !important; }
+.kl-native-header-ready [data-native-slot="body"],
+.kl-native-header-ready [data-native-slot="footer"],
+.kl-native-header--interactive > .kl-native-header__logo,
+.kl-native-header--interactive > .kl-native-header__actions,
+.kl-native-header--interactive .kl-native-header__menu > summary { transition: transform .5s ease-in-out; }
+.kl-native-header-ready[data-header-menu-open="1"] [data-native-slot="body"],
+.kl-native-header-ready[data-header-menu-open="1"] [data-native-slot="footer"],
+.kl-native-header--interactive[data-menu-open="1"] > .kl-native-header__logo,
+.kl-native-header--interactive[data-menu-open="1"] > .kl-native-header__actions,
+.kl-native-header--interactive[data-menu-open="1"] .kl-native-header__menu > summary { transform: translateX(calc(-1 * var(--kl-header-panel-width))); }
+.kl-native-header--interactive .kl-native-header__account { display: grid; grid-template-columns: 1fr 1fr; gap: 0; padding: 20px 0; text-align: center; border: 0; }
+.kl-native-header--interactive .kl-native-header__account a,
+.kl-native-header--interactive .kl-native-header__account span { display: block; min-height: 32px; padding: 4px; }
+.kl-native-header--interactive .kl-native-header__account--guest { height: 95px; grid-template-columns: 60px 60px; justify-content: center; gap: 40px; padding: 20px 0 15px; }
+.kl-native-header--interactive .kl-native-header__account--guest a,
+.kl-native-header--interactive .kl-native-header__account--guest span { width: 60px; height: 60px; padding: 0; border: 1px solid rgba(105,105,105,.5); border-radius: 5px; color: #cdcdcd; font-size: 12px; line-height: 15px; }
+.kl-native-header--interactive .kl-native-header__account img { display: block; width: 40px; height: 40px; margin: 0 auto; }
+.kl-native-header--interactive .kl-native-header__third-party { display: grid; grid-template-columns: 1fr 1fr; gap: 0; height: 35px; margin-bottom: 10px; padding: 0; text-align: center; }
+.kl-native-header--interactive .kl-native-header__third-party a,
+.kl-native-header--interactive .kl-native-header__third-party span { display: block; min-height: 32px; height: 35px; line-height: 35px; padding: 0; color: #fff; font-size: 12px; }
+.kl-native-header--interactive .kl-native-header__third-party [data-provider="qq"] { background: rgba(0,174,255,.7); }
+.kl-native-header--interactive .kl-native-header__third-party [data-provider="weixin"] { background: rgba(14,184,70,.7); }
+.kl-native-header--interactive .kl-native-header__third-party img { width: 20px; height: 20px; vertical-align: middle; }
+.kl-native-header--interactive .nv li { border: 0; text-align: left; }
+.kl-native-header--interactive .nv li a,
+.kl-native-header--interactive .nv li span { min-height: 40px; height: auto; padding: 10px 0 10px 48px; line-height: 18px; font-size: 15px; color: #165dff; border-top: 1px solid #e8f3ff; border-bottom: 1px solid #0e42cc; }
+.kl-native-header--interactive .kl-native-header__search-form { position: absolute; top: 6px; right: 5px; left: 5px; z-index: 3004; display: flex; align-items: center; width: auto; height: 32px; gap: 2px; margin: 0; background: #fff; }
+.kl-native-header--interactive .kl-native-header__search-form input[type="text"] { flex: 1 1 auto; min-width: 0; width: 0; height: 32px; padding: 4px 6px; border: 1px solid #b0bac6; border-radius: 0; background: #fff; color: #243247; }
+.kl-native-header--interactive .kl-native-header__search-form button { flex: 0 0 30px; display: flex; align-items: center; justify-content: center; width: 30px; height: 32px; padding: 0; border: 0; background: #fff; color: #329bff; cursor: pointer; }
+html[data-kelin-unified="1"] .kl-native-header--interactive .kl-native-header__search-form button { width: 30px !important; padding: 0 !important; margin: 0 !important; border-radius: 0 !important; }
+html[data-kelin-unified="1"] .kl-native-header--interactive .kl-native-header__search-form input[type="text"] { margin: 0 !important; }
+.kl-native-header--interactive .kl-native-header__search-form img { width: 30px; height: 30px; }
+.kl-native-header--interactive[data-search-open="1"] { z-index: 3001; }
+
+/* Original 313 member row, scoped so generic panel span rules cannot expand it. */
+.kl-native-header--interactive .kl-native-header__member { box-sizing: border-box; width: 100%; height: auto; min-height: 125px; padding-top: 20px; background: #333; color: #fff; }
+.kl-native-header--interactive .kl-native-header__member .xk_user { display: flex; float: none; width: 100%; min-height: 60px; height: auto; margin: 0; background: rgba(105,105,105,.4); }
+.kl-native-header--interactive .kl-native-header__member .xk_user li { float: none; width: auto; height: auto; border: 0; text-align: left; }
+.kl-native-header--interactive .kl-native-header__member .kl-native-header__member-profile { flex: 1 1 auto; min-width: 0; }
+.kl-native-header--interactive .kl-native-header__member .kl-native-header__member-profile > a { display: block; min-height: 60px; padding: 0; color: #dcdcdc; }
+.kl-native-header--interactive .kl-native-header__member .kl-native-header__member-profile > a > div { display: flex; align-items: center; gap: 5px; min-height: 60px; padding: 7.5px; }
+.kl-native-header--interactive .kl-native-header__member li span { display: inline; padding: 0; color: inherit; }
+.kl-native-header--interactive .kl-native-header__member .tx { float: none; flex: 0 0 45px; width: 45px; height: 45px; margin: 0; }
+.kl-native-header--interactive .kl-native-header__member .tx img { display: block; width: 45px; height: 45px; border-radius: 3px; object-fit: cover; }
+.kl-native-header--interactive .kl-native-header__member .name { float: none; position: static; flex: 1 1 auto; min-width: 0; margin: 0; overflow-wrap: anywhere; }
+.kl-native-header--interactive .kl-native-header__member .p1 { display: block; font-size: 14px; line-height: 20px; }
+.kl-native-header--interactive .kl-native-header__member .p2 { display: block; margin-top: 5px; font-size: 10px; line-height: 15px; }
+.kl-native-header--interactive .kl-native-header__member [data-header-member-part="image"] { max-width: 100%; height: auto; vertical-align: middle; }
+.kl-native-header--interactive .kl-native-header__member .kl-native-header__member-exit { flex: 0 0 40px; width: 40px; }
+.kl-native-header--interactive .kl-native-header__member .kl-native-header__member-exit > a { display: flex; align-items: center; justify-content: center; width: 40px; height: 60px; padding: 0; opacity: .7; }
+.kl-native-header--interactive .kl-native-header__member .kl-native-header__member-exit > a:hover { background: #eb5a5c; opacity: 1; }
+.kl-native-header--interactive .kl-native-header__member .kl-native-header__member-exit img { display: block; width: 30px; height: 40px; }
+.kl-native-header--interactive .kl-native-header__member .xk_usercd { display: grid; float: none; grid-template-columns: repeat(5, minmax(0, 1fr)); width: 100%; height: auto; min-height: 32px; margin: 10px 0 0; background: rgba(105,105,105,.4); }
+.kl-native-header--interactive .kl-native-header__member .xk_usercd li { min-width: 0; border: 0; }
+.kl-native-header--interactive .kl-native-header__member .xk_usercd a,
+.kl-native-header--interactive .kl-native-header__member .xk_usercd span { display: block; float: none; width: 100%; height: auto; min-height: 32px; padding: 0; font-size: 13px; line-height: 32px; color: #dcdcdc; overflow-wrap: anywhere; }
+.kl-native-header--interactive .kl-native-header__member .kl-native-header__member-profile > a:hover,
+.kl-native-header--interactive .kl-native-header__member .xk_usercd a:hover { background: rgba(105,105,105,.7); }
+.kl-native-header--interactive .kl-native-header__member a:focus-visible { outline: 2px solid #329bff; outline-offset: -2px; }
+@media (prefers-reduced-motion: reduce) {
+  .kl-native-header-ready [data-native-slot="body"], .kl-native-header-ready [data-native-slot="footer"],
+  .kl-native-header--interactive > .kl-native-header__logo, .kl-native-header--interactive > .kl-native-header__actions,
+  .kl-native-header--interactive .kl-native-header__menu > summary,
+  .kl-native-header--interactive[data-header-ready="1"] .kl-native-header__panel { transition: none; }
+}
+
+/* Account surfaces reveal the existing background, not transparent controls. */
+.kl-native #main.kl-native-login-page,
+.kl-native #login-form,
+.kl-native #login-form .content,
+.kl-native #login-form form,
+.kl-native #login-form .btBox,
+.kl-native #main.kl-native-registration-page,
+.kl-native #main.kl-native-registration-page .kl-registration,
+.kl-native #main.kl-native-registration-page .content,
+.kl-native #main.kl-native-registration-page .kl-registration-form,
+.kl-native #main.kl-native-registration-page .subtitle,
+.kl-native #main.kl-native-registration-page .btBox,
+.kl-native #main.kl-native-registration-page .bt2,
+.kl-native #main.kl-recovery-page,
+.kl-native #main.kl-recovery-page .kl-recovery,
+.kl-native #main.kl-recovery-page .content,
+.kl-native #main.kl-recovery-page .kl-recovery-form,
+.kl-native #main.kl-recovery-page .subtitle,
+.kl-native #main.kl-recovery-page .kl-recovery-return,
+.kl-native #main.kl-recovery-page .kl-recovery-return .bt2 { background: transparent !important; }
+
+/* MAIN recovery fields need their own readable surface above the image. */
+.kl-native #main.kl-recovery-page--main .lz-box input[type="text"] { background-color: #fff !important; color: #1f2937 !important; border: 1px solid #cfd9e6 !important; padding-left: 30px !important; line-height: 22px; text-shadow: none; }
+.kl-native #main.kl-recovery-page--main .lz-box input[type="text"]::placeholder { color: #64748b; opacity: 1; text-shadow: none; }
+.kl-native #main.kl-recovery-page--main .lz-login-btn,
+.kl-native #main.kl-recovery-page--main .lz-qt > a,
+.kl-native #main.kl-recovery-page--main .lz-qt > .kl-native-nav-pending,
+.kl-native #main.kl-recovery-page--main .kl-recovery-find-id,
+.kl-native #main.kl-recovery-page--main .tip { text-shadow: 0 1px 2px #000; }
+.kl-native #main.kl-recovery-page--main .tip[role="alert"] { color: #ffddd8; }
+.kl-native #main.kl-recovery-page--main .kl-recovery-receipt { color: #e6ffed; }
+.kl-native--main-login #login-form .tip { text-shadow: 0 1px 2px #fff; }
+
+/* MyFile pending output links keep readable text above the original white row. */
+.kl-native .kl-myfile-reference .Output > .kl-myfile-pending { color: #243247; }
+
+/* Transparent account sections must not blur the original background. */
+.kl-native #main.kl-native-login-page #login-form,
+.kl-native #main.kl-native-registration-page .kl-registration,
+.kl-native #main.kl-recovery-page .kl-recovery {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+/* End account background-only backdrop override. */

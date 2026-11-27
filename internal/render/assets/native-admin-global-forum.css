@@ -1,0 +1,26 @@
+.native-admin-global-forum{box-sizing:border-box;width:100%;min-width:0}
+.native-admin-global-forum .title-shell{width:100%;border-collapse:collapse}
+.native-admin-global-forum .title-shell td{padding:0;height:24px}
+.native-admin-global-forum .title-shell img{vertical-align:middle}
+.native-admin-global-forum .title-center{background-image:url('/NetImages/main_title_02.gif')}
+.native-admin-global-forum .query-line{line-height:34px}
+.native-admin-global-forum .query-line label{white-space:nowrap;display:inline}
+html[data-kelin-unified="1"] .native-admin-global-forum :is(input[type="text"],select,input.bt){box-sizing:border-box!important;min-height:32px!important;height:32px!important;font-size:12px!important;vertical-align:middle}
+html[data-kelin-unified="1"] .native-admin-global-forum :is(#TextBox3,#TextBox1){width:64px!important;min-width:0!important;max-width:64px!important}
+html[data-kelin-unified="1"] .native-admin-global-forum #TextBox2{width:100px!important;min-width:0!important;max-width:100px!important}
+html[data-kelin-unified="1"] .native-admin-global-forum #bt_DoSearch{width:60px!important;min-width:0!important;max-width:60px!important}
+html[data-kelin-unified="1"] .native-admin-global-forum :is(#tb_page,#tb_pagecount){width:30px!important;min-width:0!important;max-width:30px!important}
+html[data-kelin-unified="1"] .native-admin-global-forum :is(input[type="checkbox"],input[type="hidden"]){min-height:0!important;height:auto!important;min-width:0!important;width:auto!important}
+html[data-kelin-unified="1"] .native-admin-global-forum select{width:auto!important;min-width:0!important}
+.native-admin-global-forum .table-scroll{width:100%;max-width:100%;overflow-x:auto}
+.native-admin-global-forum #DataGrid1{width:100%;border-collapse:collapse}
+.native-admin-global-forum #DataGrid1 thead tr{font-weight:bold;font-size:9pt;background-color:#78ABDE}
+.native-admin-global-forum #DataGrid1 tbody tr{background-color:#DDEEFF}
+.native-admin-global-forum #DataGrid1 tbody tr:nth-child(even){background-color:white}
+.native-admin-global-forum #DataGrid1 td{padding:0;vertical-align:middle}
+.native-admin-global-forum #DataGrid1 .select-column{width:20px}
+.native-admin-global-forum #DataGrid1 .state-column{text-align:center}
+.native-admin-global-forum #DataGrid1 .title-column{overflow-wrap:anywhere}
+.native-admin-global-forum .pagination{line-height:34px}
+.native-admin-global-forum .pagination a{margin-right:6px}
+.native-admin-global-forum [aria-disabled="true"]{cursor:not-allowed}

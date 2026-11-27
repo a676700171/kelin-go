@@ -1,0 +1,50 @@
+{{define "member-profile-link"}}{{if .URL}}<a href="{{.URL}}" data-member-profile-link="{{.Key}}">{{.Label}}</a>{{else}}<span class="kl-profile-pending" data-member-profile-link="{{.Key}}" data-pending-reason="{{.PendingReason}}" title="{{.PendingReason}}" aria-disabled="true">{{.Label}}</span>{{end}}{{end}}
+<!doctype html>
+<html lang="{{.Layout.HTMLLang}}" data-kelin-unified="1">
+<head>{{template "native-head" .Layout}}</head>
+<body class="kl-native kl-native-reference">
+{{template "native-header" .Layout}}
+{{template "member-profile-body" .}}
+{{template "native-footer" .Layout}}
+</body>
+</html>
+{{define "native-page-body"}}{{template "member-profile-body" .}}{{end}}
+{{define "member-profile-identity"}}<span data-member-profile-slot="identity">&#29992;&#25143;&#21517;&#65306;{{.Username}}<br>&#29992;&#25143;ID&#65306;{{.UserID}}<br>&#26165;&#31216;&#65306;{{.Nickname}}<br></span>{{end}}
+{{define "member-profile-body"}}
+<main class="kl-native-main kl-member-profile-page" id="main" data-native-slot="body" data-member-profile-outcome="{{.Outcome}}">
+  <div class="mains kl-member-profile">
+    <div class="subtitle" id="member-profile-title">{{if .Password}}{{.PasswordLabels.Title}}{{else}}&#20462;&#25913;&#25105;&#30340;&#36164;&#26009;{{end}}</div>
+    {{if .Directory}}
+      {{if .Items}}<div class="content" data-member-profile-slot="directory">{{range .Items}}{{template "member-profile-link" .}}{{if eq .Key "device"}} {{$.DeviceDescription}}{{else}}<br>{{end}}{{end}}
+        {{if .OwnProfile}}<div class="bt1">{{template "member-profile-link" .OwnProfile}}</div>{{end}}
+      </div>{{else}}<div class="tip" role="alert">{{.OutcomeMessage}}</div>{{end}}
+      <div class="btBox"><div class="bt2">{{range .Returns}}{{template "member-profile-link" .}} {{end}}</div></div>
+    {{else if .Password}}
+      <div class="tip" role="alert">{{.PasswordMessage}}</div>
+      <div class="content">
+      <form class="kl-profile-password" name="go" action="{{.PasswordPrompt.FormActionURL}}" method="post" accept-charset="utf-8" autocomplete="off">
+        <label for="profile-needpassword">{{.PasswordLabels.Password}}:</label><br><input type="password" id="profile-needpassword" name="needpassword" autocomplete="current-password"><br>
+        {{range .PasswordPrompt.HiddenFields}}<input type="hidden" name="{{.Name}}" value="{{.Value}}">{{end}}
+        <input class="btn" type="submit" name="go" value="{{.PasswordLabels.Confirm}}"><br>
+      </form>
+      {{.PasswordLabels.CurrentIP}}: {{.PasswordPrompt.ClientIP}}<br>{{.PasswordLabels.IPAdvice}}{{if .PasswordPrompt.ShowDisableHint}}<br>{{.PasswordLabels.DisableHint}}{{end}}
+      </div>
+      <div class="btBox"><div class="bt1">{{range .Returns}}{{template "member-profile-link" .}}{{end}}</div></div>
+    {{else}}
+      {{if .Errors}}<div class="tip" role="alert">{{range .Errors}}{{.}}<br>{{end}}</div>{{end}}
+      {{if eq .Outcome "OK"}}<div class="tip" role="status"><b>{{.OutcomeMessage}}</b></div>{{else if and (ne .Outcome "FORM") (not .Errors)}}<div class="tip" role="alert">{{.OutcomeMessage}}</div>{{end}}
+      {{if or .Identity .Interactive}}<div class="content">
+      {{if .Interactive}}
+      <form class="kl-profile-form" name="f" action="{{.Form.ActionURL}}" method="post" accept-charset="utf-8" data-member-profile-slot="form">
+        {{if .Identity}}{{template "member-profile-identity" .Identity}}{{end}}
+        {{range .Fields}}<label for="member-profile-{{.Name}}">{{.Label}}&#65306;</label>{{if .Options}}<select id="member-profile-{{.Name}}" name="{{.Name}}">{{range .Options}}<option value="{{.Value}}"{{if .Selected}} selected{{end}}>{{.Label}}</option>{{end}}</select>{{else}}<input type="text" id="member-profile-{{.Name}}" name="{{.Name}}" value="{{.Value}}"{{if .MaxLength}} maxlength="{{.MaxLength}}"{{end}}>{{end}}<br>{{end}}
+        {{range .Form.HiddenFields}}<input type="hidden" name="{{.Name}}" value="{{.Value}}">{{end}}
+        <input class="btn" type="submit" name="submit" value="&#20462; &#25913;"><br>
+      </form>
+      {{else if .Identity}}{{template "member-profile-identity" .Identity}}{{end}}
+      </div>{{end}}
+      <div class="btBox"><div class="bt1">{{range .Returns}}{{template "member-profile-link" .}}{{end}}</div></div>
+    {{end}}
+  </div>
+</main>
+{{end}}

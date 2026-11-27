@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="{{.Layout.HTMLLang}}" data-kelin-unified="1">
+<head>{{template "native-head" .Layout}}</head>
+<body class="kl-native kl-native-reference">
+{{template "native-header" .Layout}}
+{{template "member-profile-view-body" .}}
+{{template "native-footer" .Layout}}
+</body>
+</html>
+{{define "native-page-body"}}{{template "member-profile-view-body" .}}{{end}}
+{{define "member-profile-view-link"}}{{if .URL}}<a href="{{.URL}}" data-member-profile-view-link="{{.Key}}">{{.Label}}</a>{{else}}<span data-member-profile-view-link="{{.Key}}" aria-disabled="true" data-pending-reason="{{.PendingReason}}" title="{{.PendingReason}}">{{.Label}}</span>{{end}}{{end}}
+{{define "member-profile-view-lines"}}
+<span data-member-profile-view-slot="signature">{{.Signature}}</span><br>
+<span data-member-profile-view-slot="avatar">{{.Avatar}}</span><br>
+{{range .Rows}}<span data-member-profile-view-field="{{.Key}}">&#12304;{{.Label}}&#12305;:{{if .Upgrade}}{{template "member-profile-view-link" .Upgrade}}{{else}}{{.Value}}{{end}}</span>{{if ne .Key "account-status"}}<br>{{end}}{{end}}
+{{end}}
+{{define "member-profile-view-body"}}
+<main class="kl-native-main kl-member-profile-view-page" id="main" data-native-slot="body">
+  <div class="mains kl-member-profile-view">
+    {{if .Ready}}
+      {{if .Text}}<p class="kl-member-profile-view-text">
+        {{with .UserInfoTopReturn}}{{template "member-profile-view-link" .}}{{end}}<br>
+        {{template "member-profile-view-lines" .}}
+        <br>{{with .UserInfoReturn}}{{template "member-profile-view-link" .}}{{end}} {{template "member-profile-view-link" .Home}}
+        {{range .TextTail}}{{if .Break}}<br>{{else if .Link}}{{template "member-profile-view-link" .Link}}{{else}}{{.Text}}{{end}}{{end}}
+      </p>{{else}}
+        <div class="subtitle">{{.Title}}</div>
+        <div class="content">{{template "member-profile-view-lines" .}}</div>
+        <div class="btBox"><div class="bt2"><a href="javascript:window.history.back();" data-member-profile-view-action="history-back">&#36820;&#22238;&#19978;&#32423;</a> {{template "member-profile-view-link" .Home}}</div></div>
+      {{end}}
+    {{else}}
+      <div class="subtitle">{{.Title}}</div>
+      <div class="tip" role="alert">{{.Message}}</div>
+      <div class="btBox"><div class="bt2">{{template "member-profile-view-link" .Home}}</div></div>
+    {{end}}
+  </div>
+</main>
+{{end}}

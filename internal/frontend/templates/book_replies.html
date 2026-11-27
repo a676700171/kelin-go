@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="{{.Layout.HTMLLang}}" data-kelin-unified="1">
+<head>{{template "book-replies-head" .}}</head>
+<body class="kl-native{{if .Ready}} kl-native-reference{{end}}">
+  {{template "native-header" .Layout}}
+  {{template "native-page-body" .}}
+  {{template "native-footer" .Layout}}
+</body>
+</html>
+
+{{define "book-replies-head"}}
+  {{template "native-head" .Layout}}
+  {{if and .Ready .ShowList .ReplyForm}}<link rel="stylesheet" href="/Template/unified/kelin-book-replies-face.css?v=20261118-face-popup-v1"><script defer src="/Template/unified/kelin-book-replies-face.js?v=20261118-face-popup-v1"></script>{{end}}
+  {{if .OrdinarySuccess}}<meta http-equiv="refresh" content="{{.Success.RefreshSeconds}};url={{.Success.ContinueURL}}">{{end}}
+{{end}}
+
+{{define "native-page-head"}}{{template "book-replies-head" .Page}}{{end}}
+
+{{define "book-replies-face-control"}}
+  <input type="hidden" name="face" value="{{.Face}}">
+  <span id="showfacelist"></span>
+  <button type="button" class="bbsface kl-replies-face-open" data-face-open aria-controls="SmohanFaceBox" aria-expanded="false" aria-label="{{.FaceLabel}}" title="{{.FaceLabel}}"></button>
+  <div id="SmohanFaceBox" class="kl-replies-face-box" data-face-box hidden role="dialog" aria-label="常用表情">
+    <span class="Corner"></span><div class="Content"><h3><span>常用表情</span><button type="button" class="close" data-face-close aria-label="关闭" title="关闭"></button></h3><ul>
+      {{range .FaceOptions}}<li><button type="button" data-face-insert="{{.InsertText}}"><img src="{{.ImageURL}}" alt="{{.Label}}"></button></li>{{else}}<li>无图</li>{{end}}
+    </ul></div>
+  </div>
+{{end}}
+
+{{define "book-replies-link"}}
+  {{if .URL}}<a href="{{.URL}}" data-link-key="{{.Key}}">{{.Label}}</a>{{else}}<span class="kl-view-pending kl-replies-pending" data-link-key="{{.Key}}" aria-disabled="true" title="{{.PendingReason}}">{{.Label}} <small>{{.PendingReason}}</small></span>{{end}}
+{{end}}
+
+{{define "book-replies-action"}}
+  {{if .URL}}<a class="urlbtn" href="{{.URL}}" data-link-key="{{.Key}}">{{.Label}}</a>{{else}}<span class="urlbtn kl-view-pending kl-replies-pending" data-link-key="{{.Key}}" aria-disabled="true" title="{{.PendingReason}}">{{.Label}} <small>{{.PendingReason}}</small></span>{{end}}
+{{end}}
+
+{{define "book-replies-nickname-text"}}
+  <span class="kl-replies-nickname"{{if .Color}} style="color:#{{.Color}}"{{end}}>{{.Nickname}}</span>
+{{end}}
+
+{{define "book-replies-nickname"}}
+  {{if and .ProfileLink .ProfileLink.URL}}<a href="{{.ProfileLink.URL}}" data-link-key="{{.ProfileLink.Key}}">{{template "book-replies-nickname-text" .}}</a>{{else}}{{template "book-replies-nickname-text" .}}{{end}}
+{{end}}
+
+{{define "book-replies-avatar-image"}}
+  <img class="kl-replies-avatar" src="{{.Avatar.URL}}" alt="{{.Avatar.Alt}}" width="50" height="50" loading="lazy">
+{{end}}
+
+{{define "book-replies-avatar"}}
+  {{if .Avatar}}{{if and .ProfileLink .ProfileLink.URL}}<a href="{{.ProfileLink.URL}}" data-link-key="{{.ProfileLink.Key}}">{{template "book-replies-avatar-image" .}}</a>{{else}}{{template "book-replies-avatar-image" .}}{{end}}{{end}}
+{{end}}
+
+{{define "book-replies-author-fields"}}
+  {{if .Fields}}<div class="kl-replies-author-fields">{{range .Fields}}<span data-field-key="{{.Key}}"><span>{{.Label}}: </span>{{if .Text}}{{.Text}}{{end}}{{if .Link}}{{template "book-replies-link" .Link}}{{end}}</span>{{end}}</div>{{end}}
+  {{if or .RelatedLinks (and .ProfileLink (not .ProfileLink.URL))}}<div class="kl-replies-tools" data-tools="author">{{if and .ProfileLink (not .ProfileLink.URL)}}{{template "book-replies-link" .ProfileLink}}{{end}}{{range .RelatedLinks}}{{template "book-replies-link" .}}{{end}}</div>{{end}}
+{{end}}
+
+{{define "native-page-body"}}
+  <main class="kl-native-main kl-book-replies{{if .Ready}} kl-book-replies--reference{{end}}" id="main" data-native-slot="body" data-replies-outcome="{{.Outcome}}" data-post-id="{{if .Ready}}{{.PostID}}{{end}}" data-replies-site-id="{{.SiteID}}" data-replies-class-id="{{if .Ready}}{{.ClassID}}{{end}}" data-replies-list-presentation="{{.ListPresentation}}" data-replies-original-query="{{.OriginalQueryURL}}"{{if .Ready}} aria-label="{{.PostTitle}}"{{end}}>
+    {{if .Ready}}
+    <div class="mains">
+      {{template "native-breadcrumb" .Layout}}
+      {{if .TopHTML}}<div class="kl-replies-fragment" data-replies-slot="top">{{.TopHTML}}</div>{{end}}
+      {{if .PasswordPrompt}}
+      <div class="subtitle" data-replies-slot="password-title">{{.Labels.TipTitle}}</div>
+      <div class="tip" data-replies-slot="password-message" role="alert">{{.PasswordPrompt.Message}}</div>
+      <div class="content" data-replies-slot="password-prompt" data-password-state="{{.PasswordPrompt.State}}">
+        <form name="go" action="{{.PasswordPrompt.FormActionURL}}" method="post" accept-charset="utf-8">
+          <label>{{.PasswordLabels.Password}}:<input type="password" name="needpassword" class="txt" value="" autocomplete="current-password"></label>
+          {{range .PasswordPrompt.HiddenFields}}<input type="hidden" name="{{.Name}}" value="{{.Value}}">{{end}}
+          <input type="submit" name="go" class="btn" value="{{.PasswordLabels.Confirm}}">
+        </form>
+      </div>
+      <div class="tip" data-replies-slot="password-ip">{{.PasswordLabels.CurrentIP}}: {{.PasswordPrompt.ClientIP}}<br>{{.PasswordLabels.IPAdvice}}{{if .PasswordPrompt.ShowDisableHint}}<br>{{.PasswordLabels.DisableHint}}{{end}}</div>
+      {{else if .ActionReward}}
+      <div class="subtitle" data-replies-slot="action-title">{{.Labels.TipTitle}}</div>
+      <div class="tip" data-replies-slot="action-success" role="status">{{.Success.Message}}</div>
+      {{else}}
+      {{if .OrdinarySuccess}}
+      <div class="tip" data-replies-slot="success" role="status"><span data-replies-slot="success-message">{{if .SuccessDisplay.Lead}}<b>{{.SuccessDisplay.Lead}}</b>{{end}}{{.SuccessDisplay.Gap}}{{if .SuccessDisplay.Audit}}<b>{{.SuccessDisplay.Audit}}</b>{{end}}{{.SuccessDisplay.Detail}}</span><br>{{.Labels.Jumping}}<a href="{{.Success.ContinueURL}}">{{.Labels.Return}}</a><br></div>
+      {{end}}
+      {{if .Message}}<div class="tip kl-native-message kl-native-message--info" data-replies-slot="message">{{.Message}}</div>{{end}}
+      {{if .ShowList}}
+      <div class="kl-native-visually-hidden" id="book-replies-title" data-replies-slot="heading">
+        <span>{{.PostTitle}}</span>
+        <span>{{.Labels.Class}}: {{.ClassName}}</span>
+        <span data-replies-sort="{{.Sort}}">{{.Labels.Sort}}: {{if eq .Sort "EARLIEST"}}{{.Labels.Earliest}}{{else}}{{.Labels.Latest}}{{end}}</span>
+        {{if .FilterAuthorID}}<span data-filter-author-id="{{.FilterAuthorID}}">{{.Labels.Filter}}: {{.FilterAuthorLabel}}</span>{{end}}
+        <span data-replies-slot="counts">{{.Labels.Count}}: {{.Total}}; {{.Labels.StoredCount}}: {{.StoredReplyCount}}</span>
+      </div>
+      {{if .CountMessage}}<p class="tip kl-native-message kl-native-message--info" data-replies-slot="count-message">{{.CountMessage}}</p>{{end}}
+      {{if .TopToolbar}}<div class="btBox" data-replies-slot="top-tools"><nav class="bt4 kl-replies-tools" data-tools="top">{{range .TopToolbar}}{{template "book-replies-link" .}}{{end}}</nav></div>{{end}}
+      <div class="pj" data-replies-slot="write-capability">
+        <div id="comments"><div class="comment-post" id="comment-post">
+          <h3>{{if .ReplyForm}}{{.ReplyForm.Title}}{{else}}{{.Labels.PublishReply}}{{end}}</h3>
+          {{if .ReplyForm}}{{with .ReplyForm}}
+          {{if .Message}}<div class="tip" role="alert">{{.Message}}</div>{{end}}
+          <form name="f" id="book-replies-form" class="kl-replies-compose" action="{{.ActionURL}}" method="post" accept-charset="utf-8" data-replies-form-purpose="REPLY_SUBMIT" data-original-show-ajax="{{.ShowAjax}}">
+            <p class="num">{{.ReplyLabel}}</p>
+            <textarea name="content" id="content" rows="5" class="KL_textarea" aria-label="{{.ContentLabel}}">{{.Content}}</textarea><br>
+            {{if .SecretLabel}}<label>{{.SecretLabel}}*:<input type="text" name="secret" value="" size="10" autocomplete="off"></label><br>{{end}}
+            <input type="hidden" name="action" value="{{index .Hidden "action"}}">
+            <input type="hidden" name="id" value="{{index .Hidden "id"}}">
+            <input type="hidden" name="siteid" value="{{index .Hidden "siteid"}}">
+            <input type="hidden" name="lpage" value="{{index .Hidden "lpage"}}">
+            <input type="hidden" name="classid" value="{{index .Hidden "classid"}}">
+            <input type="hidden" name="reply" value="{{index .Hidden "reply"}}">
+            <input type="hidden" name="replyid" value="{{index .Hidden "replyid"}}">
+            <input type="hidden" name="touserid" value="{{index .Hidden "touserid"}}">
+            <input type="hidden" name="sid" value="{{index .Hidden "sid"}}">
+            <input type="hidden" name="csrf" value="{{index .Hidden "csrf"}}">
+            <div class="gdpl">
+              {{template "book-replies-face-control" .}}
+              <label><input type="checkbox" name="sendmsg" value="1"{{if .SendMessage}} checked{{end}}> <y>{{.SendMessageLabel}}</y></label>
+              {{if .SendMessage2Label}}<label><input type="checkbox" name="sendmsg2" value="1"{{if .SendMessage2}} checked{{end}}> <y>{{.SendMessage2Label}}</y></label>{{end}}
+              {{if .ShowAjax}}<button type="submit" name="g" class="open2" id="submit">{{.SubmitLabel}}</button>{{else}}<input type="submit" name="g" class="open2" id="submit" value="{{.SubmitLabel}}">{{end}}
+              {{if .Tools}}<div class="fujian" id="reset">{{range .Tools}}{{template "book-replies-link" .}}{{end}}</div>{{end}}
+            </div>
+          </form>
+          {{end}}{{else}}<p class="tip kl-replies-write-notice"><span class="kl-view-pending kl-replies-pending">{{.ReplyPendingReason}}</span></p>{{end}}
+        </div></div>
+      </div>
+      <div id="bbsrelist" class="kl-replies-records" data-reply-state="{{.State}}" data-replies-slot="records" role="region" aria-label="{{.Labels.Replies}}">
+        {{if .ReplySummary}}<p class="kl-replies-summary">{{.ReplySummary}}</p>{{end}}
+        {{if .ReplyMessage}}<p class="tip kl-native-message kl-native-message--info">{{.ReplyMessage}}</p>{{end}}
+        {{range .RowDisplays}}
+        <div class="{{.RowClass}} kl-replies-row" data-reply-id="{{.ID}}" data-pinned="{{.Pinned}}" data-reply-floor="{{.Floor}}">
+          <table class="kl-replies-table"><tbody><tr>
+            <td class="kl-replies-avatar-column" valign="top" align="center">
+              {{template "book-replies-avatar" .OriginalAuthor}}
+              <p class="kl-replies-floor"><span>{{.DisplayFloor}}</span></p>
+            </td>
+            <td class="kl-replies-row-main">
+              <div class="kl-replies-row-heading" data-author-id="{{.Author.ID}}">
+                {{template "book-replies-nickname" .OriginalAuthor}}
+                {{range .IconDisplays}}<img class="{{.Class}}" src="{{.URL}}" alt="{{.Alt}}" loading="lazy">{{end}}
+                <time class="right" data-reply-date="{{.Date}}">{{.DisplayDate}}</time><br>
+              </div>
+              {{template "book-replies-author-fields" .OriginalAuthor}}
+              <div class="kl-replies-content" data-reply-content="body">{{.ContentHTML}}</div>
+              {{if .Attachments}}<div class="kl-replies-attachments" aria-label="{{$.Labels.Attachments}}">{ {{template "book-replies-link" .Attachments}} }</div>{{end}}
+              {{if .Author.Signature}}<p class="kl-replies-signature" data-author-signature>{{.Author.Signature}}</p>{{end}}
+              <p class="kl-replies-row-tail" align="right">
+                {{if .Reward}}<b class="kl-replies-reward">{{$.Labels.Reward}}: {{.Reward}}</b>{{end}}
+                {{if .Actions}}<span class="kl-replies-actions" data-tools="reply">{{range .Actions}}{{template "book-replies-action" .}}{{end}}</span>{{end}}
+              </p>
+            </td>
+          </tr></tbody></table>
+        </div>
+        {{end}}
+      </div>
+      <nav class="pgs kl-replies-pagination" data-replies-slot="pagination" aria-label="{{.PageSummary}}">
+        <span>{{.PageSummary}}</span>
+        {{range .PageLinks}}{{template "book-replies-link" .}}{{end}}
+        {{if .PageJump}}
+        <div class="pg"><form class="kl-replies-jump" action="{{.PageJump.ActionURL}}" method="get" accept-charset="utf-8">
+          {{range $key, $value := .PageJump.Hidden}}<input type="hidden" name="{{$key}}" value="{{$value}}">{{end}}
+          <label for="book-replies-page">{{.PageJump.PageLabel}}</label>
+          <input id="book-replies-page" type="number" name="page" min="1" max="{{.Pages}}" value="{{.Page}}" required>
+          <button class="kl-native-button" type="submit">{{.PageJump.SubmitLabel}}</button>
+        </form></div>
+        {{end}}
+      </nav>
+      {{end}}
+      {{end}}
+      {{if .BottomHTML}}<div class="kl-replies-fragment" data-replies-slot="bottom">{{.BottomHTML}}</div>{{end}}
+      {{if .Standalone}}<div class="btBox" data-replies-slot="home"><nav class="bt1"><a href="{{.Layout.HomeURL}}">{{.Labels.Home}}</a></nav></div>{{end}}
+      {{if .DownHTML}}<div class="kl-replies-fragment" data-replies-slot="down">{{.DownHTML}}</div>{{else if and .ReturnLinks (not .Standalone)}}<div class="btBox" data-replies-slot="return"><nav class="bt2 kl-replies-tools" data-tools="return" aria-label="{{.Labels.Return}}">{{range .ReturnLinks}}{{template "book-replies-link" .}}{{end}}</nav></div>{{end}}
+      {{if .FooterHTML}}<div class="kl-replies-fragment" data-replies-slot="note">{{.FooterHTML}}</div>{{end}}
+    </div>
+    {{else}}
+    <section class="kl-native-card" aria-labelledby="book-replies-title">
+      <h1 id="book-replies-title">{{.Labels.Title}}</h1>
+      <div class="kl-native-message" role="alert" data-replies-slot="message">{{.Message}}</div>
+      {{if .ReturnLinks}}<nav class="kl-replies-tools" data-tools="return" data-replies-slot="return" aria-label="{{.Labels.Return}}">{{range .ReturnLinks}}{{template "book-replies-link" .}}{{end}}</nav>{{end}}
+    </section>
+    {{end}}
+  </main>
+{{end}}
+

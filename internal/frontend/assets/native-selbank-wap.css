@@ -1,0 +1,2 @@
+/* Keep the original shared classes; only unavailable dependency text may wrap. */
+.kl-selbank-wap .native-dependency-pending{overflow-wrap:anywhere}

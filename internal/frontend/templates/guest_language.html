@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="{{.Layout.HTMLLang}}" data-kelin-unified="1">
+<head>{{template "native-head" .Layout}}</head>
+<body class="kl-native">
+{{template "native-header" .Layout}}
+{{template "native-page-body" .}}
+{{template "native-footer" .Layout}}
+</body>
+</html>
+{{define "native-page-body"}}{{template "guest-language-body" .}}{{end}}
+{{define "guest-language-body"}}
+{{if eq .Outcome "DENIED"}}
+<main class="kl-native-main" id="main" data-native-slot="body"><p role="status">{{.Message}}</p></main>
+{{else}}
+<main class="kl-native-main" id="main" data-native-slot="body">
+{{if eq .Version "1"}}
+<p><b>{{.Prompt}}:</b><br/>
+{{range .Choices}}<a href="{{.URL}}">{{.Label}}</a><br/>
+{{end}}</p>
+{{else}}
+<div class="subtitle"><b>{{.Prompt}}:</b></div>
+<div class="btBox"><div class="bt3">
+{{range .Choices}}<a href="{{.URL}}">{{.Label}}</a> {{end}}<br/>
+</div></div>
+{{end}}
+ </main>
+{{end}}
+{{end}}

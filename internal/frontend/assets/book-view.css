@@ -1,0 +1,145 @@
+/* Beat the later shared main rule without moving or repainting the header. */
+.kl-native main.kl-native-main.kl-book-view--reference {
+  width: 100%;
+  max-width: 720px;
+  min-width: 0;
+  margin: 0 auto;
+  padding: 0;
+  box-shadow: none;
+  color: #636363;
+  font-size: 15px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.kl-native .kl-book-view--reference *,
+.kl-native .kl-book-view--reference *::before,
+.kl-native .kl-book-view--reference *::after { box-sizing: border-box; }
+.kl-native .kl-book-view--reference [hidden] { display: none !important; }
+.kl-native .kl-book-view--reference .mains { width: 100%; min-width: 0; padding-top: 0; background: #f9f8f8; box-shadow: 0 7px 17px #ccc; }
+.kl-native .kl-book-view--reference h2,
+.kl-native .kl-book-view--reference h3,
+.kl-native .kl-book-view--reference p { margin: 0; }
+.kl-native .kl-book-view--reference a { color: #333; }
+.kl-native .kl-book-view--reference a:hover { color: #006cbf; }
+.kl-native .kl-book-view--reference a:focus-visible,
+.kl-native .kl-book-view--reference button:focus-visible,
+.kl-native .kl-book-view--reference input:focus-visible,
+.kl-native .kl-book-view--reference textarea:focus-visible { outline: 2px solid #006cbf; outline-offset: 2px; }
+.kl-native .kl-book-view--reference .content,
+.kl-native .kl-book-view--reference .content2 { padding: 5px; background: #fbfbfb; }
+.kl-native .kl-book-view--reference .bbsvivetop { min-height: 75px; height: auto; }
+.kl-native .kl-book-view--reference .titleview { width: 100%; padding: 7px 0 0; text-align: center; font-size: 20px; font-weight: 600; }
+.kl-native .kl-book-view--reference .subtitleview2 { display: block; width: 100%; margin-top: 4px; border-bottom: 1px solid #ebebeb; color: #808080; font-size: 12px; }
+.kl-native .kl-book-view--reference .kl-view-class { float: right; max-width: 50%; }
+.kl-native .kl-book-view--reference .subtitleview2::after { content: ""; display: block; clear: both; }
+.kl-native .kl-book-view--reference .bbscontent { min-height: 200px; padding: 5px; color: #1d1d1d; font-size: 16px; }
+.kl-native .kl-book-view--reference .con { margin-bottom: 5px; padding: 5px 8px; border: 1px solid #e7e7e7; border-radius: 2px; background: #fff; color: #808080; font-size: 14px; line-height: 24px; }
+.kl-native .kl-book-view--reference .Record { margin-top: 5px; border-top: 1px dotted #ddd; color: #9c9c9c; font-size: 12px; text-align: right; }
+.kl-native .kl-book-view--reference .kl-view-content { min-width: 0; overflow-wrap: anywhere; }
+.kl-native .kl-book-view--reference .kl-view-content img,
+.kl-native .kl-book-view--reference .kl-view-content video,
+.kl-native .kl-book-view--reference .kl-view-content audio { max-width: 100%; height: auto; }
+.kl-native .kl-book-view--reference .kl-view-content pre { max-width: 100%; overflow-x: auto; white-space: pre-wrap; }
+.kl-native .kl-book-view--reference .kl-view-content table { max-width: 100%; }
+.kl-native .kl-book-view--reference .kl-view-content p { margin: 0 0 8px; }
+.kl-native .kl-book-view--reference .fujian { padding: 5px; border: 1px solid #ebebeb; color: #a3a3a3; font-size: 12px; line-height: 24px; }
+.kl-native .kl-book-view--reference .fujian a,
+.kl-native .kl-book-view--reference .fujian .kl-view-pending { margin-right: 5px; }
+.kl-native .kl-book-view--reference .kl-view-vote h3 { color: #555; font-size: 14px; }
+.kl-native .kl-book-view--reference .kl-view-vote ol { margin: 0; padding-left: 24px; }
+.kl-native .kl-book-view--reference .bbslouzhu { display: flex; align-items: center; min-height: 72px; margin-bottom: 1px; padding: 10px; border: 1px solid #ebebeb; background: url(/Template/default/img/louzhu.png) no-repeat right top #fff; }
+.kl-native .kl-book-view--reference .bbslouzhu:hover { background-color: #fcfcfc; }
+.kl-native .kl-book-view--reference .Head { flex: 0 0 50px; width: 50px; height: 50px; margin-right: 5px; }
+.kl-native .kl-book-view--reference .kl-view-avatar { width: 50px; height: 50px; max-width: 100%; border-radius: 50%; object-fit: cover; }
+.kl-native .kl-book-view--reference .native-image-pending { display: inline-flex; align-items: center; justify-content: center; width: 50px; min-height: 50px; border: 1px solid #ebebeb; border-radius: 50%; color: #888; font-size: 12px; }
+.kl-native .kl-book-view--reference .r-item { min-width: 0; flex: 1; }
+.kl-native .kl-book-view--reference .r-item .name { color: #333; font-size: 18px; line-height: 30px; }
+.kl-native .kl-book-view--reference .r-item .name a { color: #222; font-weight: 600; }
+.kl-native .kl-book-view--reference .r-item p { color: #9c9c9c; font-size: 12px; overflow-wrap: anywhere; }
+.kl-native .kl-book-view--reference .kl-view-author-icon { width: 20px; height: 20px; margin: 0 0 2px 5px; border-radius: 50%; vertical-align: middle; }
+.kl-native .kl-book-view--reference .bbsdata { margin-top: 5px; padding: 3px 5px; border: 1px solid #ebebeb; background: #fff; color: #888; font-size: 13px; }
+.kl-native .kl-book-view--reference .kl-view-field,
+.kl-native .kl-book-view--reference .kl-view-author-id { margin-right: 5px; }
+.kl-native .kl-book-view--reference .info { display: flex; flex-wrap: wrap; margin: 3px 0; padding: 5px; border: 1px solid #dadada; }
+.kl-native .kl-book-view--reference .info > a,
+.kl-native .kl-book-view--reference .info > .kl-view-pending { flex: 0 1 25%; min-width: 0; padding: 0 3px; border-left: 1px solid #dadada; font-size: 15px; text-align: center; }
+.kl-native .kl-book-view--reference .info > :nth-child(4n+1) { border-left: 0; }
+.kl-native .kl-book-view--reference .share-area { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 5px; margin: 10px 0; }
+.kl-native .kl-book-view--reference .share-area > a,
+.kl-native .kl-book-view--reference .share-area > button { display: inline-block; min-width: 32px; height: 32px; padding: 0 5px; border: 1px solid #d8d8d8; border-radius: 1px; background-color: #fff; color: #575757; font: inherit; font-size: 13px; line-height: 30px; text-align: center; text-decoration: none; cursor: pointer; }
+.kl-native .kl-book-view--reference .share-area .share-total { margin-right: auto; padding-left: 35px; background: url(/Template/default/img/bbszan.png) no-repeat 5px center #fff; background-size: 27px auto; }
+.kl-native .kl-book-view--reference .share-area .fav-link { padding-left: 32px; background: url(/Template/default/img/bbssc.png) no-repeat 4px center #fff; background-size: 25px auto; }
+.kl-native .kl-book-view--reference .share-area .bbs-data { width: 32px; background: url(/Template/default/img/bbsdata.png) no-repeat center #fff; background-size: 27px auto; }
+.kl-native .kl-book-view--reference .share-area .bbs-more { width: 32px; background: url(/Template/default/img/bbsmore.png) no-repeat center #fff; background-size: 27px auto; }
+.kl-native .kl-book-view--reference .listcd { display: flex; flex-wrap: wrap; padding: 5px; background: #666; color: #efefef; box-shadow: 1px 0 10px #333 inset; }
+.kl-native .kl-book-view--reference .listcd > a,
+.kl-native .kl-book-view--reference .listcd > .kl-view-pending { flex: 0 1 25%; min-width: 0; min-height: 32px; padding: 3px; border-left: 1px solid #6f6f6f; color: #efefef; font-size: 14px; text-align: center; }
+.kl-native .kl-book-view--reference .listcd > :nth-child(4n+1) { border-left: 0; }
+.kl-native .kl-book-view--reference .kl-view-extra-actions { display: flex; flex-wrap: wrap; gap: 5px; padding: 5px 0; }
+.kl-native .kl-book-view--reference .nexttitle { clear: both; margin: 5px 0; padding: 5px 10px; border: 1px solid #dbdbdb; background: #fff; }
+.kl-native .kl-book-view--reference .nexttitle > a,
+.kl-native .kl-book-view--reference .nexttitle > .kl-view-pending { display: block; font-size: 14px; font-weight: 600; line-height: 25px; }
+.kl-native .kl-book-view--reference .pj { margin: 5px 0 0; padding: 5px; background: #fff; }
+.kl-native .kl-book-view--reference .comment-post h3 { margin-bottom: 5px; color: #555; font-size: 16px; }
+.kl-native .kl-book-view--reference .kl-view-control { display: block; }
+.kl-native .kl-book-view--reference .KL_textarea { display: block; width: 100% !important; min-width: 0; max-width: 100%; min-height: 100px !important; height: auto !important; margin: 0; padding: 5px; border: 1px solid #ddd; border-radius: 0; font: inherit; line-height: 20px; resize: vertical; }
+.kl-native .kl-book-view--reference .kl-view-secret { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; margin-top: 5px; }
+.kl-native .kl-book-view--reference .kl-view-secret input { width: 160px; min-width: 0; max-width: 100%; height: 32px; padding: 0 5px; border: 1px solid #ddd; border-radius: 0; font: inherit; }
+.kl-native .kl-book-view--reference .gdpl { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; padding: 5px 0; }
+.kl-native .kl-book-view--reference .kl-view-reply-input-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; min-width: 0; }
+.kl-native .kl-book-view--reference .kl-view-reply-input-tools nav { display: flex; flex-wrap: wrap; gap: 5px; }
+.kl-native .kl-book-view--reference .kl-view-checkbox { display: inline-flex; align-items: center; gap: 3px; font-size: 13px; }
+.kl-native .kl-book-view--reference .kl-view-checkbox input { width: 14px; height: 14px; margin: 0; padding: 0; }
+.kl-native .kl-book-view--reference .gdpl .fujian { margin-left: auto; padding: 0 5px; }
+.kl-native .kl-book-view--reference .kl-view-reply-submit { width: auto; min-width: 60px; height: 32px; margin-left: auto; padding: 0 10px; border: 1px solid #d8d8d8; border-radius: 1px; background: #fff; color: #434343; font: inherit; font-size: 13px; line-height: 30px; cursor: pointer; }
+.kl-native .kl-book-view--reference .line4,
+.kl-native .kl-book-view--reference .line5 { padding: 5px; border-bottom: 1px solid #ebebeb; background: #fff; color: #636363; font-size: 15px; line-height: 30px; }
+.kl-native .kl-book-view--reference .line4:hover,
+.kl-native .kl-book-view--reference .line5:hover { background: #f9f9f9; }
+.kl-native .kl-book-view--reference .kl-view-reply-table { width: 100%; table-layout: fixed; border-collapse: collapse; }
+.kl-native .kl-book-view--reference .kl-view-reply-left { width: 50px; padding: 0; text-align: center; vertical-align: top; }
+.kl-native .kl-book-view--reference .kl-view-reply-right { min-width: 0; padding: 0 0 0 5px; vertical-align: top; }
+.kl-native .kl-book-view--reference .kl-view-floor { color: #999; font-size: 12px; line-height: 20px; }
+.kl-native .kl-book-view--reference .kl-view-reply-name { min-height: 30px; }
+.kl-native .kl-book-view--reference .kl-view-reply-name .kl-view-nickname { color: #000; font-size: 16px; font-weight: 600; }
+.kl-native .kl-book-view--reference .kl-view-reply-name .right { float: right; margin-right: 5px; color: #999; font-size: 12px; }
+.kl-native .kl-book-view--reference .kl-view-reply-name::after { content: ""; display: block; clear: both; }
+.kl-native .kl-book-view--reference .kl-view-reply-name .kl-view-author-icon { width: 17px; height: 17px; }
+.kl-native .kl-book-view--reference .kl-view-reply-author-fields,
+.kl-native .kl-book-view--reference .kl-view-reply-author-links,
+.kl-native .kl-book-view--reference .kl-view-reply-signature { color: #888; font-size: 12px; line-height: 20px; }
+.kl-native .kl-book-view--reference .kl-view-reply-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 5px; color: #434343; font-size: 13px; line-height: 24px; }
+.kl-native .kl-book-view--reference .kl-view-reply-actions nav { display: flex; flex-wrap: wrap; gap: 5px; }
+.kl-native .kl-book-view--reference .kl-view-reward { font-weight: 600; }
+.kl-native .kl-book-view--reference .btBox { margin: 5px 0; }
+.kl-native .kl-book-view--reference .bt2 { display: flex; flex-wrap: wrap; width: 100%; }
+.kl-native .kl-book-view--reference .bt2 > a,
+.kl-native .kl-book-view--reference .bt2 > .kl-view-pending { display: block; flex: 0 1 50%; min-width: 0; min-height: 32px; padding: 4px 5px; border: 1px solid #ddd; background: #fff; color: #555; font-size: 14px; line-height: 22px; text-align: center; }
+.kl-native .kl-book-view--reference .tip,
+.kl-native .kl-book-view--reference .native-widget-pending { margin: 5px 0; padding: 5px; color: #888; font-size: 13px; }
+.kl-native .kl-book-view--reference .kl-view-pending { color: #888; font-size: 13px; cursor: default; }
+.kl-native .kl-book-view--reference .kl-view-pending small { font-size: 12px; }
+.kl-native .kl-book-view--reference .kl-view-reply-summary { padding: 5px; font-size: 13px; }
+
+@media (max-width: 480px) {
+  .kl-native main.kl-native-main.kl-book-view--reference { max-width: 100%; }
+  .kl-native .kl-book-view--reference .info > a,
+  .kl-native .kl-book-view--reference .info > .kl-view-pending,
+  .kl-native .kl-book-view--reference .listcd > a,
+  .kl-native .kl-book-view--reference .listcd > .kl-view-pending { flex-basis: 50%; }
+  .kl-native .kl-book-view--reference .info > :nth-child(2n+1),
+  .kl-native .kl-book-view--reference .listcd > :nth-child(2n+1) { border-left: 0; }
+  .kl-native .kl-book-view--reference .kl-view-reply-name .right { margin-right: 0; }
+}
+
+/* The original common.js showBox luck tree; scoped to this page's popup only. */
+.kl-native .kl-view-quick-popup.luck { position: absolute; left: 0; top: 0; width: 100%; height: 100%; z-index: 19891014; font-size: 14px; }
+.kl-native .kl-view-quick-popup .luck-shade { background: #000; opacity: 0.5; position: fixed; left: 0; top: 0; width: 100%; height: 100%; z-index: 0; }
+.kl-native .kl-view-quick-popup .luck-table { position: fixed; left: 0; top: 0; width: 100%; height: 100%; display: table; pointer-events: none; z-index: 1; }
+.kl-native .kl-view-quick-popup .luck-table-cell { height: 100%; display: table-cell; vertical-align: middle; text-align: center; position: relative; z-index: 101; }
+.kl-native .kl-view-quick-popup .luck-child { background: #fff; display: inline-block; min-width: 80%; max-width: 320px; border-radius: 5px; overflow: hidden; line-height: 22px; pointer-events: auto; animation: kl-view-quick-bouncedelay ease .3s; box-shadow: 0 0 50px #666; text-align: left; }
+@keyframes kl-view-quick-bouncedelay { 0% { transform: scale(0); } 100% { transform: scale(1); } }
+.kl-native .kl-view-quick-popup .luck-title { height: 40px; line-height: 40px; background: #fff; font-weight: normal; padding-left: 10px; border-bottom: solid 1px #ddd; position: relative; margin: 0; }
+.kl-native .kl-view-quick-popup .luck-title button { width: 40px; height: 40px; background: none; border: 0; font-size: 18px; position: absolute; right: 0; top: 0; padding: 0; color: inherit; }
+.kl-native .kl-view-quick-popup .luck-con { padding: 20px 15px; }

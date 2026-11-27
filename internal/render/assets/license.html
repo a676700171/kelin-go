@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>网站授权码管理</title>
+<link rel="stylesheet" href="/NetCSS/style.css">
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; background: #f6faff; color: #233c57; font: 14px/1.7 Arial, sans-serif; }
+.license-page { max-width: 1000px; margin: 16px auto; padding: 0 16px 24px; }
+h1 { font-size: 22px; margin: 0 0 8px; }
+.panel { background: #fff; border: 1px solid #a9cde7; border-radius: 4px; margin-top: 14px; padding: 16px; }
+h2 { font-size: 16px; margin: 0 0 12px; border-bottom: 1px solid #dbe9f4; padding-bottom: 8px; }
+label { display: block; font-weight: bold; margin: 10px 0 5px; }
+input[type=text], input[type=number], input[type=date], select, textarea { display: block; width: 100%; min-width: 0; border: 1px solid #a9bfd3; padding: 9px; font: 14px/1.6 monospace; background: #fff; color: #233c57; }
+input[readonly] { background: #f3f7fa; }
+textarea { resize: vertical; min-height: 130px; overflow-wrap: anywhere; }
+button { background: #e7f2ff; color: #164977; border: 1px solid #89b6df; padding: 8px 15px; margin: 12px 8px 0 0; border-radius: 3px; cursor: pointer; font: inherit; }
+.danger { background: #fff0ec; color: #9a3020; border-color: #e1b3a7; }
+.notice { background: #e8f8ef; border: 1px solid #a0d4b8; padding: 10px; }
+.error { background: #fff1ee; border: 1px solid #e1b3a7; padding: 10px; }
+.status { display: inline-block; background: #e7f2ff; border: 1px solid #89b6df; padding: 2px 10px; }
+.status.ok { color: #196440; background: #e8f8ef; border-color: #a0d4b8; }
+dl { display: grid; grid-template-columns: 120px minmax(0,1fr); margin: 10px 0; gap: 8px; }
+dt { font-weight: bold; } dd { margin: 0; overflow-wrap: anywhere; }
+.muted { color: #65798c; font-size: 13px; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.check { font-weight: normal; display: flex; align-items: flex-start; gap: 6px; }
+.check input { margin-top: 6px; }
+.form-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 16px; }
+.record { border-top: 1px solid #dbe9f4; margin-top: 16px; padding-top: 12px; }
+.code { min-height: 85px; font-size: 12px; word-break: break-all; }
+details > summary { cursor: pointer; font-weight: bold; }
+a { color: #245fa0; }
+@media(max-width:600px) { .license-page { margin: 10px auto; padding: 0 10px 16px; } .panel { padding: 12px; } dl { grid-template-columns: 92px minmax(0,1fr); } .form-grid { grid-template-columns: minmax(0,1fr); } h1 { font-size: 20px; } button { min-height: 42px; } }
+</style>
+</head>
+<body>
+<main id="license-management" class="license-page">
+<h1>网站授权码管理</h1>
+<div>官方站点：<a href="{{.OfficialURL}}" target="_blank" rel="noopener">{{.OfficialDomain}}</a></div>
+<div><a href="/Admin/LicenseManage.aspx">电脑版管理</a> · <a href="{{.MobileURL}}">手机版管理</a> · <a href="/Admin/index.aspx" target="_top">后台首页</a></div>
+<p class="muted">{{if .Mobile}}手机版后台{{else}}电脑版后台{{end}} · 仅超级管理员可管理；两种页面使用同一份授权配置。</p>
+{{if .Message}}<p class="notice" role="status">{{.Message}}</p>{{end}}
+{{if .Error}}<p class="error" role="alert">{{.Error}}</p>{{end}}
+<section class="panel" id="self-license">
+<h2>自有网站授权</h2>
+{{if .Self.Enabled}}
+<span class="status {{if .Self.Active}}ok{{end}}">{{.Self.Status}}</span>
+<dl><dt>当前访问域名</dt><dd>{{.Self.Host}}</dd><dt>当前站点 ID</dt><dd>{{.SiteID}}</dd><dt>发行中心</dt><dd>{{.Self.KeyID}}</dd>{{if .Self.Active}}<dt>授权编号</dt><dd>{{.Self.Claims.ID}}</dd><dt>版本</dt><dd>{{.Self.Claims.Version}}</dd><dt>功能标识</dt><dd>{{features .Self.Claims.Features}}</dd><dt>到期时间</dt><dd>{{licenseTime .Self.Claims.ExpiresAt}}{{if .Self.Claims.ExpiresAt}}（此时起失效，北京时间）{{end}}</dd>{{end}}</dl>
+<p class="muted">本站使用自有授权码，不替代管理员登录权限。精确绑定域名和站点 ID，不含协议、端口或通配符；www 与裸域名需分别签发。</p>
+<details><summary>分发部署说明及可信公钥</summary>
+<p class="muted">给接收站点安装 kelin-go，并在配置 self_license 中设置 state_file、can_issue: false 和下方 trusted_public_key。仅分发公钥与授权码；不要分发发行中心的 self-license.json，该文件含私钥，必须单独备份和保护。</p>
+<label for="issuer-public-key">可信公钥（可公开分发）</label><input id="issuer-public-key" type="text" readonly value="{{.Self.PublicKey}}"><button type="button" data-copy="issuer-public-key">复制公钥</button>
+<p class="muted">撤销在本发行中心立即生效；离线接收站点只验签和到期，不会自动获取撤销记录，需通知接收站点停用。当前不提供在线撤销服务。</p></details>
+<form method="post" action="{{.ActionURL}}" accept-charset="utf-8">
+{{template "license-hidden" .}}<input type="hidden" name="action" value="activate-self">
+<label for="self-code">本站自有授权码</label><textarea class="code" id="self-code" name="self_code" maxlength="8192" spellcheck="false" required placeholder="粘贴 KELIN-SELF-V1. 开头的完整授权码"></textarea><button type="submit">校验并激活本站授权</button>
+</form>
+{{if .Self.Active}}<form method="post" action="{{.ActionURL}}">{{template "license-hidden" .}}<input type="hidden" name="action" value="deactivate-self"><label class="check"><input type="checkbox" name="confirm" value="yes" required>确认停用本站自有授权（不撤销签发记录）</label><button type="submit" class="danger">停用本站自有授权</button></form>{{end}}
+{{else}}<p class="muted">当前部署尚未配置自有授权发行中心或可信公钥。</p>{{end}}
+</section>
+{{if .Self.CanIssue}}
+<section class="panel" id="self-issue">
+<h2>签发自有授权码</h2>
+<form method="post" action="{{.ActionURL}}" accept-charset="utf-8">
+{{template "license-hidden" .}}<input type="hidden" name="action" value="issue-self"><input type="hidden" name="request_id" value="{{.Self.RequestID}}">
+<div class="form-grid"><div><label for="issue-domain">授权域名 / IP</label><input id="issue-domain" name="issue_domain" type="text" maxlength="253" value="{{.Self.IssueDomain}}" required></div><div><label for="issue-site">站点 ID</label><input id="issue-site" name="issue_site" type="number" min="1" value="{{.Self.IssueSite}}" required></div>
+<div><label for="issue-version">自有授权版本</label><select id="issue-version" name="issue_version"><option value="0" {{if eq .Self.IssueVersion "0"}}selected{{end}}>0 - 基础版</option><option value="1" {{if eq .Self.IssueVersion "1"}}selected{{end}}>1 - 标准版</option><option value="2" {{if eq .Self.IssueVersion "2"}}selected{{end}}>2 - 专业版</option><option value="3" {{if eq .Self.IssueVersion "3"}}selected{{end}}>3 - 完整版</option></select></div>
+<div><label for="issue-date">有效期至（包含当天，北京时间）</label><input id="issue-date" name="issue_date" type="date" value="{{.Self.IssueDate}}"><label class="check"><input type="checkbox" name="permanent" value="yes" {{if .Self.Permanent}}checked{{end}}>永久授权（忽略日期）</label></div></div>
+<label for="issue-features">功能标识（英文、数字、下划线，逗号分隔）</label><input id="issue-features" name="issue_features" type="text" maxlength="1056" value="{{.Self.IssueFeatures}}"><p class="muted">功能标识和版本纳入签名，底层可供后续模块读取；不表示尚未移植的模块已经可用。</p>
+<label for="issue-note">备注 / 分发对象</label><input id="issue-note" name="issue_note" type="text" maxlength="130" value="{{.Self.IssueNote}}" placeholder="如：客户名称、订单号（备注不写入授权码）">
+<button type="submit">签发并保存自有授权码</button>
+</form></section>
+<section class="panel" id="self-records"><h2>签发记录与分发（{{.Self.Total}} 条）</h2>
+{{range .Self.Records}}<article class="record"><span class="status">{{.Status}}</span><dl><dt>授权编号</dt><dd>{{.Claims.ID}}</dd><dt>域名 / 站点</dt><dd>{{.Claims.Domain}} / {{.Claims.SiteID}}</dd><dt>版本 / 功能</dt><dd>{{.Claims.Version}} / {{features .Claims.Features}}</dd><dt>签发时间</dt><dd>{{licenseTime .Claims.IssuedAt}}</dd><dt>到期时间</dt><dd>{{licenseTime .Claims.ExpiresAt}}{{if .Claims.ExpiresAt}}（此时起失效）{{end}}</dd><dt>备注</dt><dd>{{.Note}}</dd></dl>
+<label for="code-{{.Claims.ID}}">完整授权码（发送给接收站点管理员）</label><textarea id="code-{{.Claims.ID}}" class="code" readonly spellcheck="false">{{.Code}}</textarea><button type="button" data-copy="code-{{.Claims.ID}}">复制授权码</button>
+{{if ne .Status "已撤销"}}<form method="post" action="{{$.ActionURL}}">{{template "license-hidden" $}}<input type="hidden" name="action" value="revoke-self"><input type="hidden" name="license_id" value="{{.Claims.ID}}"><label class="check"><input type="checkbox" name="confirm" value="yes" required>确认撤销，不可恢复；离线站点需另外通知</label><button type="submit" class="danger">撤销此授权</button></form>{{end}}
+</article>{{else}}<p class="muted">尚无签发记录。填写上方表单后，授权码会出现在这里。</p>{{end}}
+<p>{{if .Self.PreviousURL}}<a href="{{.Self.PreviousURL}}">上一页</a> · {{end}}第 {{.Self.Page}} 页{{if .Self.NextURL}} · <a href="{{.Self.NextURL}}">下一页</a>{{end}}</p>
+</section>{{end}}
+</main>
+<script>
+document.querySelectorAll('[data-copy]').forEach(function(button) {
+  button.addEventListener('click', async function() {
+    var field = document.getElementById(button.getAttribute('data-copy'));
+    try {
+      if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(field.value); }
+      else { field.focus(); field.select(); if (!document.execCommand('copy')) { throw new Error('copy failed'); } }
+      button.textContent = '已复制';
+    } catch (e) { field.focus(); field.select(); button.textContent = '已选中，请手动复制'; }
+  });
+});
+</script>
+{{if .Message}}<script>try { if (window.parent !== window) { var headerFrame = window.parent.document.querySelector('frame[name="top"]'); if (headerFrame && headerFrame.contentWindow) { headerFrame.contentWindow.location.reload(); } } } catch (e) {}</script>{{end}}
+</body></html>
+{{define "license-hidden"}}<input type="hidden" name="csrf" value="{{.Token}}"><input type="hidden" name="siteid" value="{{.SiteID}}"><input type="hidden" name="sid" value="{{.SID}}">{{end}}

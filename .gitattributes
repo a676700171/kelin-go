@@ -1,0 +1,2 @@
+# Preserve original embedded resources and legacy encodings byte-for-byte.
+* -text

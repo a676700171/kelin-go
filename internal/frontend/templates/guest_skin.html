@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="{{.Layout.HTMLLang}}" data-kelin-unified="1">
+<head>{{template "native-head" .Layout}}</head>
+<body class="kl-native">
+{{template "native-header" .Layout}}
+{{template "native-page-body" .}}
+{{template "native-footer" .Layout}}
+</body>
+</html>
+{{define "native-page-body"}}{{template "guest-skin-body" .}}{{end}}
+{{define "guest-skin-body"}}
+{{if eq .Outcome "DENIED"}}
+<main class="kl-native-main" id="main" data-native-slot="body"><p role="status">{{.Message}}</p></main>
+{{else}}
+<main class="kl-native-main" id="main" data-native-slot="body">
+{{if eq .Version "1"}}
+<p>
+【<a href="{{.BackURL}}">{{.BackLabel}}</a>】<br/>
+{{.WAP2Label}} {{.Prompt}}<br/>
+{{range .WAP2Styles}}<img src="{{.ColorURL}}" alt="."/> <a href="{{.URL}}">{{.Label}}</a>{{if .Selected}} &#8730;{{end}}<br/>
+{{end}}
+{{.HTML5Label}} {{.Prompt}}<br/>
+{{if .HTML5Styles}}{{range .HTML5Styles}}<img src="{{.ColorURL}}" alt="."/> <a href="{{.URL}}">{{.Label}}</a>{{if .Selected}} &#8730;{{end}}<br/>
+{{end}}{{else}}<img src="{{.HTML5Default.ColorURL}}" alt="."/> <a href="{{.HTML5Default.URL}}">{{.DefaultLabel}}</a><br/>
+{{end}}
+{{.WebLabel}}<br/>
+<img src="{{.WebDefault.ColorURL}}" alt="."/> <a href="{{.WebDefault.URL}}">{{.DefaultLabel}}</a><br/>
+{{range .WebStyles}}<img src="{{.ColorURL}}" alt="."/> <a href="{{.URL}}">{{.Label}}</a>{{if .Selected}} &#8730;{{end}}<br/>
+{{end}}
+{{.TabletLabel}}<br/>
+<img src="{{.TabletDefault.ColorURL}}" alt="."/> <a href="{{.TabletDefault.URL}}">{{.DefaultLabel}}</a><br/>
+</p>
+{{else}}
+<div class="{{if .SelectedCSS}}line1{{else}}line2{{end}}">【<a href="{{.BackURL}}">{{.BackLabel}}</a>】</div>
+<div class="subtitle">{{.WAP2Label}}{{.Prompt}}</div>
+{{range .WAP2Styles}}<div class="{{.RowClass}}"><img src="{{.ColorURL}}" alt="."/> <a href="{{.URL}}">{{.Label}}</a>{{if .Selected}} &#8730;{{end}}</div>
+{{end}}
+<div class="subtitle">{{.HTML5Label}}{{.Prompt}}</div>
+{{if .HTML5Styles}}{{range .HTML5Styles}}<div class="{{.RowClass}}"><img src="{{.ColorURL}}" alt="."/> <a href="{{.URL}}">{{.Label}}</a>{{if .Selected}} &#8730;{{end}}</div>
+{{end}}{{else}}<div class="line2"><img src="{{.HTML5Default.ColorURL}}" alt="."/> <a href="{{.HTML5Default.URL}}">{{.DefaultLabel}}</a></div>
+{{end}}
+<div class="subtitle">{{.WebLabel}}</div>
+<div class="line2"><img src="{{.WebDefault.ColorURL}}" alt="."/> <a href="{{.WebDefault.URL}}">{{.DefaultLabel}}</a></div>
+{{range .WebStyles}}<div class="{{.RowClass}}"><img src="{{.ColorURL}}" alt="."/> <a href="{{.URL}}">{{.Label}}</a>{{if .Selected}} &#8730;{{end}}</div>
+{{end}}
+<div class="subtitle">{{.TabletLabel}}</div>
+<div class="line2"><img src="{{.TabletDefault.ColorURL}}" alt="."/> <a href="{{.TabletDefault.URL}}">{{.DefaultLabel}}</a></div>
+{{end}}
+</main>
+{{end}}
+{{end}}

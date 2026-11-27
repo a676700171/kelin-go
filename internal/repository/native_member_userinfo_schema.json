@@ -1,0 +1,3238 @@
+{
+  "user_lock": {
+    "type": "BASE TABLE",
+    "ddl": "CREATE TABLE `user_lock` (\n  `id` bigint NOT NULL AUTO_INCREMENT,\n  `siteid` bigint NOT NULL,\n  `lockuserid` bigint NOT NULL,\n  `lockdate` bigint NOT NULL,\n  `operdate` datetime(3) NOT NULL,\n  `operuserid` bigint NOT NULL,\n  `classid` bigint DEFAULT '0',\n  `HangBiaoShi` int DEFAULT NULL,\n  PRIMARY KEY (`id`)\n) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin ROW_FORMAT=DYNAMIC"
+  },
+  "wap_message": {
+    "type": "BASE TABLE",
+    "ddl": "CREATE TABLE `wap_message` (\n  `id` bigint NOT NULL AUTO_INCREMENT,\n  `siteid` bigint DEFAULT '0',\n  `userid` bigint DEFAULT '0',\n  `nickname` varchar(50) COLLATE utf8mb4_bin DEFAULT NULL,\n  `title` longtext COLLATE utf8mb4_bin,\n  `content` longtext COLLATE utf8mb4_bin,\n  `touserid` bigint DEFAULT '0',\n  `tonickname` varchar(50) COLLATE utf8mb4_bin DEFAULT NULL,\n  `isnew` smallint DEFAULT '1',\n  `issystem` smallint DEFAULT '0',\n  `addtime` datetime DEFAULT NULL,\n  `HangBiaoShi` int DEFAULT NULL,\n  PRIMARY KEY (`id`),\n  KEY `PK_siteid` (`siteid`),\n  KEY `PK_touserid` (`touserid`)\n) ENGINE=InnoDB AUTO_INCREMENT=104 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin ROW_FORMAT=DYNAMIC"
+  },
+  "class": {
+    "type": "BASE TABLE",
+    "ddl": "CREATE TABLE `class` (\n  `classid` bigint NOT NULL AUTO_INCREMENT,\n  `childid` bigint DEFAULT '0',\n  `userid` bigint NOT NULL DEFAULT '0',\n  `classname` varchar(50) COLLATE utf8mb4_bin NOT NULL,\n  `typeid` int DEFAULT '0',\n  `position` varchar(50) COLLATE utf8mb4_bin DEFAULT 'left',\n  `smallimg` longtext COLLATE utf8mb4_bin,\n  `siteimg` varchar(255) COLLATE utf8mb4_bin DEFAULT NULL,\n  `sitelist` int DEFAULT '1',\n  `siterowremark` longtext COLLATE utf8mb4_bin,\n  `sitedowntip` longtext COLLATE utf8mb4_bin,\n  `hits` bigint DEFAULT '0',\n  `articlenum` int DEFAULT '0',\n  `adminusername` varchar(200) COLLATE utf8mb4_bin DEFAULT NULL,\n  `introduce` longtext COLLATE utf8mb4_bin,\n  `rank` bigint DEFAULT '0',\n  `creatdate` datetime DEFAULT NULL,\n  `ismodel` smallint DEFAULT '0',\n  `ishidden` smallint DEFAULT '0',\n  `password` varchar(50) COLLATE utf8mb4_bin DEFAULT NULL,\n  `needMoney` varchar(10) COLLATE utf8mb4_bin DEFAULT NULL,\n  `subMoney` varchar(10) COLLATE utf8mb4_bin DEFAULT NULL,\n  `allowUser` varchar(500) COLLATE utf8mb4_bin DEFAULT NULL,\n  `topicID` varchar(50) COLLATE utf8mb4_bin DEFAULT NULL,\n  `bbsFace` longtext COLLATE utf8mb4_bin,\n  `bbsType` longtext COLLATE utf8mb4_bin,\n  `total` bigint NOT NULL DEFAULT '0',\n  `HangBiaoShi` int DEFAULT NULL,\n  `isCheck` int NOT NULL DEFAULT '0',\n  PRIMARY KEY (`classid`),\n  KEY `pk_userid` (`userid`)\n) ENGINE=InnoDB AUTO_INCREMENT=927 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin ROW_FORMAT=DYNAMIC"
+  },
+  "fcount": {
+    "type": "BASE TABLE",
+    "ddl": "CREATE TABLE `fcount` (\n  `fid` bigint NOT NULL AUTO_INCREMENT,\n  `fyear` varchar(50) COLLATE utf8mb4_bin DEFAULT NULL,\n  `fmonth` varchar(50) COLLATE utf8mb4_bin DEFAULT NULL,\n  `fweek` varchar(50) COLLATE utf8mb4_bin DEFAULT NULL,\n  `fday` varchar(50) COLLATE utf8mb4_bin DEFAULT NULL,\n  `fhour` varchar(50) COLLATE utf8mb4_bin DEFAULT NULL,\n  `fip` varchar(200) COLLATE utf8mb4_bin DEFAULT NULL,\n  `fwindows` varchar(50) COLLATE utf8mb4_bin DEFAULT NULL,\n  `fsystem` varchar(50) COLLATE utf8mb4_bin DEFAULT NULL,\n  `furl` varchar(250) COLLATE utf8mb4_bin DEFAULT NULL,\n  `ftime` datetime DEFAULT NULL,\n  `fweeknum` varchar(50) COLLATE utf8mb4_bin DEFAULT NULL,\n  `fuserid` bigint DEFAULT '0',\n  `fuser` varchar(50) COLLATE utf8mb4_bin DEFAULT NULL,\n  `userid` bigint DEFAULT '0',\n  `nickname` varchar(50) COLLATE utf8mb4_bin DEFAULT NULL,\n  `classid` bigint DEFAULT '0',\n  `classname` longtext COLLATE utf8mb4_bin,\n  `SubMoneyFlag` longtext COLLATE utf8mb4_bin,\n  `HangBiaoShi` int DEFAULT NULL,\n  UNIQUE KEY `PK_fid` (`fid`),\n  KEY `PK_fcount` (`ftime`,`fuserid`),\n  KEY `PL_S` (`fip`,`fuserid`,`userid`)\n) ENGINE=InnoDB AUTO_INCREMENT=767368 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin ROW_FORMAT=DYNAMIC"
+  },
+  "sys_wap_all_type": {
+    "type": "BASE TABLE",
+    "ddl": "CREATE TABLE `sys_wap_all_type` (\n  `typeid` bigint NOT NULL,\n  `typename` varchar(100) COLLATE utf8mb4_bin NOT NULL,\n  `addtime` datetime(3) DEFAULT NULL,\n  `creater` varchar(100) COLLATE utf8mb4_bin DEFAULT NULL,\n  `rank` bigint DEFAULT NULL,\n  `systype` varchar(50) COLLATE utf8mb4_bin NOT NULL,\n  `HangBiaoShi` int DEFAULT NULL\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin ROW_FORMAT=DYNAMIC"
+  },
+  "user": {
+    "type": "BASE TABLE",
+    "ddl": "CREATE TABLE `user` (\n  `userid` bigint NOT NULL AUTO_INCREMENT,\n  `siteid` bigint DEFAULT '0',\n  `username` varchar(50) COLLATE utf8mb4_bin DEFAULT NULL,\n  `nickname` varchar(16) COLLATE utf8mb4_bin NOT NULL,\n  `password` varchar(20) COLLATE utf8mb4_bin NOT NULL,\n  `managerlvl` varchar(2) COLLATE utf8mb4_bin DEFAULT NULL,\n  `sex` smallint DEFAULT '0',\n  `age` smallint DEFAULT '0',\n  `shenggao` varchar(20) COLLATE utf8mb4_bin DEFAULT NULL,\n  `tizhong` varchar(20) COLLATE utf8mb4_bin DEFAULT NULL,\n  `xingzuo` varchar(20) COLLATE utf8mb4_bin DEFAULT NULL,\n  `aihao` varchar(100) COLLATE utf8mb4_bin DEFAULT NULL,\n  `fenfuo` varchar(10) COLLATE utf8mb4_bin DEFAULT NULL,\n  `zhiye` varchar(30) COLLATE utf8mb4_bin DEFAULT NULL,\n  `city` varchar(50) COLLATE utf8mb4_bin DEFAULT NULL,\n  `mobile` varchar(15) COLLATE utf8mb4_bin DEFAULT NULL,\n  `email` varchar(50) COLLATE utf8mb4_bin DEFAULT NULL,\n  `money` bigint DEFAULT '100',\n  `moneyname` longtext COLLATE utf8mb4_bin,\n  `moneyregular` longtext COLLATE utf8mb4_bin,\n  `RegTime` datetime DEFAULT NULL,\n  `LastLoginIP` varchar(20) COLLATE utf8mb4_bin DEFAULT NULL,\n  `LastLoginTime` datetime DEFAULT NULL,\n  `LoginTimes` bigint DEFAULT '1',\n  `LockUser` smallint NOT NULL DEFAULT '0',\n  `headimg` varchar(100) COLLATE utf8mb4_bin DEFAULT '64.gif',\n  `remark` varchar(50) COLLATE utf8mb4_bin DEFAULT NULL,\n  `sitename` varchar(50) COLLATE utf8mb4_bin DEFAULT NULL,\n  `siteimg` varchar(100) COLLATE utf8mb4_bin DEFAULT NULL,\n  `siteuptip` longtext COLLATE utf8mb4_bin,\n  `sitedowntip` longtext COLLATE utf8mb4_bin,\n  `siteposition` varchar(10) COLLATE utf8mb4_bin DEFAULT 'left',\n  `siterowremark` longtext COLLATE utf8mb4_bin,\n  `sitelistflag` smallint DEFAULT '1',\n  `sitelist` smallint DEFAULT '2',\n  `sitetype` int DEFAULT '1',\n  `MaxPerPage_Default` smallint DEFAULT '5',\n  `MaxPerPage_Content` int DEFAULT '300',\n  `MaxFileSize` int DEFAULT '100',\n  `SaveUpFilesPath` varchar(20) COLLATE utf8mb4_bin DEFAULT NULL,\n  `UpFileType` longtext COLLATE utf8mb4_bin,\n  `CharFilter` longtext COLLATE utf8mb4_bin,\n  `UAFilter` longtext COLLATE utf8mb4_bin,\n  `SessionTimeout` bigint DEFAULT '0',\n  `MailServer` longtext COLLATE utf8mb4_bin,\n  `MailServerUserName` varchar(15) COLLATE utf8mb4_bin DEFAULT NULL,\n  `MailServerPassWord` varchar(10) COLLATE utf8mb4_bin DEFAULT NULL,\n  `sitemoneyname` varchar(10) COLLATE utf8mb4_bin DEFAULT NULL,\n  `sitespace` bigint DEFAULT '500',\n  `myspace` bigint DEFAULT '0',\n  `siteRight` smallint DEFAULT '0',\n  `SidTimeOut` varchar(16) COLLATE utf8mb4_bin DEFAULT NULL,\n  `lvlNumer` longtext COLLATE utf8mb4_bin,\n  `lvlTimeImg` longtext COLLATE utf8mb4_bin,\n  `lvlRegular` longtext COLLATE utf8mb4_bin,\n  `myBankMoney` bigint NOT NULL DEFAULT '0',\n  `myBankTime` datetime(3) DEFAULT NULL,\n  `chuiNiu` varchar(1) COLLATE utf8mb4_bin DEFAULT NULL,\n  `expR` bigint NOT NULL DEFAULT '0',\n  `endTime` datetime(3) DEFAULT NULL,\n  `version` longtext COLLATE utf8mb4_bin,\n  `RMB` decimal(19,4) NOT NULL DEFAULT '0.0000',\n  `siteVIP` varchar(1) COLLATE utf8mb4_bin NOT NULL DEFAULT '0',\n  `ZoneCount` bigint NOT NULL DEFAULT '0',\n  `HangBiaoShi` int DEFAULT NULL,\n  `isCheck` smallint DEFAULT '0',\n  `bbsCount` int DEFAULT NULL,\n  `bbsReCount` int DEFAULT NULL,\n  `actionTime` datetime(3) DEFAULT NULL,\n  `actionState` varchar(1) COLLATE utf8mb4_bin DEFAULT NULL,\n  `TJCount` int NOT NULL DEFAULT '0',\n  PRIMARY KEY (`userid`),\n  UNIQUE KEY `PK_username` (`username`),\n  KEY `PK_lvl` (`managerlvl`)\n) ENGINE=InnoDB AUTO_INCREMENT=1077 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin ROW_FORMAT=DYNAMIC"
+  },
+  "wap2_mobile_ua": {
+    "type": "BASE TABLE",
+    "ddl": "CREATE TABLE `wap2_mobile_ua` (\n  `id` bigint NOT NULL AUTO_INCREMENT,\n  `nameCN` varchar(50) COLLATE utf8mb4_bin DEFAULT NULL,\n  `nameEN` varchar(50) COLLATE utf8mb4_bin DEFAULT NULL,\n  `Mode` varchar(50) COLLATE utf8mb4_bin DEFAULT NULL,\n  `Series` varchar(20) COLLATE utf8mb4_bin DEFAULT NULL,\n  `OSystem` varchar(50) COLLATE utf8mb4_bin DEFAULT NULL,\n  `widthpx` int NOT NULL,\n  `heightpx` int NOT NULL,\n  `version` varchar(50) COLLATE utf8mb4_bin NOT NULL,\n  `ischeck` smallint NOT NULL,\n  `ismodify` varchar(500) COLLATE utf8mb4_bin DEFAULT NULL,\n  `userid` bigint NOT NULL,\n  `siteid` bigint NOT NULL,\n  `rand` bigint NOT NULL,\n  `addtime` datetime(3) NOT NULL,\n  `hangbiaoshi` bigint DEFAULT NULL,\n  `ShowIndex` int NOT NULL DEFAULT '0',\n  `Remark` varchar(200) COLLATE utf8mb4_bin DEFAULT NULL,\n  PRIMARY KEY (`id`)\n) ENGINE=InnoDB AUTO_INCREMENT=2168 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin ROW_FORMAT=DYNAMIC"
+  },
+  "wap2_userguessbook": {
+    "type": "BASE TABLE",
+    "ddl": "CREATE TABLE `wap2_userguessbook` (\n  `id` bigint NOT NULL AUTO_INCREMENT,\n  `siteid` bigint NOT NULL,\n  `userid` bigint NOT NULL,\n  `fromuserid` bigint NOT NULL,\n  `fromnickname` varchar(50) COLLATE utf8mb4_bin NOT NULL,\n  `content` longtext COLLATE utf8mb4_bin NOT NULL,\n  `addtime` datetime(3) NOT NULL,\n  `ischeck` smallint NOT NULL DEFAULT '0',\n  `hangbiaoshi` bigint DEFAULT NULL,\n  KEY `ix_guestbook_id_auto` (`id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin ROW_FORMAT=DYNAMIC"
+  },
+  "wap2_visitzone": {
+    "type": "BASE TABLE",
+    "ddl": "CREATE TABLE `wap2_visitzone` (\n  `id` bigint NOT NULL AUTO_INCREMENT,\n  `siteid` bigint NOT NULL,\n  `userid` bigint NOT NULL,\n  `nickname` varchar(16) COLLATE utf8mb4_bin NOT NULL,\n  `touserid` bigint NOT NULL,\n  `tonickname` varchar(16) COLLATE utf8mb4_bin NOT NULL,\n  `addtime` datetime(3) NOT NULL,\n  `hangbiaoshi` bigint DEFAULT NULL,\n  KEY `ix_visitzone_id_auto` (`id`)\n) ENGINE=InnoDB AUTO_INCREMENT=62 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin ROW_FORMAT=DYNAMIC"
+  },
+  "wap_action": {
+    "type": "BASE TABLE",
+    "ddl": "CREATE TABLE `wap_action` (\n  `id` bigint NOT NULL AUTO_INCREMENT,\n  `siteid` bigint NOT NULL,\n  `userid` bigint NOT NULL,\n  `issystem` int NOT NULL,\n  `actionID` int NOT NULL,\n  `actionName` varchar(50) COLLATE utf8mb4_bin NOT NULL,\n  `actionPath` varchar(200) COLLATE utf8mb4_bin NOT NULL,\n  `num` int NOT NULL,\n  `numFinish` int NOT NULL,\n  `state` int NOT NULL,\n  `per` int NOT NULL,\n  `addtime` datetime(3) NOT NULL,\n  `HangBiaoShi` int DEFAULT NULL,\n  UNIQUE KEY `PK_ID` (`id`),\n  KEY `PK_siteid` (`siteid`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin ROW_FORMAT=DYNAMIC"
+  },
+  "wap_album": {
+    "type": "BASE TABLE",
+    "ddl": "CREATE TABLE `wap_album` (\n  `id` bigint NOT NULL AUTO_INCREMENT,\n  `userid` bigint DEFAULT NULL,\n  `book_classid` bigint DEFAULT NULL,\n  `book_title` varchar(500) COLLATE utf8mb4_bin DEFAULT NULL,\n  `book_author` varchar(50) COLLATE utf8mb4_bin DEFAULT NULL,\n  `book_ext` varchar(10) COLLATE utf8mb4_bin DEFAULT NULL,\n  `book_size` varchar(50) COLLATE utf8mb4_bin DEFAULT NULL,\n  `book_img` longtext COLLATE utf8mb4_bin,\n  `book_file` longtext COLLATE utf8mb4_bin,\n  `book_content` longtext COLLATE utf8mb4_bin,\n  `book_re` bigint DEFAULT '0',\n  `book_click` bigint DEFAULT '0',\n  `book_date` datetime(3) DEFAULT NULL,\n  `isCheck` smallint DEFAULT '0',\n  `ishidden` smallint DEFAULT '0',\n  `smalltype` bigint DEFAULT NULL,\n  `MakerID` bigint DEFAULT NULL,\n  `HangBiaoShi` int DEFAULT NULL,\n  PRIMARY KEY (`id`)\n) ENGINE=InnoDB AUTO_INCREMENT=13 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin ROW_FORMAT=DYNAMIC"
+  },
+  "wap_banklog": {
+    "type": "BASE TABLE",
+    "ddl": "CREATE TABLE `wap_banklog` (\n  `id` bigint NOT NULL AUTO_INCREMENT,\n  `siteid` bigint NOT NULL,\n  `userid` bigint NOT NULL,\n  `actionName` varchar(10) COLLATE utf8mb4_bin DEFAULT NULL,\n  `money` varchar(20) COLLATE utf8mb4_bin NOT NULL,\n  `leftMoney` varchar(20) COLLATE utf8mb4_bin DEFAULT NULL,\n  `opera_userid` bigint DEFAULT NULL,\n  `opera_nickname` varchar(50) COLLATE utf8mb4_bin DEFAULT NULL,\n  `remark` varchar(200) COLLATE utf8mb4_bin NOT NULL,\n  `ip` varchar(30) COLLATE utf8mb4_bin DEFAULT NULL,\n  `addtime` datetime(3) NOT NULL,\n  `HangBiaoShi` int DEFAULT NULL,\n  PRIMARY KEY (`id`),\n  KEY `PK_siteid` (`siteid`),\n  KEY `PK_addtime` (`addtime`)\n) ENGINE=InnoDB AUTO_INCREMENT=797 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin ROW_FORMAT=DYNAMIC"
+  },
+  "wap_clan_list": {
+    "type": "BASE TABLE",
+    "ddl": "CREATE TABLE `wap_clan_list` (\n  `id` int NOT NULL AUTO_INCREMENT,\n  `siteid` int NOT NULL DEFAULT '0',\n  `createid` int NOT NULL DEFAULT '0',\n  `clan_name` varchar(50) COLLATE utf8mb4_bin NOT NULL,\n  `clan_memberCount` int NOT NULL DEFAULT '0',\n  `clan_money` int NOT NULL DEFAULT '0',\n  `clan_mark` int NOT NULL DEFAULT '0',\n  `clan_createdate` datetime(3) NOT NULL,\n  `clan_joinmoney` int NOT NULL DEFAULT '0',\n  `clan_img` varchar(500) COLLATE utf8mb4_bin NOT NULL DEFAULT 'http://',\n  `clan_notice` varchar(200) COLLATE utf8mb4_bin NOT NULL DEFAULT '暂无公告',\n  `clan_join` tinyint unsigned NOT NULL DEFAULT '1',\n  `clan_bbs` bigint NOT NULL DEFAULT '0',\n  `clan_chat` bigint NOT NULL DEFAULT '0',\n  `HangBiaoShi` int DEFAULT NULL,\n  `clan_maxMemberCount` int NOT NULL DEFAULT '50',\n  `adminstrator` longtext COLLATE utf8mb4_bin,\n  PRIMARY KEY (`id`)\n) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin ROW_FORMAT=DYNAMIC"
+  },
+  "wap_clan_user": {
+    "type": "BASE TABLE",
+    "ddl": "CREATE TABLE `wap_clan_user` (\n  `id` int NOT NULL AUTO_INCREMENT,\n  `siteid` int NOT NULL DEFAULT '0',\n  `userid` int NOT NULL DEFAULT '0',\n  `ismaster` tinyint unsigned NOT NULL DEFAULT '0',\n  `clan_id` int NOT NULL DEFAULT '0',\n  `clan_joindate` datetime(3) NOT NULL,\n  `power` int NOT NULL DEFAULT '0',\n  `mark` int NOT NULL DEFAULT '0',\n  `pk_attack` int NOT NULL DEFAULT '0',\n  `pk_attacked` int NOT NULL DEFAULT '0',\n  `HangBiaoShi` int DEFAULT NULL,\n  PRIMARY KEY (`id`)\n) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin ROW_FORMAT=DYNAMIC"
+  },
+  "wap_friends": {
+    "type": "BASE TABLE",
+    "ddl": "CREATE TABLE `wap_friends` (\n  `id` bigint NOT NULL AUTO_INCREMENT,\n  `siteid` bigint NOT NULL,\n  `userid` bigint NOT NULL,\n  `frienduserid` bigint DEFAULT NULL,\n  `friendusername` varchar(50) COLLATE utf8mb4_bin DEFAULT NULL,\n  `friendnickname` varchar(50) COLLATE utf8mb4_bin DEFAULT NULL,\n  `rank` int DEFAULT '0',\n  `addtime` datetime(3) DEFAULT NULL,\n  `friendtype` int DEFAULT '0',\n  `HangBiaoShi` int DEFAULT NULL,\n  UNIQUE KEY `PK_wap_friends` (`id`),\n  KEY `PK_siteid` (`siteid`),\n  KEY `PK_userid` (`userid`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin ROW_FORMAT=DYNAMIC"
+  },
+  "wap_log": {
+    "type": "BASE TABLE",
+    "ddl": "CREATE TABLE `wap_log` (\n  `id` bigint NOT NULL AUTO_INCREMENT,\n  `siteid` bigint NOT NULL DEFAULT '0',\n  `oper_userid` bigint NOT NULL,\n  `oper_nickname` varchar(50) COLLATE utf8mb4_bin DEFAULT NULL,\n  `oper_type` int NOT NULL DEFAULT '0',\n  `log_info` longtext COLLATE utf8mb4_bin,\n  `oper_ip` varchar(50) COLLATE utf8mb4_bin DEFAULT NULL,\n  `oper_time` datetime(3) NOT NULL,\n  `HangBiaoShi` int DEFAULT NULL,\n  KEY `PK_userid` (`oper_userid`),\n  KEY `PK_siteid` (`siteid`),\n  KEY `PK_id` (`id`)\n) ENGINE=InnoDB AUTO_INCREMENT=35 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin ROW_FORMAT=DYNAMIC"
+  },
+  "wap_rizhi": {
+    "type": "BASE TABLE",
+    "ddl": "CREATE TABLE `wap_rizhi` (\n  `id` bigint NOT NULL AUTO_INCREMENT,\n  `userid` bigint DEFAULT NULL,\n  `book_classid` bigint DEFAULT NULL,\n  `book_title` varchar(500) COLLATE utf8mb4_bin DEFAULT NULL,\n  `book_author` varchar(50) COLLATE utf8mb4_bin DEFAULT NULL,\n  `book_ext` varchar(10) COLLATE utf8mb4_bin DEFAULT NULL,\n  `book_size` varchar(50) COLLATE utf8mb4_bin DEFAULT NULL,\n  `book_img` longtext COLLATE utf8mb4_bin,\n  `book_file` longtext COLLATE utf8mb4_bin,\n  `book_content` longtext COLLATE utf8mb4_bin,\n  `book_re` bigint DEFAULT '0',\n  `book_click` bigint DEFAULT '0',\n  `book_date` datetime(3) DEFAULT NULL,\n  `book_type` smallint DEFAULT '1',\n  `ischeck` smallint DEFAULT '0',\n  `ishidden` smallint DEFAULT NULL,\n  `HangBiaoShi` int DEFAULT NULL,\n  `smalltype` bigint DEFAULT NULL,\n  `makerid` bigint DEFAULT NULL,\n  `book_good` bigint NOT NULL DEFAULT '0',\n  PRIMARY KEY (`id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin ROW_FORMAT=DYNAMIC"
+  },
+  "wap_album_view": {
+    "type": "VIEW",
+    "columns": [
+      "ORDINAL_POSITION",
+      "COLUMN_NAME",
+      "COLUMN_TYPE",
+      "IS_NULLABLE",
+      "COLUMN_DEFAULT",
+      "EXTRA",
+      "CHARACTER_SET_NAME",
+      "COLLATION_NAME",
+      "GENERATION_EXPRESSION"
+    ],
+    "rows": [
+      [
+        {
+          "valid": true,
+          "text": "1"
+        },
+        {
+          "valid": true,
+          "text": "id"
+        },
+        {
+          "valid": true,
+          "text": "bigint"
+        },
+        {
+          "valid": true,
+          "text": "NO"
+        },
+        {
+          "valid": true,
+          "text": "0"
+        },
+        {
+          "valid": true,
+          "text": ""
+        },
+        {
+          "valid": false,
+          "text": null
+        },
+        {
+          "valid": false,
+          "text": null
+        },
+        {
+          "valid": true,
+          "text": ""
+        }
+      ],
+      [
+        {
+          "valid": true,
+          "text": "2"
+        },
+        {
+          "valid": true,
+          "text": "userid"
+        },
+        {
+          "valid": true,
+          "text": "bigint"
+        },
+        {
+          "valid": true,
+          "text": "YES"
+        },
+        {
+          "valid": false,
+          "text": null
+        },
+        {
+          "valid": true,
+          "text": ""
+        },
+        {
+          "valid": false,
+          "text": null
+        },
+        {
+          "valid": false,
+          "text": null
+        },
+        {
+          "valid": true,
+          "text": ""
+        }
+      ],
+      [
+        {
+          "valid": true,
+          "text": "3"
+        },
+        {
+          "valid": true,
+          "text": "book_classid"
+        },
+        {
+          "valid": true,
+          "text": "bigint"
+        },
+        {
+          "valid": true,
+          "text": "YES"
+        },
+        {
+          "valid": false,
+          "text": null
+        },
+        {
+          "valid": true,
+          "text": ""
+        },
+        {
+          "valid": false,
+          "text": null
+        },
+        {
+          "valid": false,
+          "text": null
+        },
+        {
+          "valid": true,
+          "text": ""
+        }
+      ],
+      [
+        {
+          "valid": true,
+          "text": "4"
+        },
+        {
+          "valid": true,
+          "text": "book_title"
+        },
+        {
+          "valid": true,
+          "text": "varchar(500)"
+        },
+        {
+          "valid": true,
+          "text": "YES"
+        },
+        {
+          "valid": false,
+          "text": null
+        },
+        {
+          "valid": true,
+          "text": ""
+        },
+        {
+          "valid": true,
+          "text": "utf8mb4"
+        },
+        {
+          "valid": true,
+          "text": "utf8mb4_bin"
+        },
+        {
+          "valid": true,
+          "text": ""
+        }
+      ],
+      [
+        {
+          "valid": true,
+          "text": "5"
+        },
+        {
+          "valid": true,
+          "text": "book_author"
+        },
+        {
+          "valid": true,
+          "text": "varchar(50)"
+        },
+        {
+          "valid": true,
+          "text": "YES"
+        },
+        {
+          "valid": false,
+          "text": null
+        },
+        {
+          "valid": true,
+          "text": ""
+        },
+        {
+          "valid": true,
+          "text": "utf8mb4"
+        },
+        {
+          "valid": true,
+          "text": "utf8mb4_bin"
+        },
+        {
+          "valid": true,
+          "text": ""
+        }
+      ],
+      [
+        {
+          "valid": true,
+          "text": "6"
+        },
+        {
+          "valid": true,
+          "text": "book_ext"
+        },
+        {
+          "valid": true,
+          "text": "varchar(10)"
+        },
+        {
+          "valid": true,
+          "text": "YES"
+        },
+        {
+          "valid": false,
+          "text": null
+        },
+        {
+          "valid": true,
+          "text": ""
+        },
+        {
+          "valid": true,
+          "text": "utf8mb4"
+        },
+        {
+          "valid": true,
+          "text": "utf8mb4_bin"
+        },
+        {
+          "valid": true,
+          "text": ""
+        }
+      ],
+      [
+        {
+          "valid": true,
+          "text": "7"
+        },
+        {
+          "valid": true,
+          "text": "book_size"
+        },
+        {
+          "valid": true,
+          "text": "varchar(50)"
+        },
+        {
+          "valid": true,
+          "text": "YES"
+        },
+        {
+          "valid": false,
+          "text": null
+        },
+        {
+          "valid": true,
+          "text": ""
+        },
+        {
+          "valid": true,
+          "text": "utf8mb4"
+        },
+        {
+          "valid": true,
+          "text": "utf8mb4_bin"
+        },
+        {
+          "valid": true,
+          "text": ""
+        }
+      ],
+      [
+        {
+          "valid": true,
+          "text": "8"
+        },
+        {
+          "valid": true,
+          "text": "book_img"
+        },
+        {
+          "valid": true,
+          "text": "longtext"
+        },
+        {
+          "valid": true,
+          "text": "YES"
+        },
+        {
+          "valid": false,
+          "text": null
+        },
+        {
+          "valid": true,
+          "text": ""
+        },
+        {
+          "valid": true,
+          "text": "utf8mb4"
+        },
+        {
+          "valid": true,
+          "text": "utf8mb4_bin"
+        },
+        {
+          "valid": true,
+          "text": ""
+        }
+      ],
+      [
+        {
+          "valid": true,
+          "text": "9"
+        },
+        {
+          "valid": true,
+          "text": "book_file"
+        },
+        {
+          "valid": true,
+          "text": "longtext"
+        },
+        {
+          "valid": true,
+          "text": "YES"
+        },
+        {
+          "valid": false,
+          "text": null
+        },
+        {
+          "valid": true,
+          "text": ""
+        },
+        {
+          "valid": true,
+          "text": "utf8mb4"
+        },
+        {
+          "valid": true,
+          "text": "utf8mb4_bin"
+        },
+        {
+          "valid": true,
+          "text": ""
+        }
+      ],
+      [
+        {
+          "valid": true,
+          "text": "10"
+        },
+        {
+          "valid": true,
+          "text": "book_content"
+        },
+        {
+          "valid": true,
+          "text": "longtext"
+        },
+        {
+          "valid": true,
+          "text": "YES"
+        },
+        {
+          "valid": false,
+          "text": null
+        },
+        {
+          "valid": true,
+          "text": ""
+        },
+        {
+          "valid": true,
+          "text": "utf8mb4"
+        },
+        {
+          "valid": true,
+          "text": "utf8mb4_bin"
+        },
+        {
+          "valid": true,
+          "text": ""
+        }
+      ],
+      [
+        {
+          "valid": true,
+          "text": "11"
+        },
+        {
+          "valid": true,
+          "text": "book_re"
+        },
+        {
+          "valid": true,
+          "text": "bigint"
+        },
+        {
+          "valid": true,
+          "text": "YES"
+        },
+        {
+          "valid": true,
+          "text": "0"
+        },
+        {
+          "valid": true,
+          "text": ""
+        },
+        {
+          "valid": false,
+          "text": null
+        },
+        {
+          "valid": false,
+          "text": null
+        },
+        {
+          "valid": true,
+          "text": ""
+        }
+      ],
+      [
+        {
+          "valid": true,
+          "text": "12"
+        },
+        {
+          "valid": true,
+          "text": "book_click"
+        },
+        {
+          "valid": true,
+          "text": "bigint"
+        },
+        {
+          "valid": true,
+          "text": "YES"
+        },
+        {
+          "valid": true,
+          "text": "0"
+        },
+        {
+          "valid": true,
+          "text": ""
+        },
+        {
+          "valid": false,
+          "text": null
+        },
+        {
+          "valid": false,
+          "text": null
+        },
+        {
+          "valid": true,
+          "text": ""
+        }
+      ],
+      [
+        {
+          "valid": true,
+          "text": "13"
+        },
+        {
+          "valid": true,
+          "text": "book_date"
+        },
+        {
+          "valid": true,
+          "text": "datetime(3)"
+        },
+        {
+          "valid": true,
+          "text": "YES"
+        },
+        {
+          "valid": false,
+          "text": null
+        },
+        {
+          "valid": true,
+          "text": ""
+        },
+        {
+          "valid": false,
+          "text": null
+        },
+        {
+          "valid": false,
+          "text": null
+        },
+        {
+          "valid": true,
+          "text": ""
+        }
+      ],
+      [
+        {
+          "valid": true,
+          "text": "14"
+        },
+        {
+          "valid": true,
+          "text": "ischeck"
+        },
+        {
+          "valid": true,
+          "text": "bigint"
+        },
+        {
+          "valid": true,
+          "text": "NO"
+        },
+        {
+          "valid": true,
+          "text": "0"
+        },
+        {
+          "valid": true,
+          "text": ""
+        },
+        {
+          "valid": false,
+          "text": null
+        },
+        {
+          "valid": false,
+          "text": null
+        },
+        {
+          "valid": true,
+          "text": ""
+        }
+      ],
+      [
+        {
+          "valid": true,
+          "text": "15"
+        },
+        {
+          "valid": true,
+          "text": "HangBiaoShi"
+        },
+        {
+          "valid": true,
+          "text": "int"
+        },
+        {
+          "valid": true,
+          "text": "YES"
+        },
+        {
+          "valid": false,
+          "text": null
+        },
+        {
+          "valid": true,
+          "text": ""
+        },
+        {
+          "valid": false,
+          "text": null
+        },
+        {
+          "valid": false,
+          "text": null
+        },
+        {
+          "valid": true,
+          "text": ""
+        }
+      ],
+      [
+        {
+          "valid": true,
+          "text": "16"
+        },
+        {
+          "valid": true,
+          "text": "classname"
+        },
+        {
+          "valid": true,
+          "text": "varchar(50)"
+        },
+        {
+          "valid": true,
+          "text": "YES"
+        },
+        {
+          "valid": false,
+          "text": null
+        },
+        {
+          "valid": true,
+          "text": ""
+        },
+        {
+          "valid": true,
+          "text": "utf8mb4"
+        },
+        {
+          "valid": true,
+          "text": "utf8mb4_bin"
+        },
+        {
+          "valid": true,
+          "text": ""
+        }
+      ],
+      [
+        {
+          "valid": true,
+          "text": "17"
+        },
+        {
+          "valid": true,
+          "text": "smalltype"
+        },
+        {
+          "valid": true,
+          "text": "bigint"
+        },
+        {
+          "valid": true,
+          "text": "YES"
+        },
+        {
+          "valid": false,
+          "text": null
+        },
+        {
+          "valid": true,
+          "text": ""
+        },
+        {
+          "valid": false,
+          "text": null
+        },
+        {
+          "valid": false,
+          "text": null
+        },
+        {
+          "valid": true,
+          "text": ""
+        }
+      ],
+      [
+        {
+          "valid": true,
+          "text": "18"
+        },
+        {
+          "valid": true,
+          "text": "makerid"
+        },
+        {
+          "valid": true,
+          "text": "bigint"
+        },
+        {
+          "valid": true,
+          "text": "YES"
+        },
+        {
+          "valid": false,
+          "text": null
+        },
+        {
+          "valid": true,
+          "text": ""
+        },
+        {
+          "valid": false,
+          "text": null
+        },
+        {
+          "valid": false,
+          "text": null
+        },
+        {
+          "valid": true,
+          "text": ""
+        }
+      ],
+      [
+        {
+          "valid": true,
+          "text": "19"
+        },
+        {
+          "valid": true,
+          "text": "Expr1"
+        },
+        {
+          "valid": true,
+          "text": "smallint"
+        },
+        {
+          "valid": true,
+          "text": "YES"
+        },
+        {
+          "valid": true,
+          "text": "0"
+        },
+        {
+          "valid": true,
+          "text": ""
+        },
+        {
+          "valid": false,
+          "text": null
+        },
+        {
+          "valid": false,
+          "text": null
+        },
+        {
+          "valid": true,
+          "text": ""
+        }
+      ],
+      [
+        {
+          "valid": true,
+          "text": "20"
+        },
+        {
+          "valid": true,
+          "text": "ishidden"
+        },
+        {
+          "valid": true,
+          "text": "smallint"
+        },
+        {
+          "valid": true,
+          "text": "YES"
+        },
+        {
+          "valid": true,
+          "text": "0"
+        },
+        {
+          "valid": true,
+          "text": ""
+        },
+        {
+          "valid": false,
+          "text": null
+        },
+        {
+          "valid": false,
+          "text": null
+        },
+        {
+          "valid": true,
+          "text": ""
+        }
+      ]
+    ]
+  },
+  "wap_rizhi_view": {
+    "type": "VIEW",
+    "columns": [
+      "ORDINAL_POSITION",
+      "COLUMN_NAME",
+      "COLUMN_TYPE",
+      "IS_NULLABLE",
+      "COLUMN_DEFAULT",
+      "EXTRA",
+      "CHARACTER_SET_NAME",
+      "COLLATION_NAME",
+      "GENERATION_EXPRESSION"
+    ],
+    "rows": [
+      [
+        {
+          "valid": true,
+          "text": "1"
+        },
+        {
+          "valid": true,
+          "text": "id"
+        },
+        {
+          "valid": true,
+          "text": "bigint"
+        },
+        {
+          "valid": true,
+          "text": "NO"
+        },
+        {
+          "valid": true,
+          "text": "0"
+        },
+        {
+          "valid": true,
+          "text": ""
+        },
+        {
+          "valid": false,
+          "text": null
+        },
+        {
+          "valid": false,
+          "text": null
+        },
+        {
+          "valid": true,
+          "text": ""
+        }
+      ],
+      [
+        {
+          "valid": true,
+          "text": "2"
+        },
+        {
+          "valid": true,
+          "text": "userid"
+        },
+        {
+          "valid": true,
+          "text": "bigint"
+        },
+        {
+          "valid": true,
+          "text": "YES"
+        },
+        {
+          "valid": false,
+          "text": null
+        },
+        {
+          "valid": true,
+          "text": ""
+        },
+        {
+          "valid": false,
+          "text": null
+        },
+        {
+          "valid": false,
+          "text": null
+        },
+        {
+          "valid": true,
+          "text": ""
+        }
+      ],
+      [
+        {
+          "valid": true,
+          "text": "3"
+        },
+        {
+          "valid": true,
+          "text": "book_classid"
+        },
+        {
+          "valid": true,
+          "text": "bigint"
+        },
+        {
+          "valid": true,
+          "text": "YES"
+        },
+        {
+          "valid": false,
+          "text": null
+        },
+        {
+          "valid": true,
+          "text": ""
+        },
+        {
+          "valid": false,
+          "text": null
+        },
+        {
+          "valid": false,
+          "text": null
+        },
+        {
+          "valid": true,
+          "text": ""
+        }
+      ],
+      [
+        {
+          "valid": true,
+          "text": "4"
+        },
+        {
+          "valid": true,
+          "text": "book_title"
+        },
+        {
+          "valid": true,
+          "text": "varchar(500)"
+        },
+        {
+          "valid": true,
+          "text": "YES"
+        },
+        {
+          "valid": false,
+          "text": null
+        },
+        {
+          "valid": true,
+          "text": ""
+        },
+        {
+          "valid": true,
+          "text": "utf8mb4"
+        },
+        {
+          "valid": true,
+          "text": "utf8mb4_bin"
+        },
+        {
+          "valid": true,
+          "text": ""
+        }
+      ],
+      [
+        {
+          "valid": true,
+          "text": "5"
+        },
+        {
+          "valid": true,
+          "text": "book_content"
+        },
+        {
+          "valid": true,
+          "text": "longtext"
+        },
+        {
+          "valid": true,
+          "text": "YES"
+        },
+        {
+          "valid": false,
+          "text": null
+        },
+        {
+          "valid": true,
+          "text": ""
+        },
+        {
+          "valid": true,
+          "text": "utf8mb4"
+        },
+        {
+          "valid": true,
+          "text": "utf8mb4_bin"
+        },
+        {
+          "valid": true,
+          "text": ""
+        }
+      ],
+      [
+        {
+          "valid": true,
+          "text": "6"
+        },
+        {
+          "valid": true,
+          "text": "book_author"
+        },
+        {
+          "valid": true,
+          "text": "varchar(50)"
+        },
+        {
+          "valid": true,
+          "text": "YES"
+        },
+        {
+          "valid": false,
+          "text": null
+        },
+        {
+          "valid": true,
+          "text": ""
+        },
+        {
+          "valid": true,
+          "text": "utf8mb4"
+        },
+        {
+          "valid": true,
+          "text": "utf8mb4_bin"
+        },
+        {
+          "valid": true,
+          "text": ""
+        }
+      ],
+      [
+        {
+          "valid": true,
+          "text": "7"
+        },
+        {
+          "valid": true,
+          "text": "book_ext"
+        },
+        {
+          "valid": true,
+          "text": "varchar(10)"
+        },
+        {
+          "valid": true,
+          "text": "YES"
+        },
+        {
+          "valid": false,
+          "text": null
+        },
+        {
+          "valid": true,
+          "text": ""
+        },
+        {
+          "valid": true,
+          "text": "utf8mb4"
+        },
+        {
+          "valid": true,
+          "text": "utf8mb4_bin"
+        },
+        {
+          "valid": true,
+          "text": ""
+        }
+      ],
+      [
+        {
+          "valid": true,
+          "text": "8"
+        },
+        {
+          "valid": true,
+          "text": "book_size"
+        },
+        {
+          "valid": true,
+          "text": "varchar(50)"
+        },
+        {
+          "valid": true,
+          "text": "YES"
+        },
+        {
+          "valid": false,
+          "text": null
+        },
+        {
+          "valid": true,
+          "text": ""
+        },
+        {
+          "valid": true,
+          "text": "utf8mb4"
+        },
+        {
+          "valid": true,
+          "text": "utf8mb4_bin"
+        },
+        {
+          "valid": true,
+          "text": ""
+        }
+      ],
+      [
+        {
+          "valid": true,
+          "text": "9"
+        },
+        {
+          "valid": true,
+          "text": "book_img"
+        },
+        {
+          "valid": true,
+          "text": "longtext"
+        },
+        {
+          "valid": true,
+          "text": "YES"
+        },
+        {
+          "valid": false,
+          "text": null
+        },
+        {
+          "valid": true,
+          "text": ""
+        },
+        {
+          "valid": true,
+          "text": "utf8mb4"
+        },
+        {
+          "valid": true,
+          "text": "utf8mb4_bin"
+        },
+        {
+          "valid": true,
+          "text": ""
+        }
+      ],
+      [
+        {
+          "valid": true,
+          "text": "10"
+        },
+        {
+          "valid": true,
+          "text": "book_file"
+        },
+        {
+          "valid": true,
+          "text": "longtext"
+        },
+        {
+          "valid": true,
+          "text": "YES"
+        },
+        {
+          "valid": false,
+          "text": null
+        },
+        {
+          "valid": true,
+          "text": ""
+        },
+        {
+          "valid": true,
+          "text": "utf8mb4"
+        },
+        {
+          "valid": true,
+          "text": "utf8mb4_bin"
+        },
+        {
+          "valid": true,
+          "text": ""
+        }
+      ],
+      [
+        {
+          "valid": true,
+          "text": "11"
+        },
+        {
+          "valid": true,
+          "text": "Expr1"
+        },
+        {
+          "valid": true,
+          "text": "longtext"
+        },
+        {
+          "valid": true,
+          "text": "YES"
+        },
+        {
+          "valid": false,
+          "text": null
+        },
+        {
+          "valid": true,
+          "text": ""
+        },
+        {
+          "valid": true,
+          "text": "utf8mb4"
+        },
+        {
+          "valid": true,
+          "text": "utf8mb4_bin"
+        },
+        {
+          "valid": true,
+          "text": ""
+        }
+      ],
+      [
+        {
+          "valid": true,
+          "text": "12"
+        },
+        {
+          "valid": true,
+          "text": "book_re"
+        },
+        {
+          "valid": true,
+          "text": "bigint"
+        },
+        {
+          "valid": true,
+          "text": "YES"
+        },
+        {
+          "valid": true,
+          "text": "0"
+        },
+        {
+          "valid": true,
+          "text": ""
+        },
+        {
+          "valid": false,
+          "text": null
+        },
+        {
+          "valid": false,
+          "text": null
+        },
+        {
+          "valid": true,
+          "text": ""
+        }
+      ],
+      [
+        {
+          "valid": true,
+          "text": "13"
+        },
+        {
+          "valid": true,
+          "text": "book_click"
+        },
+        {
+          "valid": true,
+          "text": "bigint"
+        },
+        {
+          "valid": true,
+          "text": "YES"
+        },
+        {
+          "valid": true,
+          "text": "0"
+        },
+        {
+          "valid": true,
+          "text": ""
+        },
+        {
+          "valid": false,
+          "text": null
+        },
+        {
+          "valid": false,
+          "text": null
+        },
+        {
+          "valid": true,
+          "text": ""
+        }
+      ],
+      [
+        {
+          "valid": true,
+          "text": "14"
+        },
+        {
+          "valid": true,
+          "text": "book_date"
+        },
+        {
+          "valid": true,
+          "text": "datetime(3)"
+        },
+        {
+          "valid": true,
+          "text": "YES"
+        },
+        {
+          "valid": false,
+          "text": null
+        },
+        {
+          "valid": true,
+          "text": ""
+        },
+        {
+          "valid": false,
+          "text": null
+        },
+        {
+          "valid": false,
+          "text": null
+        },
+        {
+          "valid": true,
+          "text": ""
+        }
+      ],
+      [
+        {
+          "valid": true,
+          "text": "15"
+        },
+        {
+          "valid": true,
+          "text": "ischeck"
+        },
+        {
+          "valid": true,
+          "text": "bigint"
+        },
+        {
+          "valid": true,
+          "text": "NO"
+        },
+        {
+          "valid": true,
+          "text": "0"
+        },
+        {
+          "valid": true,
+          "text": ""
+        },
+        {
+          "valid": false,
+          "text": null
+        },
+        {
+          "valid": false,
+          "text": null
+        },
+        {
+          "valid": true,
+          "text": ""
+        }
+      ],
+      [
+        {
+          "valid": true,
+          "text": "16"
+        },
+        {
+          "valid": true,
+          "text": "HangBiaoShi"
+        },
+        {
+          "valid": true,
+          "text": "int"
+        },
+        {
+          "valid": true,
+          "text": "YES"
+        },
+        {
+          "valid": false,
+          "text": null
+        },
+        {
+          "valid": true,
+          "text": ""
+        },
+        {
+          "valid": false,
+          "text": null
+        },
+        {
+          "valid": false,
+          "text": null
+        },
+        {
+          "valid": true,
+          "text": ""
+        }
+      ],
+      [
+        {
+          "valid": true,
+          "text": "17"
+        },
+        {
+          "valid": true,
+          "text": "classname"
+        },
+        {
+          "valid": true,
+          "text": "varchar(50)"
+        },
+        {
+          "valid": true,
+          "text": "NO"
+        },
+        {
+          "valid": true,
+          "text": ""
+        },
+        {
+          "valid": true,
+          "text": ""
+        },
+        {
+          "valid": true,
+          "text": "utf8mb4"
+        },
+        {
+          "valid": true,
+          "text": "utf8mb4_bin"
+        },
+        {
+          "valid": true,
+          "text": ""
+        }
+      ],
+      [
+        {
+          "valid": true,
+          "text": "18"
+        },
+        {
+          "valid": true,
+          "text": "smalltype"
+        },
+        {
+          "valid": true,
+          "text": "bigint"
+        },
+        {
+          "valid": true,
+          "text": "YES"
+        },
+        {
+          "valid": false,
+          "text": null
+        },
+        {
+          "valid": true,
+          "text": ""
+        },
+        {
+          "valid": false,
+          "text": null
+        },
+        {
+          "valid": false,
+          "text": null
+        },
+        {
+          "valid": true,
+          "text": ""
+        }
+      ],
+      [
+        {
+          "valid": true,
+          "text": "19"
+        },
+        {
+          "valid": true,
+          "text": "makerid"
+        },
+        {
+          "valid": true,
+          "text": "bigint"
+        },
+        {
+          "valid": true,
+          "text": "YES"
+        },
+        {
+          "valid": false,
+          "text": null
+        },
+        {
+          "valid": true,
+          "text": ""
+        },
+        {
+          "valid": false,
+          "text": null
+        },
+        {
+          "valid": false,
+          "text": null
+        },
+        {
+          "valid": true,
+          "text": ""
+        }
+      ],
+      [
+        {
+          "valid": true,
+          "text": "20"
+        },
+        {
+          "valid": true,
+          "text": "book_type"
+        },
+        {
+          "valid": true,
+          "text": "smallint"
+        },
+        {
+          "valid": true,
+          "text": "YES"
+        },
+        {
+          "valid": true,
+          "text": "1"
+        },
+        {
+          "valid": true,
+          "text": ""
+        },
+        {
+          "valid": false,
+          "text": null
+        },
+        {
+          "valid": false,
+          "text": null
+        },
+        {
+          "valid": true,
+          "text": ""
+        }
+      ],
+      [
+        {
+          "valid": true,
+          "text": "21"
+        },
+        {
+          "valid": true,
+          "text": "ishidden"
+        },
+        {
+          "valid": true,
+          "text": "smallint"
+        },
+        {
+          "valid": true,
+          "text": "YES"
+        },
+        {
+          "valid": false,
+          "text": null
+        },
+        {
+          "valid": true,
+          "text": ""
+        },
+        {
+          "valid": false,
+          "text": null
+        },
+        {
+          "valid": false,
+          "text": null
+        },
+        {
+          "valid": true,
+          "text": ""
+        }
+      ],
+      [
+        {
+          "valid": true,
+          "text": "22"
+        },
+        {
+          "valid": true,
+          "text": "book_good"
+        },
+        {
+          "valid": true,
+          "text": "bigint"
+        },
+        {
+          "valid": true,
+          "text": "NO"
+        },
+        {
+          "valid": true,
+          "text": "0"
+        },
+        {
+          "valid": true,
+          "text": ""
+        },
+        {
+          "valid": false,
+          "text": null
+        },
+        {
+          "valid": false,
+          "text": null
+        },
+        {
+          "valid": true,
+          "text": ""
+        }
+      ],
+      [
+        {
+          "valid": true,
+          "text": "23"
+        },
+        {
+          "valid": true,
+          "text": "sex"
+        },
+        {
+          "valid": true,
+          "text": "smallint"
+        },
+        {
+          "valid": true,
+          "text": "YES"
+        },
+        {
+          "valid": true,
+          "text": "0"
+        },
+        {
+          "valid": true,
+          "text": ""
+        },
+        {
+          "valid": false,
+          "text": null
+        },
+        {
+          "valid": false,
+          "text": null
+        },
+        {
+          "valid": true,
+          "text": ""
+        }
+      ],
+      [
+        {
+          "valid": true,
+          "text": "24"
+        },
+        {
+          "valid": true,
+          "text": "city"
+        },
+        {
+          "valid": true,
+          "text": "varchar(50)"
+        },
+        {
+          "valid": true,
+          "text": "YES"
+        },
+        {
+          "valid": false,
+          "text": null
+        },
+        {
+          "valid": true,
+          "text": ""
+        },
+        {
+          "valid": true,
+          "text": "utf8mb4"
+        },
+        {
+          "valid": true,
+          "text": "utf8mb4_bin"
+        },
+        {
+          "valid": true,
+          "text": ""
+        }
+      ],
+      [
+        {
+          "valid": true,
+          "text": "25"
+        },
+        {
+          "valid": true,
+          "text": "money"
+        },
+        {
+          "valid": true,
+          "text": "bigint"
+        },
+        {
+          "valid": true,
+          "text": "YES"
+        },
+        {
+          "valid": true,
+          "text": "100"
+        },
+        {
+          "valid": true,
+          "text": ""
+        },
+        {
+          "valid": false,
+          "text": null
+        },
+        {
+          "valid": false,
+          "text": null
+        },
+        {
+          "valid": true,
+          "text": ""
+        }
+      ],
+      [
+        {
+          "valid": true,
+          "text": "26"
+        },
+        {
+          "valid": true,
+          "text": "expR"
+        },
+        {
+          "valid": true,
+          "text": "bigint"
+        },
+        {
+          "valid": true,
+          "text": "YES"
+        },
+        {
+          "valid": true,
+          "text": "0"
+        },
+        {
+          "valid": true,
+          "text": ""
+        },
+        {
+          "valid": false,
+          "text": null
+        },
+        {
+          "valid": false,
+          "text": null
+        },
+        {
+          "valid": true,
+          "text": ""
+        }
+      ],
+      [
+        {
+          "valid": true,
+          "text": "27"
+        },
+        {
+          "valid": true,
+          "text": "headimg"
+        },
+        {
+          "valid": true,
+          "text": "varchar(100)"
+        },
+        {
+          "valid": true,
+          "text": "YES"
+        },
+        {
+          "valid": true,
+          "text": "64.gif"
+        },
+        {
+          "valid": true,
+          "text": ""
+        },
+        {
+          "valid": true,
+          "text": "utf8mb4"
+        },
+        {
+          "valid": true,
+          "text": "utf8mb4_bin"
+        },
+        {
+          "valid": true,
+          "text": ""
+        }
+      ],
+      [
+        {
+          "valid": true,
+          "text": "28"
+        },
+        {
+          "valid": true,
+          "text": "idname"
+        },
+        {
+          "valid": true,
+          "text": "varchar(500)"
+        },
+        {
+          "valid": true,
+          "text": "YES"
+        },
+        {
+          "valid": true,
+          "text": ""
+        },
+        {
+          "valid": true,
+          "text": ""
+        },
+        {
+          "valid": true,
+          "text": "utf8mb4"
+        },
+        {
+          "valid": true,
+          "text": "utf8mb4_bin"
+        },
+        {
+          "valid": true,
+          "text": ""
+        }
+      ],
+      [
+        {
+          "valid": true,
+          "text": "29"
+        },
+        {
+          "valid": true,
+          "text": "isonline"
+        },
+        {
+          "valid": true,
+          "text": "varchar(1)"
+        },
+        {
+          "valid": true,
+          "text": "YES"
+        },
+        {
+          "valid": true,
+          "text": ""
+        },
+        {
+          "valid": true,
+          "text": ""
+        },
+        {
+          "valid": true,
+          "text": "utf8mb4"
+        },
+        {
+          "valid": true,
+          "text": "utf8mb4_bin"
+        },
+        {
+          "valid": true,
+          "text": ""
+        }
+      ],
+      [
+        {
+          "valid": true,
+          "text": "30"
+        },
+        {
+          "valid": true,
+          "text": "nickname"
+        },
+        {
+          "valid": true,
+          "text": "varchar(16)"
+        },
+        {
+          "valid": true,
+          "text": "YES"
+        },
+        {
+          "valid": false,
+          "text": null
+        },
+        {
+          "valid": true,
+          "text": ""
+        },
+        {
+          "valid": true,
+          "text": "utf8mb4"
+        },
+        {
+          "valid": true,
+          "text": "utf8mb4_bin"
+        },
+        {
+          "valid": true,
+          "text": ""
+        }
+      ]
+    ]
+  },
+  "user_info": {
+    "type": "BASE TABLE",
+    "ddl": "CREATE TABLE `user_info` (\n  `userid` bigint NOT NULL,\n  `siteid` bigint NOT NULL,\n  `purpost` longtext COLLATE utf8mb4_bin,\n  `name` longtext COLLATE utf8mb4_bin,\n  `sex` longtext COLLATE utf8mb4_bin,\n  `age` longtext COLLATE utf8mb4_bin,\n  `CM` longtext COLLATE utf8mb4_bin,\n  `KG` longtext COLLATE utf8mb4_bin,\n  `city` longtext COLLATE utf8mb4_bin,\n  `birthday` longtext COLLATE utf8mb4_bin,\n  `nation` longtext COLLATE utf8mb4_bin,\n  `star` longtext COLLATE utf8mb4_bin,\n  `blood` longtext COLLATE utf8mb4_bin,\n  `education` longtext COLLATE utf8mb4_bin,\n  `profession` longtext COLLATE utf8mb4_bin,\n  `monthpay` longtext COLLATE utf8mb4_bin,\n  `religion` longtext COLLATE utf8mb4_bin,\n  `love` longtext COLLATE utf8mb4_bin,\n  `nature` longtext COLLATE utf8mb4_bin,\n  `looks` longtext COLLATE utf8mb4_bin,\n  `marriage` longtext COLLATE utf8mb4_bin,\n  `QQ` longtext COLLATE utf8mb4_bin,\n  `Email` longtext COLLATE utf8mb4_bin,\n  `speciality` longtext COLLATE utf8mb4_bin,\n  `condition` longtext COLLATE utf8mb4_bin,\n  `aphorism` longtext COLLATE utf8mb4_bin,\n  `loveClothes` longtext COLLATE utf8mb4_bin,\n  `loveStar` longtext COLLATE utf8mb4_bin,\n  `loveAnimal` longtext COLLATE utf8mb4_bin,\n  `loveFood` longtext COLLATE utf8mb4_bin,\n  `loveColor` longtext COLLATE utf8mb4_bin,\n  `loveMusic` longtext COLLATE utf8mb4_bin,\n  `other` longtext COLLATE utf8mb4_bin,\n  `bgimage` varchar(100) COLLATE utf8mb4_bin DEFAULT NULL,\n  `ding` bigint DEFAULT NULL,\n  `HangBiaoShi` int DEFAULT NULL,\n  UNIQUE KEY `PK_user_info` (`siteid`,`userid`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin ROW_FORMAT=DYNAMIC"
+  },
+"classsystypeview": {
+  "type": "VIEW",
+  "columns": [
+    "ORDINAL_POSITION",
+    "COLUMN_NAME",
+    "COLUMN_TYPE",
+    "IS_NULLABLE",
+    "COLUMN_DEFAULT",
+    "EXTRA",
+    "CHARACTER_SET_NAME",
+    "COLLATION_NAME",
+    "GENERATION_EXPRESSION"
+  ],
+  "rows": [
+    [
+      {
+        "text": "1",
+        "valid": true
+      },
+      {
+        "text": "classid",
+        "valid": true
+      },
+      {
+        "text": "bigint",
+        "valid": true
+      },
+      {
+        "text": "NO",
+        "valid": true
+      },
+      {
+        "text": "0",
+        "valid": true
+      },
+      {
+        "text": "",
+        "valid": true
+      },
+      {
+        "text": null,
+        "valid": false
+      },
+      {
+        "text": null,
+        "valid": false
+      },
+      {
+        "text": "",
+        "valid": true
+      }
+    ],
+    [
+      {
+        "text": "2",
+        "valid": true
+      },
+      {
+        "text": "childid",
+        "valid": true
+      },
+      {
+        "text": "bigint",
+        "valid": true
+      },
+      {
+        "text": "YES",
+        "valid": true
+      },
+      {
+        "text": "0",
+        "valid": true
+      },
+      {
+        "text": "",
+        "valid": true
+      },
+      {
+        "text": null,
+        "valid": false
+      },
+      {
+        "text": null,
+        "valid": false
+      },
+      {
+        "text": "",
+        "valid": true
+      }
+    ],
+    [
+      {
+        "text": "3",
+        "valid": true
+      },
+      {
+        "text": "userid",
+        "valid": true
+      },
+      {
+        "text": "bigint",
+        "valid": true
+      },
+      {
+        "text": "NO",
+        "valid": true
+      },
+      {
+        "text": "0",
+        "valid": true
+      },
+      {
+        "text": "",
+        "valid": true
+      },
+      {
+        "text": null,
+        "valid": false
+      },
+      {
+        "text": null,
+        "valid": false
+      },
+      {
+        "text": "",
+        "valid": true
+      }
+    ],
+    [
+      {
+        "text": "4",
+        "valid": true
+      },
+      {
+        "text": "classname",
+        "valid": true
+      },
+      {
+        "text": "varchar(50)",
+        "valid": true
+      },
+      {
+        "text": "NO",
+        "valid": true
+      },
+      {
+        "text": null,
+        "valid": false
+      },
+      {
+        "text": "",
+        "valid": true
+      },
+      {
+        "text": "utf8mb4",
+        "valid": true
+      },
+      {
+        "text": "utf8mb4_bin",
+        "valid": true
+      },
+      {
+        "text": "",
+        "valid": true
+      }
+    ],
+    [
+      {
+        "text": "5",
+        "valid": true
+      },
+      {
+        "text": "typeid",
+        "valid": true
+      },
+      {
+        "text": "int",
+        "valid": true
+      },
+      {
+        "text": "YES",
+        "valid": true
+      },
+      {
+        "text": "0",
+        "valid": true
+      },
+      {
+        "text": "",
+        "valid": true
+      },
+      {
+        "text": null,
+        "valid": false
+      },
+      {
+        "text": null,
+        "valid": false
+      },
+      {
+        "text": "",
+        "valid": true
+      }
+    ],
+    [
+      {
+        "text": "6",
+        "valid": true
+      },
+      {
+        "text": "position",
+        "valid": true
+      },
+      {
+        "text": "varchar(50)",
+        "valid": true
+      },
+      {
+        "text": "YES",
+        "valid": true
+      },
+      {
+        "text": "left",
+        "valid": true
+      },
+      {
+        "text": "",
+        "valid": true
+      },
+      {
+        "text": "utf8mb4",
+        "valid": true
+      },
+      {
+        "text": "utf8mb4_bin",
+        "valid": true
+      },
+      {
+        "text": "",
+        "valid": true
+      }
+    ],
+    [
+      {
+        "text": "7",
+        "valid": true
+      },
+      {
+        "text": "smallimg",
+        "valid": true
+      },
+      {
+        "text": "longtext",
+        "valid": true
+      },
+      {
+        "text": "YES",
+        "valid": true
+      },
+      {
+        "text": null,
+        "valid": false
+      },
+      {
+        "text": "",
+        "valid": true
+      },
+      {
+        "text": "utf8mb4",
+        "valid": true
+      },
+      {
+        "text": "utf8mb4_bin",
+        "valid": true
+      },
+      {
+        "text": "",
+        "valid": true
+      }
+    ],
+    [
+      {
+        "text": "8",
+        "valid": true
+      },
+      {
+        "text": "siteimg",
+        "valid": true
+      },
+      {
+        "text": "varchar(255)",
+        "valid": true
+      },
+      {
+        "text": "YES",
+        "valid": true
+      },
+      {
+        "text": null,
+        "valid": false
+      },
+      {
+        "text": "",
+        "valid": true
+      },
+      {
+        "text": "utf8mb4",
+        "valid": true
+      },
+      {
+        "text": "utf8mb4_bin",
+        "valid": true
+      },
+      {
+        "text": "",
+        "valid": true
+      }
+    ],
+    [
+      {
+        "text": "9",
+        "valid": true
+      },
+      {
+        "text": "sitelist",
+        "valid": true
+      },
+      {
+        "text": "int",
+        "valid": true
+      },
+      {
+        "text": "YES",
+        "valid": true
+      },
+      {
+        "text": "1",
+        "valid": true
+      },
+      {
+        "text": "",
+        "valid": true
+      },
+      {
+        "text": null,
+        "valid": false
+      },
+      {
+        "text": null,
+        "valid": false
+      },
+      {
+        "text": "",
+        "valid": true
+      }
+    ],
+    [
+      {
+        "text": "10",
+        "valid": true
+      },
+      {
+        "text": "siterowremark",
+        "valid": true
+      },
+      {
+        "text": "longtext",
+        "valid": true
+      },
+      {
+        "text": "YES",
+        "valid": true
+      },
+      {
+        "text": null,
+        "valid": false
+      },
+      {
+        "text": "",
+        "valid": true
+      },
+      {
+        "text": "utf8mb4",
+        "valid": true
+      },
+      {
+        "text": "utf8mb4_bin",
+        "valid": true
+      },
+      {
+        "text": "",
+        "valid": true
+      }
+    ],
+    [
+      {
+        "text": "11",
+        "valid": true
+      },
+      {
+        "text": "sitedowntip",
+        "valid": true
+      },
+      {
+        "text": "longtext",
+        "valid": true
+      },
+      {
+        "text": "YES",
+        "valid": true
+      },
+      {
+        "text": null,
+        "valid": false
+      },
+      {
+        "text": "",
+        "valid": true
+      },
+      {
+        "text": "utf8mb4",
+        "valid": true
+      },
+      {
+        "text": "utf8mb4_bin",
+        "valid": true
+      },
+      {
+        "text": "",
+        "valid": true
+      }
+    ],
+    [
+      {
+        "text": "12",
+        "valid": true
+      },
+      {
+        "text": "hits",
+        "valid": true
+      },
+      {
+        "text": "bigint",
+        "valid": true
+      },
+      {
+        "text": "YES",
+        "valid": true
+      },
+      {
+        "text": "0",
+        "valid": true
+      },
+      {
+        "text": "",
+        "valid": true
+      },
+      {
+        "text": null,
+        "valid": false
+      },
+      {
+        "text": null,
+        "valid": false
+      },
+      {
+        "text": "",
+        "valid": true
+      }
+    ],
+    [
+      {
+        "text": "13",
+        "valid": true
+      },
+      {
+        "text": "articlenum",
+        "valid": true
+      },
+      {
+        "text": "int",
+        "valid": true
+      },
+      {
+        "text": "YES",
+        "valid": true
+      },
+      {
+        "text": "0",
+        "valid": true
+      },
+      {
+        "text": "",
+        "valid": true
+      },
+      {
+        "text": null,
+        "valid": false
+      },
+      {
+        "text": null,
+        "valid": false
+      },
+      {
+        "text": "",
+        "valid": true
+      }
+    ],
+    [
+      {
+        "text": "14",
+        "valid": true
+      },
+      {
+        "text": "adminusername",
+        "valid": true
+      },
+      {
+        "text": "varchar(200)",
+        "valid": true
+      },
+      {
+        "text": "YES",
+        "valid": true
+      },
+      {
+        "text": null,
+        "valid": false
+      },
+      {
+        "text": "",
+        "valid": true
+      },
+      {
+        "text": "utf8mb4",
+        "valid": true
+      },
+      {
+        "text": "utf8mb4_bin",
+        "valid": true
+      },
+      {
+        "text": "",
+        "valid": true
+      }
+    ],
+    [
+      {
+        "text": "15",
+        "valid": true
+      },
+      {
+        "text": "introduce",
+        "valid": true
+      },
+      {
+        "text": "longtext",
+        "valid": true
+      },
+      {
+        "text": "YES",
+        "valid": true
+      },
+      {
+        "text": null,
+        "valid": false
+      },
+      {
+        "text": "",
+        "valid": true
+      },
+      {
+        "text": "utf8mb4",
+        "valid": true
+      },
+      {
+        "text": "utf8mb4_bin",
+        "valid": true
+      },
+      {
+        "text": "",
+        "valid": true
+      }
+    ],
+    [
+      {
+        "text": "16",
+        "valid": true
+      },
+      {
+        "text": "rank",
+        "valid": true
+      },
+      {
+        "text": "bigint",
+        "valid": true
+      },
+      {
+        "text": "YES",
+        "valid": true
+      },
+      {
+        "text": "0",
+        "valid": true
+      },
+      {
+        "text": "",
+        "valid": true
+      },
+      {
+        "text": null,
+        "valid": false
+      },
+      {
+        "text": null,
+        "valid": false
+      },
+      {
+        "text": "",
+        "valid": true
+      }
+    ],
+    [
+      {
+        "text": "17",
+        "valid": true
+      },
+      {
+        "text": "creatdate",
+        "valid": true
+      },
+      {
+        "text": "datetime",
+        "valid": true
+      },
+      {
+        "text": "YES",
+        "valid": true
+      },
+      {
+        "text": null,
+        "valid": false
+      },
+      {
+        "text": "",
+        "valid": true
+      },
+      {
+        "text": null,
+        "valid": false
+      },
+      {
+        "text": null,
+        "valid": false
+      },
+      {
+        "text": "",
+        "valid": true
+      }
+    ],
+    [
+      {
+        "text": "18",
+        "valid": true
+      },
+      {
+        "text": "ismodel",
+        "valid": true
+      },
+      {
+        "text": "smallint",
+        "valid": true
+      },
+      {
+        "text": "YES",
+        "valid": true
+      },
+      {
+        "text": "0",
+        "valid": true
+      },
+      {
+        "text": "",
+        "valid": true
+      },
+      {
+        "text": null,
+        "valid": false
+      },
+      {
+        "text": null,
+        "valid": false
+      },
+      {
+        "text": "",
+        "valid": true
+      }
+    ],
+    [
+      {
+        "text": "19",
+        "valid": true
+      },
+      {
+        "text": "ishidden",
+        "valid": true
+      },
+      {
+        "text": "smallint",
+        "valid": true
+      },
+      {
+        "text": "YES",
+        "valid": true
+      },
+      {
+        "text": "0",
+        "valid": true
+      },
+      {
+        "text": "",
+        "valid": true
+      },
+      {
+        "text": null,
+        "valid": false
+      },
+      {
+        "text": null,
+        "valid": false
+      },
+      {
+        "text": "",
+        "valid": true
+      }
+    ],
+    [
+      {
+        "text": "20",
+        "valid": true
+      },
+      {
+        "text": "password",
+        "valid": true
+      },
+      {
+        "text": "varchar(50)",
+        "valid": true
+      },
+      {
+        "text": "YES",
+        "valid": true
+      },
+      {
+        "text": null,
+        "valid": false
+      },
+      {
+        "text": "",
+        "valid": true
+      },
+      {
+        "text": "utf8mb4",
+        "valid": true
+      },
+      {
+        "text": "utf8mb4_bin",
+        "valid": true
+      },
+      {
+        "text": "",
+        "valid": true
+      }
+    ],
+    [
+      {
+        "text": "21",
+        "valid": true
+      },
+      {
+        "text": "needMoney",
+        "valid": true
+      },
+      {
+        "text": "varchar(10)",
+        "valid": true
+      },
+      {
+        "text": "YES",
+        "valid": true
+      },
+      {
+        "text": null,
+        "valid": false
+      },
+      {
+        "text": "",
+        "valid": true
+      },
+      {
+        "text": "utf8mb4",
+        "valid": true
+      },
+      {
+        "text": "utf8mb4_bin",
+        "valid": true
+      },
+      {
+        "text": "",
+        "valid": true
+      }
+    ],
+    [
+      {
+        "text": "22",
+        "valid": true
+      },
+      {
+        "text": "subMoney",
+        "valid": true
+      },
+      {
+        "text": "varchar(10)",
+        "valid": true
+      },
+      {
+        "text": "YES",
+        "valid": true
+      },
+      {
+        "text": null,
+        "valid": false
+      },
+      {
+        "text": "",
+        "valid": true
+      },
+      {
+        "text": "utf8mb4",
+        "valid": true
+      },
+      {
+        "text": "utf8mb4_bin",
+        "valid": true
+      },
+      {
+        "text": "",
+        "valid": true
+      }
+    ],
+    [
+      {
+        "text": "23",
+        "valid": true
+      },
+      {
+        "text": "allowUser",
+        "valid": true
+      },
+      {
+        "text": "varchar(500)",
+        "valid": true
+      },
+      {
+        "text": "YES",
+        "valid": true
+      },
+      {
+        "text": null,
+        "valid": false
+      },
+      {
+        "text": "",
+        "valid": true
+      },
+      {
+        "text": "utf8mb4",
+        "valid": true
+      },
+      {
+        "text": "utf8mb4_bin",
+        "valid": true
+      },
+      {
+        "text": "",
+        "valid": true
+      }
+    ],
+    [
+      {
+        "text": "24",
+        "valid": true
+      },
+      {
+        "text": "topicID",
+        "valid": true
+      },
+      {
+        "text": "varchar(50)",
+        "valid": true
+      },
+      {
+        "text": "YES",
+        "valid": true
+      },
+      {
+        "text": null,
+        "valid": false
+      },
+      {
+        "text": "",
+        "valid": true
+      },
+      {
+        "text": "utf8mb4",
+        "valid": true
+      },
+      {
+        "text": "utf8mb4_bin",
+        "valid": true
+      },
+      {
+        "text": "",
+        "valid": true
+      }
+    ],
+    [
+      {
+        "text": "25",
+        "valid": true
+      },
+      {
+        "text": "bbsFace",
+        "valid": true
+      },
+      {
+        "text": "longtext",
+        "valid": true
+      },
+      {
+        "text": "YES",
+        "valid": true
+      },
+      {
+        "text": null,
+        "valid": false
+      },
+      {
+        "text": "",
+        "valid": true
+      },
+      {
+        "text": "utf8mb4",
+        "valid": true
+      },
+      {
+        "text": "utf8mb4_bin",
+        "valid": true
+      },
+      {
+        "text": "",
+        "valid": true
+      }
+    ],
+    [
+      {
+        "text": "26",
+        "valid": true
+      },
+      {
+        "text": "bbsType",
+        "valid": true
+      },
+      {
+        "text": "longtext",
+        "valid": true
+      },
+      {
+        "text": "YES",
+        "valid": true
+      },
+      {
+        "text": null,
+        "valid": false
+      },
+      {
+        "text": "",
+        "valid": true
+      },
+      {
+        "text": "utf8mb4",
+        "valid": true
+      },
+      {
+        "text": "utf8mb4_bin",
+        "valid": true
+      },
+      {
+        "text": "",
+        "valid": true
+      }
+    ],
+    [
+      {
+        "text": "27",
+        "valid": true
+      },
+      {
+        "text": "typename",
+        "valid": true
+      },
+      {
+        "text": "varchar(50)",
+        "valid": true
+      },
+      {
+        "text": "NO",
+        "valid": true
+      },
+      {
+        "text": null,
+        "valid": false
+      },
+      {
+        "text": "",
+        "valid": true
+      },
+      {
+        "text": "utf8mb4",
+        "valid": true
+      },
+      {
+        "text": "utf8mb4_bin",
+        "valid": true
+      },
+      {
+        "text": "",
+        "valid": true
+      }
+    ],
+    [
+      {
+        "text": "28",
+        "valid": true
+      },
+      {
+        "text": "typepath",
+        "valid": true
+      },
+      {
+        "text": "varchar(1000)",
+        "valid": true
+      },
+      {
+        "text": "NO",
+        "valid": true
+      },
+      {
+        "text": null,
+        "valid": false
+      },
+      {
+        "text": "",
+        "valid": true
+      },
+      {
+        "text": "utf8mb4",
+        "valid": true
+      },
+      {
+        "text": "utf8mb4_bin",
+        "valid": true
+      },
+      {
+        "text": "",
+        "valid": true
+      }
+    ],
+    [
+      {
+        "text": "29",
+        "valid": true
+      },
+      {
+        "text": "type",
+        "valid": true
+      },
+      {
+        "text": "smallint",
+        "valid": true
+      },
+      {
+        "text": "YES",
+        "valid": true
+      },
+      {
+        "text": "0",
+        "valid": true
+      },
+      {
+        "text": "",
+        "valid": true
+      },
+      {
+        "text": null,
+        "valid": false
+      },
+      {
+        "text": null,
+        "valid": false
+      },
+      {
+        "text": "",
+        "valid": true
+      }
+    ],
+    [
+      {
+        "text": "30",
+        "valid": true
+      },
+      {
+        "text": "remark",
+        "valid": true
+      },
+      {
+        "text": "varchar(1000)",
+        "valid": true
+      },
+      {
+        "text": "YES",
+        "valid": true
+      },
+      {
+        "text": null,
+        "valid": false
+      },
+      {
+        "text": "",
+        "valid": true
+      },
+      {
+        "text": "utf8mb4",
+        "valid": true
+      },
+      {
+        "text": "utf8mb4_bin",
+        "valid": true
+      },
+      {
+        "text": "",
+        "valid": true
+      }
+    ],
+    [
+      {
+        "text": "31",
+        "valid": true
+      },
+      {
+        "text": "HangBiaoShi",
+        "valid": true
+      },
+      {
+        "text": "int",
+        "valid": true
+      },
+      {
+        "text": "YES",
+        "valid": true
+      },
+      {
+        "text": null,
+        "valid": false
+      },
+      {
+        "text": "",
+        "valid": true
+      },
+      {
+        "text": null,
+        "valid": false
+      },
+      {
+        "text": null,
+        "valid": false
+      },
+      {
+        "text": "",
+        "valid": true
+      }
+    ],
+    [
+      {
+        "text": "32",
+        "valid": true
+      },
+      {
+        "text": "total",
+        "valid": true
+      },
+      {
+        "text": "bigint",
+        "valid": true
+      },
+      {
+        "text": "NO",
+        "valid": true
+      },
+      {
+        "text": "0",
+        "valid": true
+      },
+      {
+        "text": "",
+        "valid": true
+      },
+      {
+        "text": null,
+        "valid": false
+      },
+      {
+        "text": null,
+        "valid": false
+      },
+      {
+        "text": "",
+        "valid": true
+      }
+    ]
+  ]
+}
+}

@@ -1,0 +1,4 @@
+.kl-member-profile-view-page, .kl-member-profile-view { min-width: 0; }
+.kl-member-profile-view .content, .kl-member-profile-view-text { overflow-wrap: anywhere; }
+.kl-member-profile-view img { max-width: 100%; }
+.kl-member-profile-view a:focus-visible { outline: 2px solid var(--kl-accent, #2878bb); outline-offset: 2px; }

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="{{.Layout.HTMLLang}}" data-kelin-unified="1">
+<head>{{template "native-head" .Layout}}</head>
+<body class="kl-native kl-native-reference">
+  {{template "native-header" .Layout}}
+  {{template "registration-body" .}}
+  {{template "native-footer" .Layout}}
+</body>
+</html>
+{{define "native-page-body"}}{{template "registration-body" .}}{{end}}
+{{define "registration-link"}}
+  {{if .URL}}<a href="{{.URL}}" data-registration-link="{{.Key}}">{{.Label}}</a>{{else}}<span class="kl-native-nav-pending" data-registration-link="{{.Key}}" aria-disabled="true">{{.Label}}{{if .PendingReason}}: {{.PendingReason}}{{end}}</span>{{end}}
+{{end}}
+{{define "registration-body"}}
+  <main class="kl-native-main kl-native-registration-page" id="main" data-native-slot="body" data-registration-outcome="{{.Outcome}}" data-registration-mode="{{.Mode}}">
+    {{if .ActivationTerminal}}
+    <div class="tip" data-registration-slot="activation-terminal">{{if .ActivationSucceeded}}{{.Labels.ActivationSucceededPrefix}}{{.Activation.Nickname}}(ID:{{.Activation.UserID}}){{.Labels.ActivationSucceededSuffix}}{{else}}{{.Labels.ActivationFailure}}{{end}}<div class="btBox"><div class="bt1">{{template "registration-link" .Activation.Login}}</div></div></div>
+    {{else}}
+    <section class="kl-registration" aria-labelledby="registration-title">
+      <div class="subtitle" id="registration-title">{{.Labels.Title}}</div>
+      {{if .Message}}<div class="tip" data-registration-slot="message" role="status"><b>{{.Message}}</b>
+        {{if and (not .SafeOnly) .Created}}{{with .Receipt}}
+          <div class="kl-registration-receipt" data-registration-slot="receipt">
+            <b>{{$.Labels.Username}}: <span data-registration-receipt="username">{{.Username}}</span></b><br>
+            <b>{{$.Labels.UserID}}: <span data-registration-receipt="user-id">{{.UserID}}</span></b><br>
+            {{$.Labels.Email}}: <span data-registration-receipt="email">{{.Email}}</span><br>
+            {{$.Labels.Mail}}: <span data-registration-receipt="mail">{{.MailMessage}}</span><br>
+            {{if .ActivationRequired}}<p class="kl-registration-note" data-registration-slot="activation">{{$.Labels.Activation}}</p>{{end}}
+            {{with .Continue}}{{template "registration-link" .}}<br>{{end}}
+          </div>
+        {{end}}{{end}}
+      </div>{{end}}
+      {{if not .SafeOnly}}
+        {{if .Interactive}}<div class="content">
+          {{with .Form}}
+          <form class="kl-registration-form" name="f" action="{{.ActionURL}}" method="post" accept-charset="utf-8" data-registration-slot="form">
+            <div class="kl-registration-field"><label for="tousername">{{$.Labels.Username}}*:</label><br><input id="tousername" class="txt" type="text" name="tousername" value="{{.Username}}" autocomplete="username"><br></div>
+            <div class="kl-registration-field"><label for="tonickname">{{$.Labels.Nickname}}*:</label><br><input id="tonickname" class="txt" type="text" name="tonickname" value="{{.Nickname}}" autocomplete="nickname"><br></div>
+            <div class="kl-registration-field"><label for="topassword">{{$.Labels.Password}}*:</label><br><input id="topassword" class="txt" type="password" name="topassword" value="" autocomplete="new-password"><br></div>
+            <div class="kl-registration-field"><label for="toemail">{{$.Labels.Email}}{{if .EmailHint}}, <span class="kl-registration-note" id="registration-email-hint" data-registration-slot="email-hint">{{.EmailHint}}</span>{{end}}*:</label><br><input id="toemail" class="txt" type="text" name="toemail" value="{{.Email}}" autocomplete="email"{{if .EmailHint}} aria-describedby="registration-email-hint"{{end}}><br></div>
+            <div class="kl-registration-field"><label for="tosex">{{$.Labels.Sex}}*:</label><br><select id="tosex" class="txt" name="tosex"><option value="0"{{if or (eq .Sex "") (eq .Sex "0")}} selected{{end}}>{{$.Labels.Female}}</option><option value="1"{{if eq .Sex "1"}} selected{{end}}>{{$.Labels.Male}}</option></select><br></div>
+            {{if .InvitationRequired}}<div class="kl-registration-field"><label for="regcode">{{$.Labels.Invitation}}*:</label><br><input id="regcode" class="txt" type="text" name="regcode" value="{{.InvitationCode}}" size="8" autocomplete="off"><br></div>{{end}}
+            <div class="kl-registration-field"><label for="codecheck">{{$.Labels.Captcha}}{{$.Labels.CaptchaInput}}*:</label><span class="kl-registration-captcha" data-registration-slot="captcha">{{if .CaptchaText}}{{.CaptchaText}}{{end}}{{with .CaptchaImage}}<img src="{{.URL}}" alt="{{.Alt}}">{{end}}</span><br><input id="codecheck" class="txt" type="text" name="codecheck" value="{{.VerificationCode}}" size="4" autocomplete="off"><br></div>
+            {{if .Referral}}<p class="kl-registration-note" data-registration-slot="referral">{{$.Labels.Referral}}: {{.Referral}}</p>{{end}}
+            <div class="kl-registration-agreement" data-registration-slot="agreement">{{template "registration-link" .Agreement}}<br>{{range .AgreementText}}<p class="kl-registration-note">{{.}}</p>{{end}}</div>
+            {{range .HiddenFields}}<input type="hidden" name="{{.Name}}" value="{{.Value}}">{{end}}
+            <input class="btn kl-registration-submit" type="submit" name="g" value="{{$.Labels.Submit}}"><br>
+          </form>
+          {{end}}
+          {{with .SMS}}
+          <section class="kl-registration-sms" data-registration-slot="sms" aria-labelledby="registration-sms-title">
+            <p class="kl-registration-note"><b id="registration-sms-title">{{.Message}}</b></p>
+            {{if .PendingReason}}<p class="kl-registration-note kl-native-nav-pending" aria-disabled="true">{{.PendingReason}}</p>{{end}}
+            {{range $.SMSChannels}}<div class="kl-registration-channel"><b class="kl-registration-sms-label">{{.Label}}</b> <a class="kl-registration-sms-number" href="{{.Href}}">{{.Number}}</a><br><p class="kl-registration-note kl-registration-sms-message">{{.Message}}</p></div>{{end}}
+            {{with .StatusImage}}<img class="kl-registration-status-image" src="{{.URL}}" alt="{{.Alt}}"><br>{{end}}
+            {{range .Notes}}<p class="kl-registration-note">{{.}}</p>{{end}}
+            <div class="btBox kl-registration-sms-actions"><nav class="bt2" aria-label="{{$.Labels.SMS}}">{{template "registration-link" .Refresh}}{{template "registration-link" .Errors}}</nav></div>
+            {{if or .MaskedRecentNames .RecentAccounts}}<div data-registration-slot="recent"><b>{{$.Labels.Recent}}</b><br>{{range .MaskedRecentNames}}<div class="kl-registration-recent-row">{{.}}<br></div>{{end}}{{range .RecentAccounts}}<div class="kl-registration-recent-row"><span data-registration-recent="name">{{.MaskedName}}</span> <span class="right" data-registration-recent="time">{{.RegisteredAtDisplay}}</span><br></div>{{end}}</div>{{end}}
+          </section>
+          {{end}}
+        </div>{{end}}
+        {{if .Remark}}<div class="tip kl-registration-remark" data-registration-slot="remark">{{.Remark}}</div>{{end}}
+      {{end}}
+      <div class="btBox kl-registration-return" data-registration-slot="return"><nav class="bt2" aria-label="{{.Labels.Return}}">{{range .ReturnLinks}}{{template "registration-link" .}}{{end}}</nav></div>
+    </section>
+    {{end}}
+  </main>
+{{end}}

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="{{.Layout.HTMLLang}}" data-kelin-unified="1">
+<head>{{template "native-head" .Layout}}</head>
+<body class="kl-native{{if not .Chrome}} kl-find-id-document{{end}}">
+  {{if .Chrome}}{{template "native-header" .Layout}}{{end}}
+  {{template "find-id-body" .}}
+  {{if .Chrome}}{{template "native-footer" .Layout}}{{end}}
+</body>
+</html>
+{{define "native-page-body"}}{{template "find-id-body" .}}{{end}}
+{{define "find-id-link"}}
+  {{if .URL}}<a href="{{.URL}}" data-find-id-link="{{.Key}}">{{.Label}}</a>{{else}}<span class="kl-native-nav-pending" data-find-id-link="{{.Key}}" aria-disabled="true">{{.Label}}{{if .PendingReason}}: {{.PendingReason}}{{end}}</span>{{end}}
+{{end}}
+{{define "find-id-body"}}
+  <main class="kl-native-main kl-find-id-page" id="main" data-native-slot="body" data-find-id-outcome="{{.Outcome}}">
+    <section class="tip kl-find-id" aria-labelledby="find-id-title">
+      <h3 id="find-id-title">{{.Labels.Title}}</h3>
+      {{if .Message}}<div class="kl-find-id-message" data-find-id-slot="message" role="status">{{.Message}}</div>{{end}}
+      {{if not .SafeOnly}}
+        {{if and .Interactive .Form}}
+          <form class="kl-find-id-form" id="form1" action="{{.Form.ActionURL}}" method="post" accept-charset="utf-8" data-find-id-slot="form">
+            {{range .Form.HiddenFields}}<input type="hidden" name="{{.Name}}" value="{{.Value}}">{{end}}
+            <input id="txtEmail" type="text" inputmode="email" name="txtEmail" value="{{.Form.Email}}" placeholder="{{.Labels.EmailPlaceholder}}" aria-label="{{.Labels.Email}}" autocomplete="email">
+            <input class="kl-find-id-submit" id="btnQuery" type="submit" name="btnQuery" value="{{.Labels.Submit}}">
+          </form>
+        {{end}}
+        <hr>
+        {{with .Receipt}}<div class="kl-find-id-result" data-find-id-slot="receipt"><span id="lblResult" data-find-id-slot="result">{{.ResultText}}</span></div>{{else}}<span class="kl-find-id-result" id="lblResult" data-find-id-slot="empty-result">{{if eq $.Outcome "NOTEXIST"}}{{$.Labels.NotFoundResult}}{{end}}</span>{{end}}
+      {{end}}
+      {{if .Chrome}}<nav class="kl-native-links kl-find-id-return" data-find-id-slot="return" aria-label="{{.Labels.Return}}">{{range .ReturnLinks}}{{template "find-id-link" .}}{{end}}</nav>{{end}}
+    </section>
+  </main>
+{{end}}

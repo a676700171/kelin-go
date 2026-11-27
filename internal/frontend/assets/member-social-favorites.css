@@ -1,0 +1,9 @@
+.member-social-favorites input:not([type="hidden"]),.member-social-favorites select,.member-social-favorites button {
+  box-sizing: border-box; min-height: 32px; max-width: 100%; width: auto; vertical-align: middle;
+}
+.member-social-favorites form { margin: 0; }
+.member-social-favorites .member-social-confirm { display: inline; }
+.member-social-favorites .member-social-link-button { font: inherit; color: inherit; text-decoration: underline; cursor: pointer; }
+.member-social-favorites .member-social-pending { cursor: default; opacity: .7; }
+.member-social-favorites :focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+

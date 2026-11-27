@@ -1,0 +1,16 @@
+.kl-member-profile-page, .kl-member-profile { min-width: 0; }
+.kl-member-profile .content { overflow-wrap: anywhere; }
+.kl-member-profile .kl-profile-form, .kl-member-profile .kl-profile-password { margin: 0; }
+.kl-member-profile input[type="text"],
+.kl-member-profile input[type="password"],
+.kl-member-profile select,
+.kl-member-profile input[type="submit"] {
+  box-sizing: border-box; height: 32px; min-height: 32px; max-width: 100%;
+  padding: 3px 6px; font: inherit; vertical-align: middle;
+}
+.kl-member-profile label { display: inline; }
+.kl-member-profile input[type="submit"] { width: auto; }
+.kl-member-profile .kl-profile-pending { color: inherit; }
+.kl-member-profile input:focus-visible,
+.kl-member-profile select:focus-visible,
+.kl-member-profile a:focus-visible { outline: 2px solid var(--kl-accent, #2878bb); outline-offset: 2px; }

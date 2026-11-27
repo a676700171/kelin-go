@@ -1,0 +1,18 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.quote{margin:5px 20px;border:1px solid #CCCCCC;padding:5px; background:#F3F3F3 }
+body{boder:0px}
+.HtmlCode{margin:3px 3px;border:1px solid #CCCCCC;padding:5px;background:#FDFDDF;font-size:14px;line-height : normal ;}
+</style>
+<title>{{.Title}}</title>
+</head>
+<body bgcolor="#FFFFFF">
+<div class="HtmlCode">
+<p><img src="/NetImages/error.png" alt="{{.ErrorAlt}}" align="center"/>{{.Message}}{{if .PurchaseURL}}<a href="{{.PurchaseURL}}">{{.PurchaseLabel}}</a>{{end}}
+{{.OpenBracket}}<a href="javascript:window.history.back();">{{.BackLabel}}</a>{{.CloseBracket}}
+</p>
+</div>
+</body>
+</html>

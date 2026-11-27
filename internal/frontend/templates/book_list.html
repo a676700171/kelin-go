@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="{{.Layout.HTMLLang}}" data-kelin-unified="1">
+<head>{{template "native-head" .Layout}}</head>
+<body class="kl-native{{if .Ready}} kl-native-reference{{end}}">
+  {{template "native-header" .Layout}}
+  {{template "native-page-body" .}}
+  {{template "native-footer" .Layout}}
+</body>
+</html>
+
+{{define "book-list-link"}}
+  {{if .URL}}<a href="{{.URL}}" data-link-key="{{.Key}}">{{.Label}}</a>{{else}}<span class="kl-book-pending" data-link-key="{{.Key}}" aria-disabled="true" title="{{.PendingReason}}">{{.Label}} <small>{{.PendingReason}}</small></span>{{end}}
+{{end}}
+
+{{define "book-list-page-link"}}
+  {{if .URL}}<a{{if eq .Key "previous"}} class="prev"{{else if eq .Key "next"}} class="nxt"{{end}} href="{{.URL}}" data-link-key="{{.Key}}">{{.Label}}</a>{{else}}<span class="kl-book-pending" data-link-key="{{.Key}}" aria-disabled="true" title="{{.PendingReason}}">{{.Label}} <small>{{.PendingReason}}</small></span>{{end}}
+{{end}}
+
+{{define "book-list-admin-link"}}
+  {{if .URL}}<a class="urlbtn" href="{{.URL}}" data-link-key="{{.Key}}">{{.Label}}</a>{{else}}<span class="kl-book-pending" data-link-key="{{.Key}}" aria-disabled="true" title="{{.PendingReason}}">{{.Label}} <small>{{.PendingReason}}</small></span>{{end}}
+{{end}}
+
+{{define "book-list-row"}}
+  <div class="kl-book-row {{.RowClass}}" data-post-id="{{.ID}}">
+    {{range .Labels}}<span class="kl-book-tag {{.Class}}" data-tag="{{.Key}}">{{.Label}}</span>{{end}}
+    <span class="biaoti kl-book-title-text"{{if .TitleColor}} style="color:#{{.TitleColor}}"{{end}}>{{template "book-list-link" .Title}}</span><span class="right kl-book-date"><time>{{.Date}}</time></span><br>
+    <span class="kl-book-author"{{if .AuthorColor}} style="color:#{{.AuthorColor}}"{{end}}>{{if .AuthorPlain}}{{.Author.Label}}{{else}}{{template "book-list-link" .Author}}{{end}}</span>
+    <span class="huifu kl-book-replies" aria-label="{{.RepliesLabel}}">{{template "book-list-link" .Replies}}</span><span class="yue kl-book-views" aria-label="{{.ViewsLabel}}">{{.Views}}</span>
+  </div>
+{{end}}
+
+{{define "native-page-body"}}
+  <main class="kl-native-main kl-book-list{{if .Ready}} kl-book-list-reference{{end}}" id="main" data-native-slot="body"{{if .Ready}} aria-label="{{.ClassName}}"{{end}}>
+    {{if .Ready}}
+    <div class="mains">
+      {{template "native-breadcrumb" .Layout}}
+        {{if .LogoURL}}<div class="logo kl-book-logo"><img src="{{.LogoURL}}" alt="{{.ClassName}}"></div>{{end}}
+        {{if .IntroHTML}}<div class="kl-book-content">{{.IntroHTML}}</div>{{end}}
+        {{if .AdminLinks}}<div class="tip kl-book-tools" data-tools="admin">{{range .AdminLinks}}{{template "book-list-admin-link" .}}{{end}}</div>{{end}}
+        {{if .TopHTML}}<div class="kl-book-content">{{.TopHTML}}</div>{{end}}
+        {{if .TopToolbar}}<div class="btBox"><div class="bt5 kl-book-tools" data-tools="top">{{range .TopToolbar}}{{template "book-list-link" .}}{{end}}</div></div>{{end}}
+        <!--listS-->
+        <div class="kl-book-posts" data-records="pinned">{{range .PinnedRows}}{{template "book-list-row" .}}{{end}}</div>
+        <div class="kl-book-posts" data-records="ordinary">{{range .PostRows}}{{template "book-list-row" .}}{{end}}</div>
+        {{if .EmptyMessage}}<div class="tip" data-query-state="empty">{{.EmptyMessage}}</div>{{end}}
+        <!--listE-->
+        <nav class="pgs kl-book-pagination" aria-label="{{.PageSummary}}">
+          <div class="pg">
+            <span class="kl-book-page-summary">{{.PageSummary}}</span>
+            {{range .PageLinks}}{{template "book-list-page-link" .}}{{end}}
+            {{if .PageJumpHTML}}{{.PageJumpHTML}}{{end}}
+          </div>
+        </nav>
+        {{if .BottomToolbar}}<div class="btBox"><div class="bt5 kl-book-tools" data-tools="bottom">{{range .BottomToolbar}}{{template "book-list-link" .}}{{end}}</div></div>{{end}}
+        {{if .BottomHTML}}<div class="kl-book-content">{{.BottomHTML}}</div>{{end}}
+        {{if .ModeLinks}}<div class="bt1 kl-book-tools" data-tools="mode">{{range .ModeLinks}}{{template "book-list-link" .}}{{end}}</div>{{end}}
+        {{if .DownHTML}}<div class="kl-book-content">{{.DownHTML}}</div>{{else}}<div class="btBox"><div class="bt2 kl-book-tools" data-tools="return">{{range .ReturnLinks}}{{template "book-list-link" .}}{{end}}</div></div>{{end}}
+        {{if .FooterHTML}}<div class="kl-book-content">{{.FooterHTML}}</div>{{end}}
+    </div>
+    {{else}}
+    <section class="kl-native-card" aria-labelledby="book-list-title">
+      <h1 id="book-list-title">{{.Layout.Labels.Search}}</h1>
+      <div class="kl-native-message" role="alert">{{.Message}}</div>
+    </section>
+    {{end}}
+  </main>
+{{end}}

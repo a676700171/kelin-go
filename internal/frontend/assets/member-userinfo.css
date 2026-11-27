@@ -1,0 +1,52 @@
+/* Latest ZIP default.css member-space rules, scoped without redesign. */
+.kl-member-userinfo .userinfobg { height:180px; width:100%; overflow:hidden; z-index:1; position:inherit; background-repeat:no-repeat; background-size:100% 100%; }
+.kl-member-userinfo .userinfobg img { height:180px; width:100%; position:relative; }
+.kl-member-userinfo .userinfobg y { width:80px; height:40px; color:#fff; text-shadow:1px 1px 1px #000; font-size:13px; line-height:18px; margin:10px 10px; z-index:2; position:absolute; }
+.kl-member-userinfo.userinfoqj { background:#f3f3f3; }
+.kl-member-userinfo a { text-decoration:none; color:#000; }
+.kl-member-userinfo a:hover { color:#59a3ec; }
+.kl-member-userinfo .userinfotop { width:100%; height:44px; border-bottom:solid 1px #2477ca; color:#fff; line-height:44px; text-align:center; font-size:18px; background:#59a3ec; }
+.kl-member-userinfo .userinfotop li { float:left; height:44px; width:44px; }
+.kl-member-userinfo .userinfotop y { float:right; height:44px; width:44px; }
+.kl-member-userinfo .userinfozan { width:82px; height:31px; position:relative; float:right; top:12px; margin-right:10px; background-image:url(/Template/default/useinfo/guanzhu.png); background-repeat:no-repeat; }
+.kl-member-userinfo .userinfoxin { width:70px; height:20px; position:relative; float:right; top:155px; margin-right:-110px; background:url(/Template/default/useinfo/email.png) no-repeat left center; background-size:25%; font-size:13px; line-height:20px; padding-left:25px; text-shadow:0 1px 1px #333; }
+.kl-member-userinfo .userinfozan img { height:auto; width:auto; }
+.kl-member-userinfo .userinfotx { min-height:80px; z-index:3; position:relative; }
+.kl-member-userinfo .userinfotx li { width:100px; height:100px; border-radius:70px; overflow:hidden; margin-left:15px; border:solid 3px #fff; box-shadow:2px 2px 6px #000; position:absolute; top:-50px; background:#fff; }
+.kl-member-userinfo .userinfotx li img { width:100px; height:100px; border-radius:70px; }
+.kl-member-userinfo .userinfotx y { float:right; width:80px; height:40px; color:#fff; text-shadow:1px 1px 1px #000; font-size:13px; line-height:18px; margin-top:10px; }
+.kl-member-userinfo .userinfotx span { font-size:15px; color:#7f7f7f; position:absolute; top:0; left:130px; padding:5px 5px 0 5px; overflow:hidden; max-height:75px; }
+.kl-member-userinfo .userinfotx span img { width:20px; height:20px; border-radius:3px; vertical-align:middle; margin-left:5px; margin-bottom:8px; }
+.kl-member-userinfo .userinfotx span a { font-size:20px; font-weight:600; }
+.kl-member-userinfo .userinfotx p { font-size:12px; color:#5a5a5a; line-height:20px; overflow:hidden; height:40px; }
+.kl-member-userinfo .userinfohxcd { width:100%; height:70px; border-bottom:solid 1px #e4e4e4; border-top:solid 1px #e4e4e4; background:#fff; }
+.kl-member-userinfo .userinfohxcd li { float:left; width:20%; height:70px; text-align:center; font-size:15px; color:#6c6c6c; line-height:30px; padding-top:5px; }
+.kl-member-userinfo .userinfohxcd li a { font-size:22px; line-height:10px; }
+.kl-member-userinfo .userinfolcd { width:100%; }
+.kl-member-userinfo .userinfolcd ul { margin:7px; border:solid 1px #e4e4e4; background:#fff; list-style-type:none; -webkit-padding-start:0; }
+.kl-member-userinfo .userinfolcd li { width:100%; border-bottom:solid 1px #e4e4e4; height:45px; }
+.kl-member-userinfo .userinfolcd li.banzhu { height:auto; overflow:hidden; border-bottom:0; }
+.kl-member-userinfo .userinfolcd p { float:left; line-height:45px; padding-left:10px; color:#000; }
+.kl-member-userinfo .userinfolcd y { float:right; line-height:45px; margin-right:7px; color:#000; font-size:13px; }
+.kl-member-userinfo .userinfolcd span { float:left; margin-left:15px; line-height:45px; color:#6a6a6a; }
+.kl-member-userinfo .userinfolcd span img { vertical-align:middle; margin-left:3px; max-height:35px; }
+.kl-member-userinfo .userinfoerjicd { height:80px; width:100%; background:#fff; border-bottom:solid 1px #e4e4e4; border-top:solid 1px #e4e4e4; }
+.kl-member-userinfo .userinfoerjicd li { float:left; height:80px; width:25%; text-align:center; line-height:15px; margin-top:5px; }
+.kl-member-userinfo .userinfoerjicd li img { width:45px; height:45px; text-align:center; border-radius:5px; margin-top:5px; }
+.kl-member-userinfo .userinfoerjicd li a { text-align:center; font-size:14px; }
+.kl-member-userinfo .userinfoxc { width:100%; padding-bottom:5px; }
+.kl-member-userinfo .userinfoxcti { width:100%; height:35px; }
+.kl-member-userinfo .userinfoxcti p { float:left; height:20px; line-height:20px; color:#000; border-left:solid 5px #ff5154; margin-top:10px; padding-left:5px; }
+.kl-member-userinfo .userinfoxcti y a { float:right; line-height:35px; font-size:14px; padding-right:10px; color:#747474; }
+.kl-member-userinfo .userinfoxcd { width:100%; }
+.kl-member-userinfo .userinfoxcd ul { margin:7px; border:solid 1px #e4e4e4; background:#fff; list-style-type:none; -webkit-padding-start:0; }
+.kl-member-userinfo .userinfoxcimg { max-width:100%; font-size:15px; line-height:25px; padding:0 10px; color:#777; white-space:nowrap; text-overflow:ellipsis; -o-text-overflow:ellipsis; overflow:hidden; }
+.kl-member-userinfo .userinfoxcimg img { height:50px; width:50px; border-radius:5px; margin-right:10px; }
+.kl-member-userinfo .userinfoline5 { background:#fff; max-width:100%; font-size:15px; line-height:25px; color:#777; white-space:nowrap; text-overflow:ellipsis; -o-text-overflow:ellipsis; overflow:hidden; }
+.kl-member-userinfo .userinfoline5 a { background:url(/Template/default/useinfo/di.gif) no-repeat 10px 50%; line-height:28px; color:#000; max-width:100%; padding-left:20px; font-size:14px; }
+.kl-member-userinfo .userinfoline5 a:hover { color:#b60909; }
+.kl-member-userinfo .userinfoliuyan { background:url(/Template/default/useinfo/liuyan.gif) no-repeat 15px 5px; line-height:25px; color:#272727; padding-left:40px; font-size:14px; margin-bottom:5px; }
+.kl-member-userinfo .userinfoliuyan .right { font-size:12px; }
+/* Only the requested compact control height differs from the ZIP's 22/30px. */
+.kl-member-userinfo form { margin:0; }
+.kl-member-userinfo input:not([type="hidden"]) { height:32px; min-height:32px; box-sizing:border-box; max-width:100%; padding:2px 6px; font:inherit; vertical-align:middle; }

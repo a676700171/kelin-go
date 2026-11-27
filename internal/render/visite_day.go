@@ -1,0 +1,63 @@
+package render
+
+import (
+	_ "embed"
+	"fmt"
+	"regexp"
+	"strconv"
+	"strings"
+
+	"kelin-go/internal/repository"
+)
+
+//go:embed assets/visite_day.aspx
+var visiteDayTemplate string
+
+var (
+	visiteDayDirective = regexp.MustCompile(`(?is)<%@.*?%>`)
+	visiteDayList      = regexp.MustCompile(`(?is)<asp:DataList\b.*?</asp:DataList>\s*<webdiyer:AspNetPager\b.*?</webdiyer:AspNetPager>`)
+	visiteDayButton    = regexp.MustCompile(`(?is)<asp:LinkButton\b[^>]*ID="(LinkButton[12])"[^>]*>.*?</asp:LinkButton>`)
+)
+
+type VisiteDayPage struct {
+	Items []repository.VisitStat
+	Total int64
+}
+
+func VisiteDay(p VisiteDayPage) string {
+	body := visiteDayDirective.ReplaceAllString(visiteDayTemplate, "")
+	body = strings.Replace(body, `<head runat="server">`, `<head>`, 1)
+	body = strings.Replace(body, `<form id="form1" runat="server">`, `<form method="get" action="./fyday.aspx" id="form1">`, 1)
+	body = strings.Replace(body, `<%=total %>`, strconv.FormatInt(p.Total, 10), 1)
+	body = visiteDayButton.ReplaceAllStringFunc(body, func(control string) string {
+		match := visiteDayButton.FindStringSubmatch(control)
+		if len(match) == 2 && match[1] == "LinkButton2" {
+			return `<a id="LinkButton2" class="bt" href="?scope=all">所有月份统计</a>`
+		}
+		return `<a id="LinkButton1" class="bt" href="?scope=current">当前月份统计</a>`
+	})
+	body = visiteDayList.ReplaceAllString(body, renderDayStats(p))
+	return adminCompatible(body)
+}
+
+func renderDayStats(p VisiteDayPage) string {
+	denominator := p.Total
+	if denominator == 0 {
+		denominator = 1
+	}
+	var out strings.Builder
+	out.WriteString(`<table id="tblManageRanks" class="tableBorder" cellspacing="1" cellpadding="3" border="0" width="100%">`)
+	out.WriteString(`<tr><td class="column" width="100px">日期</td><td class="column" width="120px">访问人数</td><td class="column" width="460px">比例图--报表</td></tr>`)
+	for i, item := range p.Items {
+		className := "f"
+		if i%2 == 1 {
+			className = "fh"
+		}
+		percent := float64(item.Count) / float64(denominator) * 100
+		count := strconv.FormatInt(item.Count, 10)
+		out.WriteString(`<tr><td class="` + className + `">` + item.Label + `</td><td class="` + className + `">` + count + `</td>`)
+		out.WriteString(`<td class="` + className + `"><img src="image/b3.gif" width="` + count + `" height="10px" /> ` + fmt.Sprintf("%.2f", percent) + ` %</td></tr>`)
+	}
+	out.WriteString(`<tr><td class="column"></td><td class="column"></td><td class="column"></td></tr></table>`)
+	return out.String()
+}

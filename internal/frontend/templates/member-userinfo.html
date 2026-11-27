@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="{{.Layout.HTMLLang}}" data-kelin-unified="1">
+<head>{{template "native-head" .Layout}}</head>
+<body class="kl-native kl-native-reference">
+{{template "native-header" .Layout}}
+{{template "member-userinfo-body" .}}
+{{template "native-footer" .Layout}}
+{{if .Ready}}<script src="{{.ScriptURL}}" defer></script>{{end}}
+</body>
+</html>
+{{define "native-page-body"}}{{template "member-userinfo-body" .}}{{if .Ready}}<script src="{{.ScriptURL}}" defer></script>{{end}}{{end}}
+{{define "member-userinfo-link"}}{{if .URL}}<a href="{{.URL}}" data-userinfo-operation="{{.Key}}">{{.Label}}</a>{{else}}<span data-userinfo-operation="{{.Key}}" data-pending-reason="{{.PendingReason}}" title="{{.PendingReason}}">{{.Label}}</span>{{end}}{{end}}
+{{define "member-userinfo-rich-operation"}}{{if .Link.URL}}<a href="{{.Link.URL}}" data-userinfo-operation="{{.Link.Key}}">{{else}}<span data-userinfo-operation="{{.Link.Key}}" data-pending-reason="{{.Link.PendingReason}}" title="{{.Link.PendingReason}}">{{end}}{{if .HasContent}}{{.Content}}{{else}}{{.Link.Label}}{{end}}{{if .Link.URL}}</a>{{else}}</span>{{end}}{{end}}
+{{define "member-userinfo-body"}}
+<main class="kl-native-main kl-member-userinfo-page" id="main" data-native-slot="body">
+{{if .Ready}}
+<div class="userinfoqj kl-member-userinfo" data-userinfo-target="{{.UserID}}">
+  <div class="userinfotop"><li><a href="{{.Home.URL}}" data-userinfo-operation="home"><img src="/Template/default/useinfo/home.png" alt="."></a></li>{{.Nickname}}{{.Labels.Space}}<y><a href="javascript:window.history.back();" data-userinfo-operation="history-back"><img src="/Template/default/useinfo/fh.png" alt="."></a></y></div>
+  <div class="userinfobg" id="userinfobg" style="{{.BackgroundStyle}}"{{if .BackgroundSettingsURL}} data-userinfo-background-url="{{.BackgroundSettingsURL}}"{{end}}{{if .BackgroundSettingsPending}} data-pending-reason="{{.BackgroundSettingsPending}}" title="{{.BackgroundSettingsPending}}"{{end}}>
+    <y>{{.Labels.Fans}}:{{.Fans}}<br>{{.Labels.Popularity}}:{{.Popularity}}</y>
+    {{if .Follow.URL}}<a href="{{.Follow.URL}}" class="userinfozan" data-userinfo-operation="follow" aria-label="{{.Follow.Label}}"></a>{{else}}<span class="userinfozan" data-userinfo-operation="follow" title="{{.Follow.PendingReason}}" data-pending-reason="{{.Follow.PendingReason}}" aria-label="{{.Follow.Label}}"></span>{{end}}
+    {{if .MessageLink.URL}}<a href="{{.MessageLink.URL}}" class="userinfoxin" data-userinfo-operation="message" style="color:#fff">{{.MessageLink.Label}}</a>{{else}}<span class="userinfoxin" data-userinfo-operation="message" title="{{.MessageLink.PendingReason}}" data-pending-reason="{{.MessageLink.PendingReason}}" style="color:#fff">{{.MessageLink.Label}}</span>{{end}}
+  </div>
+  <div class="userinfotx"><li>{{.Avatar}}</li><span>{{template "member-userinfo-link" .NicknameAction}} <img src="{{.StatusImageURL}}" alt="."><p>{{.Signature}}</p></span></div>
+  <div class="userinfohxcd">{{$labels := .Labels}}{{range .Stats}}<li data-userinfo-stat="{{.Key}}">{{index $labels .Key}}<br>{{template "member-userinfo-link" .Link}}</li>{{end}}</div>
+  <div class="userinfolcd"><ul>
+    <li data-userinfo-row="id"><p>ID&#12288;</p><span>{{.UserID}}{{.UserIDDecoration}}{{with index .PendingSlots "online-duration"}}<small data-userinfo-pending-slot="online-duration">{{.}}</small>{{end}}</span></li>
+    <li data-userinfo-row="honour"><p>{{.Labels.Honour}}</p><span>{{.Honour}}{{with index .PendingSlots "honour"}}<small data-userinfo-pending-slot="honour">{{.}}</small>{{end}}</span>{{with .ManageHonour}}<y>{{template "member-userinfo-link" .}}</y>{{end}}</li>
+    <li data-userinfo-row="experience"><p>{{.Labels.Experience}}</p><span>{{.Experience}}({{if .HasLevelContent}}{{.LevelContent}}{{else}}{{.Level}}{{end}}{{with index .PendingSlots "level"}}<small data-userinfo-pending-slot="level">{{.}}</small>{{end}} {{template "member-userinfo-rich-operation" .RankDisplay}}{{with index .PendingSlots "rank"}}<small data-userinfo-pending-slot="rank">{{.}}</small>{{end}})</span></li>
+    <li data-userinfo-row="money"><p>{{.Labels.Money}}</p><span>{{.Money}} {{template "member-userinfo-link" .Transfer}}/{{template "member-userinfo-link" .Bank}}{{with .AdminMoney}}/{{template "member-userinfo-link" .Ledger}}/{{template "member-userinfo-link" .RMB}}{{end}}</span></li>
+    <li data-userinfo-row="identity"><p>{{.Labels.Identity}}</p><span>{{template "member-userinfo-rich-operation" .IdentityDisplay}}{{with index .PendingSlots "identity"}}<small data-userinfo-pending-slot="identity">{{.}}</small>{{end}} {{.SexLabel}} {{.Age}}{{.Labels.AgeUnit}}</span></li>
+    <li data-userinfo-row="permissions"><p>{{.Labels.Permissions}}</p><span>{{.Permissions}}</span></li>
+    {{if .ManagedClasses}}<li class="banzhu" data-userinfo-row="moderator"><p>{{.Labels.Moderator}}</p><span>{{.ManagedClasses}}{{with index .PendingSlots "managed-class"}}<small data-userinfo-pending-slot="managed-class">{{.}}</small>{{end}}</span></li>{{end}}
+    <li class="banzhu" data-userinfo-row="clan"><p>{{.Labels.Clan}}</p><span>{{.Clan}}{{with index .PendingSlots "clan"}}<small data-userinfo-pending-slot="clan">{{.}}</small>{{end}}</span></li>
+  </ul></div>
+  <div class="userinfoerjicd">{{range .Icons}}<li data-userinfo-icon="{{.Key}}">{{if .Link.URL}}<a href="{{.Link.URL}}" data-userinfo-operation="{{.Key}}">{{else}}<span title="{{.Link.PendingReason}}" data-pending-reason="{{.Link.PendingReason}}" data-userinfo-operation="{{.Key}}">{{end}}
+    <img src="/Template/default/useinfo/{{if eq .Key "couples"}}ql.png{{else if eq .Key "friends"}}haoy.png{{else if eq .Key "broadcast"}}guangbo.png{{else}}ziliao.png{{end}}" alt="."><br>{{.Link.Label}}{{if .Link.URL}}</a>{{else}}</span>{{end}}</li>{{end}}</div>
+  <div class="userinfoxcd" data-userinfo-preview="activities"><ul><div class="userinfoxc"><div class="userinfoxcti"><p>{{.Pronoun}}{{.Labels.Activities}}</p><y>{{template "member-userinfo-link" .ActivitiesMore}}</y></div><div class="userinfoxcimg">{{$ago := .Labels.Ago}}{{range .Activities}}{{.TimeAgo}}{{$ago}}{{.Content}}<br>{{end}}{{with index .PendingSlots "activity"}}<small data-userinfo-pending-slot="activity">{{.}}</small>{{end}}{{if .NoActivities}}{{.Labels.NoActivities}}{{end}}</div></div></ul></div>
+  <div class="userinfoxcd" data-userinfo-preview="microblogs"><ul><div class="userinfoxc"><div class="userinfoxcti"><p>{{.Pronoun}}{{.Labels.Microblogs}}</p><y>{{template "member-userinfo-link" .MicroblogsMore}}</y></div><div class="userinfoline5">{{range .Microblogs}}{{template "member-userinfo-link" .}}<br>{{end}}{{if .NoMicroblogs}}{{.Labels.NoMicroblogs}}{{end}}</div></div></ul></div>
+  <div class="userinfoxcd" data-userinfo-preview="album"><ul><div class="userinfoxc"><div class="userinfoxcti"><p>{{.Pronoun}}{{.Labels.Album}}</p><y>{{template "member-userinfo-link" .PhotosMore}}</y></div><div class="userinfoxcimg">{{range .Photos}}{{if .Link.URL}}<a href="{{.Link.URL}}" data-userinfo-operation="{{.Link.Key}}">{{else}}<span data-userinfo-operation="{{.Link.Key}}" data-pending-reason="{{.Link.PendingReason}}" title="{{.Link.PendingReason}}">{{end}}<img src="{{.ImageURL}}" alt="load...">{{if .Link.URL}}</a>{{else}}</span>{{end}} {{end}}{{if .NoPhotos}}{{.Labels.NoPhotos}}<br>{{end}}</div></div></ul></div>
+  <div class="userinfoxcd" data-userinfo-preview="guestbook"><ul><div class="userinfoxc"><div class="userinfoxcti"><p>{{.Labels.Guestbook}}</p><y>{{template "member-userinfo-link" .GuestbookMore}}</y></div>{{range .Guestbook}}<div class="userinfoliuyan">{{.}}</div>{{end}}{{with index .PendingSlots "guestbook-content"}}<small data-userinfo-pending-slot="guestbook-content">{{.}}</small>{{end}}
+    {{if .GuestbookForm}}<form name="f5" action="{{.GuestbookForm.ActionURL}}" method="post"><input type="text" class="txt" name="content" style="width:72%;margin-left:7px" placeholder="{{.Labels.Footprint}}" size="8">{{range .GuestbookHidden}}<input type="hidden" name="{{.Name}}" value="{{.Value}}">{{end}}<input type="submit" style="width:20%" value="{{.Labels.SendGuestbook}}"></form>{{else}}<p data-userinfo-pending-slot="guestbook-form">{{.GuestbookFormPendingReason}}</p>{{end}}
+  </div></ul></div>
+</div>
+{{else}}<div class="mains"><div class="subtitle">{{.Title}}</div><div class="tip" role="alert">{{.Message}}</div><div class="btBox"><div class="bt2">{{if .HasErrorReturn}}{{template "member-userinfo-link" .ErrorReturn}} {{end}}{{template "member-userinfo-link" .Home}}</div></div></div>{{end}}
+</main>
+{{end}}

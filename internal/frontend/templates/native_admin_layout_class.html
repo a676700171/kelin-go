@@ -1,0 +1,69 @@
+{{define "native_admin_layout_class.html"}}
+<!doctype html><html lang="{{.Chrome.HTMLLang}}" data-kelin-unified="1"><head>{{template "native-head" .Chrome}}</head><body class="kl-native">
+{{template "native-header" .Chrome}}{{template "native-page-body" .}}
+{{template "native-footer" .Chrome}}</body></html>
+{{end}}
+
+{{define "native-page-body"}}
+{{if not .Gate}}{{template "native-breadcrumb" .Chrome}}{{end}}
+<main id="main" data-native-slot="body" class="kl-native-main kl-native-page" data-native-page="admin-layout-class-{{.Kind}}" data-source-version="{{.SourceVersion}}">
+{{if .Gate}}{{template "al-gate-body" .}}{{else if .Layout}}{{.WholeBody}}{{else}}
+{{if and .Compact .ShowForm}}<form id="{{.FormID}}" name="f" action="{{.Path}}" method="post" accept-charset="utf-8"></form>{{end}}
+{{if .Compact}}<p align="left">{{template "al-editor-body" .}}{{alrich .VersionSwitch .PageContext}}</p>{{else}}<div class="subtitle">{{.Title}}</div>{{template "al-editor-body" .}}{{end}}
+{{alrich .Error .PageContext}}
+{{end}}
+</main>
+{{end}}
+
+{{define "al-editor-body"}}
+{{if or (eq .Editor.Info "NULL") (eq .Editor.Info "OK")}}{{if not .Compact}}<div class="tip">{{end}}<b>{{if eq .Editor.Info "NULL"}}{{"*\u53f7\u9879\u4e0d\u80fd\u4e3a\u7a7a\uff01"}}{{else if .Add}}{{"\u65b0\u589e\u6210\u529f\uff01"}}{{else}}{{"\u4fee\u6539\u6210\u529f\uff01"}}{{end}}</b>{{if .Compact}}<br/>{{else}}</div>{{end}}{{end}}
+{{if .ShowForm}}{{if not .Compact}}<div class="content"><form id="{{.FormID}}" name="f" action="{{.Path}}" method="post"{{if .Add}} accept-charset="utf-8"{{end}}>{{end}}
+{{if .Modify}}{{"*\u680f\u76eeID:"}}<b>{{.Modify.SelectedClassID}}</b><br/>{{end}}
+{{"*\u680f\u76ee\u540d\u79f0:"}}<br/><input form="{{.FormID}}" type="text" name="classname" data-original-variable="{{alfield "classname" .Random .Compact}}" value="{{.Editor.Fields.ClassName}}"/><br/>
+{{"*\u6307\u5411\u6a21\u5757:"}}<br/><select form="{{.FormID}}" name="typeid" data-original-variable="{{alfield "typeid" .Random .Compact}}"{{if .Compact}} data-original-value="{{.Editor.Fields.TypeID}}"{{end}}>{{range .Types}}<option value="{{.Value}}"{{if .Selected}} selected{{end}}>{{.Label}}</option>{{end}}</select><br/>
+{{if .Add}}{{"\u4e0a\u7ea7\u680f\u76ee:"}}<b>{{.Add.ParentClassName}}</b><br/>{{end}}
+{{range .Inputs}}{{.Label}}{{if eq .Size ""}}<br/>{{end}}<input form="{{$.FormID}}" type="text" name="{{.Name}}" data-original-variable="{{.OriginalName}}" value="{{.Value}}"{{if .Size}} size="{{.Size}}"{{end}}/><br/>{{if .Help}}{{.Help}}<br/>{{end}}{{end}}
+{{if .Add}}{{"\u5141\u8bb8\u4f1a\u5458\u8eab\u4efd\u7ea7\u522b:"}}{{else}}{{"\u5141\u8bb8\u4f1a\u5458:"}}{{end}}<br/><input form="{{.FormID}}" type="text" name="allowUser" data-original-variable="{{alfield "allowUser" .Random .Compact}}" value="{{.Editor.Fields.AllowUser}}"/><br/>
+{{"(\u586b"}}<a href="{{.Editor.MemberIdentity.URL}}">{{"\u4f1a\u5458\u8eab\u4efdID"}}</a>{{"\uff0c\u591a\u4e2a\u7528|\u533a\u5206)"}}<br/>
+{{"\u9700\u8981\u5bc6\u7801:"}}<br/><input form="{{.FormID}}" type="text" name="password" data-original-variable="{{alfield "password" .Random .Compact}}" value="{{.Editor.Fields.Password}}"/><br/>
+{{if .Add}}{{"\u662f\u5426\u6362\u884c:"}}<br/><select form="{{.FormID}}" name="siterowremark" data-original-variable="{{alfield "siterowremark" .Random .Compact}}"{{if .Compact}} data-original-value="{{.Add.SiteRowRemark}}"{{end}}>{{range .RowOptions}}<option value="{{.Value}}"{{if .Selected}} selected{{end}}>{{.Label}}</option>{{end}}</select><br/>{{end}}
+{{"*\u662f\u5426\u9690\u85cf\u680f\u76ee:"}}<br/><select form="{{.FormID}}" name="ishidden" data-original-variable="{{alfield "ishidden" .Random .Compact}}"{{if .Compact}} data-original-value="{{if .Modify}}{{.Modify.CompactIsHidden}}{{else}}{{.Editor.Fields.IsHidden}}{{end}}"{{end}}>{{range .HiddenOptions}}<option value="{{.Value}}"{{if .Selected}} selected{{end}}>{{.Label}}</option>{{end}}</select><br/>
+<input form="{{.FormID}}" type="hidden" name="action" value="gomod"/>
+<input form="{{.FormID}}" type="hidden" name="classid" value="{{.ClassID}}"/>
+<input form="{{.FormID}}" type="hidden" name="siteid" value="{{.SiteID}}"/>
+<input form="{{.FormID}}" type="hidden" name="sid" value="{{.SID}}"/>
+<input form="{{.FormID}}" type="submit"{{if not .Compact}} name="{{.SubmitName}}"{{end}} value="{{allang .Lang "\u63d0 \u4ea4" "submit"}}"/>{{if .Compact}}<br/>{{else}}</form></div>{{end}}
+{{end}}
+{{if .Compact}}<br/>{{if .Modify}} <a href="{{.Modify.Delete.URL}}">{{"\u5220\u9664\u672c\u680f\u76ee"}}</a><br/>{{end}}<a href="{{.Editor.Return.URL}}">{{"\u8fd4\u56de\u4e0a\u7ea7"}}</a>{{else}}<div class="btBox"><div class="{{if .Add}}bt1{{else}}bt2{{end}}">{{if .Modify}} <a href="{{.Modify.Delete.URL}}">{{"\u5220\u9664\u672c\u680f\u76ee"}}</a> {{end}}<a href="{{.Editor.Return.URL}}">{{"\u8fd4\u56de\u4e0a\u7ea7"}}</a></div></div>{{end}}
+{{end}}
+
+{{define "al-layout-body"}}
+{{if .Compact}}<p align="{{.Layout.Selected.Position}}">{{end}}
+[div=tip]{{"\u3010"}}<a href="{{.Layout.Management.URL}}">{{"\u8fd4\u56de\u7ba1\u7406\u540e\u53f0"}}</a>.<a href="{{.Layout.CSS.URL}}">{{"CSS\u6837\u5f0f\u7ba1\u7406"}}</a>{{"\u3011"}}<br/>{{"\u3010\u5f53\u524d\u7f16\u8f91\u6a21\u5f0f."}}<a href="{{.Layout.Browse.URL}}">{{"\u9875\u9762\u6d4f\u89c8\u6a21\u5f0f"}}</a>{{"\u3011"}}<br/>
+{{if .Compact}}{{"\u3010"}}<a href="{{.Layout.PositionLeft.URL}}">{{"\u5de6"}}</a>.<a href="{{.Layout.PositionCenter.URL}}">{{"\u4e2d"}}</a>.<a href="{{.Layout.PositionRight.URL}}">{{"\u53f3"}}</a>{{"\u3011"}}<br/>{{end}}
+{{"\u3010"}}<a href="{{.Layout.AddClass.URL}}">{{"\u65b0\u589e\u672c\u9875\u680f\u76ee"}}</a>.<a href="{{.Layout.Cache.URL}}">{{"\u66f4\u65b0\u7f51\u7ad9\u7f13\u5b58"}}</a>{{"\u3011"}}<br/>
+{{"\u3010"}}<a href="{{.Layout.GlobalTop.URL}}">{{"\u5168\u5c40\u9876\u90e8"}}</a>.<a href="{{.Layout.Logo.URL}}">{{"\u4fee\u6539LOGO"}}</a>{{"\u3011"}}<br/>[/div]
+{{if .ShowLogo}}[div=logo]<img src="{{.Layout.LogoURL}}" alt="LOGO"/><br/>[/div]{{end}}
+[div=tip]{{"\u3010"}}<a href="{{.Layout.ShowHide.URL}}">{{"\u663e/\u9690"}}</a>.<a href="{{.Layout.MyFile.URL}}">{{"\u4fee\u6539\u6211\u7684\u5730\u76d8"}}</a>{{"\u3011"}}<br/>[/div]
+{{if eq .Layout.Selected.SiteList 1}}[div=welcome]<a href="{{.Layout.MyFile.URL}}">{{alphrase .Lang "\u767b\u5f55" "\u767b\u9304" "Login"}}|{{alphrase .Lang "\u6ce8\u518c" "\u8a3b\u518a" "register"}}</a>|<a href="{{.Layout.Skin.URL}}">{{alphrase .Lang "\u76ae\u80a4" "\u76ae\u819a" "Skin"}}</a>|<a href="{{.Layout.Language.URL}}">{{alphrase .Lang "\u8bed\u8a00" "\u8a9e\u8a00" "Language"}}</a>|<a href="{{.Layout.MobileAgent.URL}}">{{alphrase .Lang "\u673a\u578b" "\u6a5f\u578b" "MobileAgent"}}</a><br/>[/div]{{end}}
+[div=tip]{{"\u3010"}}<a href="{{.Layout.Top.URL}}">{{"\u9876"}}</a>{{"\u3011"}}<br/>[/div]{{alraw .Layout.Selected.Introduce}}
+{{range $i,$row:=.Layout.Children}}{{if and (eq $i 0) $.Compact}}<br/>{{end}}{{alraw $row.SiteRowRemark}}{{"\u3010"}}<a href="{{$row.Insert.URL}}">{{"\u63d2"}}</a>.<a href="{{$row.Modify.URL}}">{{"\u4fee"}}</a>{{"\u3011"}}<a href="{{$row.Layout.URL}}">{{$row.ClassName}}</a>{{end}}
+{{if alnil .Layout.Children}}[div=tip]----------{{if eq .ClassID "0"}}<br/><b>{{"\u62b1\u6b49\uff0c\u4f60\u8fd8\u6ca1\u6709\u65b0\u589e\u680f\u76ee\uff0c\u8bf7\u5728\u65b0\u589e\u680f\u76ee\uff01(\u65b0\u589e\u680f\u76ee\u5373\u4e3a\u5206\u7c7b\uff01)"}}</b><br/>{{else}}<br/><b>{{"1.\u5728\u624b\u673a\u4e0a\u5c06\u8df3\u8f6c\u5230\u8bbe\u5b9a\u7684\u529f\u80fd\u6a21\u5757\u4e0a\u53bb\uff0c\u9ed8\u8ba4\u663e\u793a\u5217\u8868\u9875\u9762\uff01"}}</b><br/><b>{{"2.\u60a8\u53ef\u4ee5\u5728\u6b64\u9875\u9762\u7ee7\u7eed\u65b0\u5efa\u680f\u76ee\uff01\u5b9e\u73b0\u663e\u793a\u5b50\u680f\u76ee\u9875\u9762\uff01"}}</b>{{end}}<br/>----------<br/>[/div]{{end}}
+<br/>{{"\u3010"}}<a href="{{.Layout.Bottom.URL}}">{{"\u5e95"}}</a>{{"\u3011"}}<br/>{{alraw .Layout.Selected.SiteDownTip}}
+<br/>{{"\u3010"}}<a href="{{.Layout.GlobalBottom.URL}}">{{"\u5168\u5c40\u5e95\u90e8"}}</a>{{"\u3011"}}<br/>
+{{if ne .ClassID "0"}}[div=tip]<br/>{{"\u3010"}}<a href="{{.Layout.Parent.URL}}">{{"\u8fd4\u56de\u7f16\u8f91\u4e0a\u7ea7"}}</a>{{"\u3011 \u3010"}}<a href="{{.Layout.Root.URL}}">{{"\u8fd4\u56de\u7f16\u8f91\u9996\u9875"}}</a>{{"\u3011"}}[/div]{{end}}
+[div=tip]<br/>{{"\u5f53\u524d\u7f16\u8f91\u6a21\u5f0f."}}<a href="{{.Layout.Browse.URL}}">{{"\u9875\u9762\u6d4f\u89c8\u6a21\u5f0f"}}</a>{{alrich .VersionSwitch .PageContext}}<br/><a href="{{.Layout.Management.URL}}">{{"\u8fd4\u56de\u7ba1\u7406\u540e\u53f0"}}</a><br/>{{"(\u5efa\u4e49IE\u767b\u5f55WEB\u7ba1\u7406\u540e\u53f0\u7684\u9875\u9762\u7efc\u5408\u6392\u7248\u4e00\u76ee\u4e86\u7136\uff01)"}}[/div]
+{{if .Compact}}</p>{{end}}
+{{end}}
+
+{{define "al-gate-body"}}
+{{if eq .Gate.State "access-denied"}}
+{{if .Compact}}<p>{{alrich .Gate.Message .Gate.PageContext}}{{if .Gate.Return.URL}} <a href="{{.Gate.Return.URL}}">{{allang .Lang "\u8fd4\u56de" "back"}}</a> {{end}}<br/><a href="{{.Gate.Home.URL}}">{{alphrase .Lang "\u8fd4\u56de\u9996\u9875" "\u8fd4\u56de\u9996\u9801" "back Index"}}</a></p>{{else}}<div class="subtitle">{{allang .Lang "\u6e29\u99a8\u63d0\u793a\uff1a" "Tips:"}}</div><div class="tip">{{alrich .Gate.Message .Gate.PageContext}}</div>{{if .Gate.Return.URL}}<div class="btBox"><div class="bt1"> <a href="{{.Gate.Return.URL}}">{{allang .Lang "\u8fd4 \u56de" "Go Back"}}</a> </div></div>{{end}}<div class="btBox"><div class="bt1"><a href="{{.Gate.Home.URL}}">{{alphrase .Lang "\u8fd4\u56de\u9996\u9875" "\u8fd4\u56de\u9996\u9801" "back Index"}}</a></div></div>{{end}}
+{{else}}
+{{if .Compact}}<form id="{{.FormID}}" action="{{.Gate.Password.FormActionURL}}" method="post" accept-charset="utf-8"></form><p>{{alrich .Gate.Message .Gate.PageContext}}{{else}}<div class="subtitle">{{allang .Lang "\u6e29\u99a8\u63d0\u793a\uff1a" "Tips:"}}</div><div class="tip">{{alrich .Gate.Message .Gate.PageContext}}</div><div class="content"><form id="{{.FormID}}" name="go" action="{{.Gate.Password.FormActionURL}}" method="post">{{end}}
+{{"\u8f93\u5165\u5bc6\u7801:"}}<br/><input form="{{.FormID}}" type="password" name="needpassword"{{if not .Compact}} class="txt" value=""{{end}}/><br/>
+{{range .Gate.Password.HiddenFields}}<input form="{{$.FormID}}" type="hidden" name="{{.Name}}" value="{{.Value}}"/>{{end}}
+<input form="{{.FormID}}" type="submit"{{if not .Compact}} name="go" class="btn"{{end}} value="{{if .Compact}}{{allang .Lang "\u786e\u5b9a" "GO"}}{{else}}{{"\u786e\u5b9a"}}{{end}}"/>
+{{if .Compact}}<br/><a href="{{.Gate.Home.URL}}">{{alphrase .Lang "\u8fd4\u56de\u9996\u9875" "\u8fd4\u56de\u9996\u9801" "back Index"}}</a></p>{{else}}</form></div><div class="ipline" style="font-size:12px">&#160;&#160;{{"\u5f53\u524dIP:"}}{{.Gate.Password.ClientIP}}{{"\uff0c\u5982\u679c\u8001\u662f\u63d0\u793a\u8f93\u5165\u5bc6\u7801\uff0c\u770bIP\u662f\u5426\u8001\u662f\u5728\u53d8\u3002"}}{{if .Gate.Password.ShowDisableHint}}{{"(\u7ba1\u7406\u5458\u53ef\u770b\uff1a\u6b64\u9a8c\u8bc1\u53ef\u5728web.config\u4e2d\u53c2\u6570KL_WAPAdmin_NeedPassWord\u8bbe\u4e3a1\u5173\u95ed\u3002)"}}{{end}}</div><div class="btBox"><div class="bt1"><a href="{{.Gate.Home.URL}}">{{alphrase .Lang "\u8fd4\u56de\u9996\u9875" "\u8fd4\u56de\u9996\u9801" "back Index"}}</a></div></div>{{end}}
+{{end}}
+{{end}}

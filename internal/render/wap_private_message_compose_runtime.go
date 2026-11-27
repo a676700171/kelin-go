@@ -1,0 +1,4 @@
+package render
+
+type WAPMessageListAddRenderSteps = WAPPrivateMessageRenderSteps
+type WAPMessageListDelRenderSteps = WAPPrivateMessageRenderSteps

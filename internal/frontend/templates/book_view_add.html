@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="{{.Layout.HTMLLang}}" data-kelin-unified="1">
+<head>{{template "native-head" .Layout}}</head>
+<body class="kl-native kl-native-reference">
+  {{template "native-header" .Layout}}
+  {{template "native-page-body" .}}
+  {{template "native-footer" .Layout}}
+</body>
+</html>
+
+{{define "book-view-add-link"}}
+  {{if .URL}}<a href="{{.URL}}">{{.Label}}</a>{{else}}<span class="kl-book-add-pending" title="{{.PendingReason}}">{{.Label}}<small>{{.PendingReason}}</small></span>{{end}}
+{{end}}
+
+{{define "native-page-body"}}
+<main class="kl-native-main kl-book-view-add" id="main" data-native-slot="body">
+  <div class="mains">
+    <div class="subtitle">{{.Labels.Title}}</div>
+    <div class="tip" role="status">
+      {{if .Message}}<b>{{.Message}}</b>{{end}}
+      {{with .Receipt}}<b>{{.Message}}</b>{{range .Details}} {{.}}{{end}}<br><a href="{{.Continue.URL}}" data-book-add-created>{{.Continue.Label}}</a>{{end}}
+    </div>
+    <div class="content">
+    {{if .Interactive}}
+      <form name="f" id="postForm" action="{{.Form.ActionURL}}" enctype="multipart/form-data" method="post" accept-charset="utf-8">
+        {{if .Form.ClassOptions}}
+          <label for="book-add-class">{{.Labels.Class}}:</label><select name="classid" id="book-add-class">{{range .Form.ClassOptions}}<option value="{{.Value}}"{{if eq .Value $.Form.ClassID}} selected{{end}}>{{.Label}}</option>{{end}}</select><br>
+        {{else}}<input type="hidden" name="classid" value="{{.Form.ClassID}}">{{end}}
+        {{if .Form.FaceOptions}}<select name="face" aria-label="{{.Labels.Face}}"><option value="">{{.Labels.Face}}</option>{{range .Form.FaceOptions}}<option value="{{.Value}}"{{if eq .Value $.Form.Face}} selected{{end}}>{{.Label}}</option>{{end}}</select>{{end}}
+        {{if .Form.SubTypeOptions}}<select name="stype" aria-label="{{.Labels.SubType}}"><option value="">{{.Labels.SubType}}</option>{{range .Form.SubTypeOptions}}<option value="{{.Value}}"{{if eq .Value $.Form.SubType}} selected{{end}}>{{.Label}}</option>{{end}}</select><br>{{end}}
+        <label for="book_title_input">{{.Labels.PostTitle}}*:</label><br>
+        <input type="text" name="book_title" class="txt" value="{{.Form.Title}}" id="book_title_input"><br>
+        <label for="book_content">{{.Labels.Content}}*:</label>
+        {{if eq .Form.EntryAction "friends"}}{{template "book-view-add-link" .Form.FriendsProfile}}{{else}} [{{.Labels.ImageHint}}, {{if .Form.ImageUpload.URL}}<a href="{{.Form.ImageUpload.URL}}" target="_blank" rel="noopener noreferrer" id="uploadPicLink">{{.Form.ImageUpload.Label}}</a>{{else}}{{template "book-view-add-link" .Form.ImageUpload}}{{end}}]{{end}}<br>
+        <textarea name="book_content" id="book_content" class="KL_bbs_textarea" rows="8">{{.Form.Content}}</textarea>
+        <div id="editor-container" hidden>
+          <div id="editor-toolbar" role="toolbar" aria-label="{{.Labels.Content}}">
+            <button type="button" class="editor-btn" data-cmd="bold" title="{{.Labels.Bold}}"><b>B</b></button>
+            <button type="button" class="editor-btn" data-cmd="italic" title="{{.Labels.Italic}}"><i>I</i></button>
+            <button type="button" class="editor-btn" data-cmd="underline" title="{{.Labels.Underline}}"><u>U</u></button>
+            <button type="button" class="editor-btn" data-cmd="insertUnorderedList" title="{{.Labels.UL}}">&#8226;</button>
+            <button type="button" class="editor-btn" data-cmd="insertOrderedList" title="{{.Labels.OL}}">1.</button>
+            <button type="button" class="editor-btn" data-cmd="createLink" title="{{.Labels.Link}}">&#128279;</button>
+            <button type="button" class="editor-btn" data-cmd="insertImage" title="{{.Labels.Image}}">&#128444;&#65039;</button>
+            <button type="button" class="editor-btn" data-cmd="pasteMode" title="{{.Labels.Paste}}" id="pasteModeBtn">&#128203;</button>
+          </div>
+          <div id="editor-content" contenteditable="true" role="textbox" aria-multiline="true" aria-label="{{.Labels.Content}}" tabindex="0" data-rich-initial="{{if .Form.EditorHTML}}1{{else}}0{{end}}">{{.EditorBody}}</div>
+        </div>
+        <div id="image-dialog" class="kl-book-add-dialog" role="dialog" aria-label="{{.Labels.Image}}" aria-modal="true" hidden>
+          <h4>{{.Labels.Image}}</h4><p><label for="image-url">{{.Labels.ImageURLPrompt}}:</label></p><input type="text" id="image-url" placeholder="https://example.com/image.jpg">
+          <p><small>{{.Labels.ImageTip}}</small></p>
+          <div class="kl-book-add-dialog-actions"><button type="button" id="cancel-image">{{.Labels.Cancel}}</button><button type="button" id="insert-image">{{.Labels.Insert}}</button></div>
+        </div>
+        <div id="link-dialog" class="kl-book-add-dialog" role="dialog" aria-label="{{.Labels.Link}}" aria-modal="true" hidden>
+          <h4>{{.Labels.Link}}</h4><p><label for="link-url">{{.Labels.LinkURLPrompt}}:</label></p><input type="text" id="link-url" placeholder="https://example.com">
+          <p><label for="link-text">{{.Labels.LinkText}}:</label></p><input type="text" id="link-text" placeholder="{{.Labels.LinkTextPlaceholder}}">
+          <div class="kl-book-add-dialog-actions"><button type="button" id="cancel-link">{{.Labels.Cancel}}</button><button type="button" id="insert-link">{{.Labels.Insert}}</button></div>
+        </div>
+        <div id="editor-overlay" hidden></div>
+        <div id="paste-mode-tip" class="kl-book-add-dialog" role="dialog" aria-label="{{.Labels.Paste}}" aria-modal="true" hidden>
+          <h4>&#128203; {{.Labels.Paste}}</h4><p>{{.Labels.CurrentMode}}: <span id="current-mode">{{.Labels.RichMode}}</span></p>
+          <p class="kl-book-add-mode-tip">{{.Labels.RichModeTip}}</p><p class="kl-book-add-mode-tip">{{.Labels.PlainModeTip}}</p>
+          <div class="kl-book-add-dialog-actions"><button type="button" id="switch-to-text" data-rich-label="{{.Labels.RichMode}}" data-text-label="{{.Labels.Plain}}" data-rich-switch="{{.Labels.RichSwitch}}" data-text-switch="{{.Labels.TextMode}}">{{.Labels.TextMode}}</button><button type="button" id="close-paste-tip">{{.Labels.Close}}</button></div>
+        </div>
+        <div id="fallback-editor" hidden><textarea name="book_content_fallback" class="KL_bbs_textarea" rows="8" disabled>{{.Form.Content}}</textarea></div>
+        <div id="editor-status" role="status" hidden></div>
+        {{range .Form.Notices}}<p class="tip">{{.Label}}: {{.Text}}</p>{{end}}
+        {{if .Form.ShowAdminReshow}}<label>{{.Labels.AdminReshow}}:<input type="text" inputmode="numeric" name="reshow" value="{{.Form.Reshow}}" size="4"></label> {{end}}
+        <label>{{.Labels.SendMoney}}:<input type="text" inputmode="numeric" name="sendmoney" value="{{.Form.SendMoney}}" size="4"></label><br>
+        <select name="viewtype" aria-label="{{.Labels.ViewMoney}}">{{range .Form.ViewTypeOptions}}<option value="{{.Value}}"{{if eq .Value $.Form.ViewType}} selected{{end}}>{{.Label}}</option>{{end}}</select>
+        <label>{{.Labels.ViewMoney}}:<input type="text" inputmode="numeric" name="viewmoney" value="{{.Form.ViewMoney}}" size="4"></label><br>
+        {{if .Form.Upload}}
+          <label>{{.Labels.Files}}:<input type="file" name="book_file" multiple{{if .Form.Upload.Accept}} accept="{{.Form.Upload.Accept}}"{{end}}></label>{{if .Form.Upload.Hint}}<small>{{.Form.Upload.Hint}}</small>{{end}}<br>
+          <label>{{.Labels.Width}}:<input type="text" name="swidth" value="{{.Form.Width}}" size="4"></label>{{.Labels.WidthHint}}
+          <input type="hidden" name="sheight" value="{{.Form.Height}}">
+        {{else}}<p class="kl-book-add-pending">{{.Labels.Files}}: {{.Form.UploadPendingReason}}</p>{{end}}
+        {{if .Form.NeedPassword}}<br><hr><label>{{.Labels.Password}}*:<input type="text" name="needpw" value="" size="10" autocomplete="off"></label><br>{{end}}
+        {{if .Form.NeedSecret}}<label>{{.Labels.Secret}}*:<input type="text" name="secret" value="" size="10" autocomplete="off"></label><br>{{else}}<input type="hidden" name="secret" value=""><br>{{end}}
+        {{with .Form.Challenge}}<label>{{.Label}}:<input type="text" name="{{.FieldName}}" value="" autocomplete="off"></label>{{with .Image}}<img src="{{.URL}}" alt="{{.Alt}}">{{end}}{{.Text}}<br>{{end}}
+        {{range .Form.HiddenFields}}<input type="hidden" name="{{.Name}}" value="{{.Value}}">{{end}}
+        <input type="submit" name="g" class="btn" value="{{.Labels.Submit}}" id="submitBtn">
+      </form><br>
+      {{.Labels.Instructions}}<br>
+    {{end}}
+    </div>
+    {{if .ToolPairs}}<div class="btBox">{{range .ToolPairs}}<div class="bt2">{{range .}}{{template "book-view-add-link" .}}{{end}}</div>{{end}}</div>{{end}}
+    <div class="btBox"><div class="bt2">{{range .ReturnLinks}}{{template "book-view-add-link" .}}{{end}}</div></div>
+  </div>
+  {{if .ScriptURL}}<script src="{{.ScriptURL}}" defer></script>{{end}}
+</main>
+{{end}}

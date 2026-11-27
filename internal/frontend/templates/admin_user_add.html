@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="{{.Layout.HTMLLang}}" data-kelin-unified="1"><head>{{template "native-head" .Layout}}</head>
+<body class="kl-native kl-native-reference">{{template "native-header" .Layout}}{{template "admin-user-add-body" .}}{{template "native-footer" .Layout}}</body></html>
+{{define "native-page-body"}}{{template "admin-user-add-body" .}}{{end}}
+{{define "admin-user-add-body"}}
+<main id="main" class="kl-native-main kl-original-admin-user-add" data-native-slot="body" data-admin-user-add-outcome="{{.Outcome}}">
+{{if .PasswordPrompt}}
+<div class="subtitle">{{.Labels.Subtitle}}</div>
+<div class="tip" role="alert">{{if eq .Outcome "PASSWORD_REJECTED"}}<b>{{.Message}}</b>{{else}}{{.Message}}{{end}}<br></div>
+<div class="content"><form name="go" action="{{.PasswordPrompt.FormActionURL}}" method="post" accept-charset="utf-8">
+<label for="admin-add-needpassword">{{.Labels.Password}}:</label><br><input type="password" id="admin-add-needpassword" name="needpassword" class="txt" value="" autocomplete="current-password"><br>
+{{range .PasswordPrompt.HiddenFields}}<input type="hidden" name="{{.Name}}" value="{{.Value}}">{{end}}
+<input type="submit" name="go" class="btn" value="{{.Labels.Confirm}}"></form></div>
+<div class="ipline" style="font-size:12px">&nbsp;&nbsp;{{.Labels.CurrentIP}}:{{.PasswordPrompt.ClientIP}}{{.Labels.IPAdvice}}{{if .PasswordPrompt.ShowDisableHint}}{{.Labels.DisableHint}}{{end}}</div>
+<div class="btBox"><div class="bt1"><a href="{{.Layout.HomeURL}}">{{.Labels.Home}}</a></div></div>
+{{else}}
+{{if .RegisterOwnerURL}}<div class="btBox"><div class="bt2"><a href="{{.RegisterOwnerURL}}">注册站长</a> <a href="#" class="btSelect">注册普通会员</a></div></div>{{end}}
+{{if .ErrorText}}<div data-admin-user-add-error role="alert">{{.ErrorText}}</div>{{end}}
+{{if eq .Outcome "OK"}}<div class="tip" data-admin-user-add-receipt>{{with .Receipt}}<b>恭喜您注册会员成功！</b><br>
+<b>我的用户名：{{.Username}}<br>我的会员ID：{{.UserID}}<br>我的密码：{{.CreatedPassword}}<br>请保管好以上帐号信息！<br>{{.SiteName}}欢迎您 {{.SiteURL}}<br></b><br>
+系统已将以上信息发到电子邮箱{{.Email}}：{{.MailResult}}<br>{{end}}</div>
+{{else}}
+{{if .Message}}<div class="tip" role="status"><b>{{.Message}}</b></div>{{end}}
+<div class="content">{{with .Form}}<form name="f" action="/admin/add-user.html" method="post" accept-charset="utf-8">
+<label for="tositeid">{{$.Labels.SiteID}}*:</label><br><input type="text" id="tositeid" name="tositeid" value="{{.SiteID}}"><br>
+<label for="tousername">{{$.Labels.Username}}*:</label><br><input type="text" id="tousername" name="tousername" value="{{.Username}}"><br>
+<label for="tonickname">{{$.Labels.Nickname}}*:</label><br><input type="text" id="tonickname" name="tonickname" value="{{.Nickname}}"><br>
+<label for="topassword">{{$.Labels.Password}}*:</label><br><input type="text" id="topassword" name="topassword" value="{{.Password}}" autocomplete="new-password"><br>
+<label for="toemail">{{$.Labels.Email}}*:</label><br><input type="text" id="toemail" name="toemail" value="{{.Email}}"><br>
+<label for="tosex">{{$.Labels.Sex}}*:</label><select id="tosex" name="tosex"><option value="0"{{if eq .Sex "0"}} selected{{end}}>女</option><option value="1"{{if eq .Sex "1"}} selected{{end}}>男</option></select><br>
+<label for="codecheck">{{$.Labels.Captcha}}:</label><input type="text" id="codecheck" name="codecheck" value="{{.VerificationCode}}" size="4"> <span data-admin-user-add-captcha>{{.CaptchaText}}{{with .CaptchaImage}}<img src="{{.URL}}" alt="{{.Alt}}">{{end}}</span><br>
+{{if .Referral}}推荐人:{{.Referral}}<br>{{end}}
+<input type="hidden" name="action" value="goadd"><input type="hidden" name="classid" value="{{$.ClassID}}"><input type="hidden" name="siteid" value="{{$.SiteID}}"><input type="hidden" name="codechecks" value="{{.Challenge}}"><input type="hidden" name="tomobile" value="13"><input type="hidden" name="csrf" value="{{.CSRF}}">
+<input type="submit" name="g" value="{{$.Labels.Submit}}"><br>
+</form>{{end}}</div>
+{{end}}
+{{end}}
+</main>
+{{end}}

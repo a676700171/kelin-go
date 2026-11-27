@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="{{.Layout.HTMLLang}}" data-kelin-unified="1">
+<head>{{template "native-head" .Layout}}</head>
+<body class="kl-native">
+  {{template "native-header" .Layout}}
+  {{template "admin-owner-rename-body" .}}
+  {{template "native-footer" .Layout}}
+</body>
+</html>
+{{define "native-page-body"}}{{template "admin-owner-rename-body" .}}{{end}}
+{{define "admin-owner-rename-body"}}
+<main class="kl-native-main kl-admin-owner-rename" id="main" data-native-slot="body" data-owner-rename-outcome="{{.Outcome}}">
+  <div class="subtitle">{{.Labels.Title}}</div>
+  {{if .Renaming}}
+    {{if eq .Outcome "OK"}}<div class="tip" data-owner-rename-success="OK"><b>{{.Labels.Updated}}</b></div>{{end}}
+    <div class="content">
+      <form name="f" action="{{.ActionURL}}" method="post" accept-charset="utf-8" data-owner-rename-form>
+        <label for="owner-rename-par0">我的用户名(只能英文)：</label><br>
+        <input id="owner-rename-par0" type="text" name="par0" value="{{.Form.Par0}}"><br>
+        <input type="hidden" name="action" value="gomod">
+        <input type="hidden" name="siteid" value="{{.SiteID}}">
+        <input type="hidden" name="csrf" value="{{.Form.CSRF}}">
+        <input type="submit" name="g" value="{{.Labels.Submit}}">
+      </form>
+    </div>
+    <div class="tip" data-owner-rename-explanation>说明：单用户建站系统中的个人版，DIY版才可以修改，同时只能修改正超级管理员的用户名！原因用户名即是二级域名域名中最前面的部分，不能随意改动。</div>
+  {{else if .PasswordPrompt}}
+    <div class="tip" role="status">{{if eq .Outcome "PASSWORD_REJECTED"}}{{.PasswordLabels.Rejected}}{{else}}{{.PasswordLabels.Required}}{{end}}</div>
+    {{if .Message}}<div class="tip" role="status">{{.Message}}</div>{{end}}
+    <div class="content">
+      <form name="f" action="{{.ActionURL}}" method="post" accept-charset="utf-8" data-owner-rename-password>
+        <input type="hidden" name="siteid" value="{{.SiteID}}">
+        <input type="hidden" name="csrf" value="{{.PasswordPrompt.CSRF}}">
+        <label for="owner-rename-password">{{.PasswordLabels.Password}}</label><br>
+        <input id="owner-rename-password" type="password" name="needpassword" value="" autocomplete="current-password">
+        <input type="submit" name="g" value="{{.PasswordLabels.Confirm}}">
+      </form>
+      <div>{{.PasswordLabels.CurrentIP}}: {{.PasswordPrompt.ClientIP}}</div>
+      <div>{{.PasswordLabels.IPAdvice}}</div>
+      {{if .PasswordPrompt.ShowDisableHint}}<div>{{.PasswordLabels.DisableHint}}</div>{{end}}
+    </div>
+  {{else}}
+    <div class="tip" role="status" data-owner-rename-message>{{.Message}}</div>
+  {{end}}
+  {{if .ReturnURL}}<div class="btBox"><div class="bt1"><a href="{{.ReturnURL}}" data-owner-rename-return>{{.Labels.Return}}</a></div></div>{{end}}
+</main>
+{{end}}

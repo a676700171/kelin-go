@@ -1,0 +1,214 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title>&#26597;&#30475;&#24086;&#23376;&#22238;&#22797;</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link href="/NetCSS/style.css" rel="stylesheet" type="text/css">
+
+<script type="text/javascript" id="native-admin-forum-web-preview-script">{{.Script}}</script>
+
+</head>
+<body>
+    <form id="form1" method="post" action="{{.Action}}" enctype="application/x-www-form-urlencoded" accept-charset="utf-8" data-page-count="{{.Page.Pages}}">
+        <table cellspacing="0" cellpadding="0" width="100%" border="0">
+            <tbody>
+               <tr>
+                            <td colspan="4">
+                                <table width="100%" border="0" cellpadding="0" cellspacing="0">
+                                    <tr>
+                                        <td width="12">
+                                            <img src="/NetImages/main_title_01.gif" width="12" height="24"></td>
+                                        <td width="100%" background="/NetImages/main_title_02.gif">
+                                            <table width="100%" border="0" align="center" cellpadding="0" cellspacing="0">
+                                                <tr>
+                                                    <td width="2%">
+                                                        <div align="center">
+                                                            <img src="/NetImages/i08.gif" width="16" height="16"></div>
+                                                    </td>
+                                                    <td width="98%" height="24" valign="middle">
+                                                        &#20869;&#23481;&#23457;&#26680; &gt;&gt; &#35770;&#22363;&#20869;&#23481; &gt;&gt;&#26597;&#30475;&#24086;&#23376;
+                                                        
+                                                    </td>
+                                                </tr>
+                                            </table>
+                                        </td>
+                                        <td width="13">
+                                            <img src="/NetImages/main_title_03.gif" width="13" height="24"></td>
+                                    </tr>
+                                </table>
+                            </td>
+                        </tr>
+                <tr>
+                    <td valign="top" align="left">
+                        
+                        <div class="txt4">
+                            <table id="Table1" width="100%" class="TABLE6">
+                                <tbody>
+                                    <tr>
+                                        <td colspan="4">
+                                            <!-- TopRepeater -->{{with .Post}}
+                                                
+                                                    <table class="tableBorder" id="Table1" cellspacing="1" cellpadding="3" width="100%">
+                                                        <tr>
+                                                            <td class="column" colspan="2">
+                                                                <table id="Table2" cellspacing="0" cellpadding="2" width="100%">
+                                                                    <tr>
+                                                                        <td class="dateText" valign="middle" align="left">
+                                                                            <img src="/NetImages/icon_post_show.gif" align="absMiddle" border="0">&nbsp; <b><span
+                                                                                id="_ctPostSubject">
+                                                                                {{.Title}}
+                                                                            </span></b>
+                                                                        </td>
+                                                                        <td class="dateText" align="right">
+                                                                        </td>
+                                                                    </tr>
+                                                                </table>
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td class="f" colspan="2">
+                                                                <span class="forumThread" id="_ct">&#21457;&#24086;&#20154; <b>
+                                                                    {{.Author}}
+                                                                </b>&nbsp;&nbsp;&nbsp; &#20986;&#22788;: <b>
+                                                                    {{.Publisher}}
+                                                                </b>&nbsp;&nbsp;&nbsp; &#21457;&#24086;&#26102;&#38388;:<b>{{.Date}}</b>&nbsp;&nbsp;&nbsp;
+                                                                    &#22238;&#22797;&#25968;: <b>
+                                                                        {{.ReplyCount}}
+                                                                    </b>&nbsp;&nbsp;&nbsp; &#31614;&#21040;&#36865;&#20998;:<b>{{.SignInPoints}}</b>&nbsp;&nbsp;&nbsp;
+                                                                    &#24748;&#36175;&#20998;:<b>{{.RewardPoints}}</b>&nbsp;&nbsp;&nbsp;
+                                                                </span>
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td class="fh3a" width="10%">
+                                                                <span class="forumThread" id="_ThreadStats">&#20869;&#23481;:</span></td>
+                                                            <td class="fh3a">
+                                                                &nbsp;&nbsp;&nbsp;&nbsp;{{.Content}}
+                                                            </td>
+                                                        </tr>
+                                                    </table>
+                                                
+                                            {{end}}
+                                            <!-- Repeater Begin -->
+                                            <!-- SiteRepeater -->{{range .Replies}}
+                                                
+                                                    <table cellspacing="0" cellpadding="0" width="100%" border="0">
+                                                        <tr>
+                                                            <td valign="top" align="center" width="100%">
+                                                                <div style="padding-bottom: 3px">
+                                                                    <table class="tableBorder" cellspacing="0" cellpadding="0" width="100%">
+                                                                        <tr>
+                                                                            <td colsan="2">
+                                                                                <table cellspacing="0" cellpadding="0" width="100%" align="left">
+                                                                                    <tr>
+                                                                                        <td class="threadSeparator" valign="middle" align="left" colspan="2">
+                                                                                            <span class="dateText" align="left">
+                                                                                                <img src="/NetImages/icon_post_show.gif" border="0" />
+                                                                                                {{.Floor}}
+                                                                                                &#27004;
+                                                                                                <!--&#26631;&#22836;-->
+                                                                                            </span>
+                                                                                        </td>
+                                                                                    </tr>
+                                                                                    <tr>
+                                                                                        <td class="fh" valign="top" nowrap align="center" width="210" rowspan="2">
+                                                                                            <div style="padding-top: 4px">
+                                                                                                <img alt="" src="/NetImages/user_IsOffline.gif" border="0" />
+                                                                                                <b>
+                                                                                                    {{.Nickname}}
+                                                                                                </b><span class="txt2">
+                                                                                                    <br>
+                                                                                                    <table align="center">
+                                                                                                        <tr>
+                                                                                                            <td class="txt2" align="left" width="90%">
+                                                                                                                <br>
+                                                                                                                <b>
+                                                                                                                    <br />
+                                                                                                                </b>
+                                                                                                                <br />
+                                                                                                                &#22238;&#22797;&#26102;&#38388;&#65306;{{.Date}}<br />
+                                                                                                                &#23457;&#26680;&#29366;&#24577;&#65306;<img src="{{.StatusImage}}"
+                                                                                                                    alt="&#23457;&#26680;&#29366;&#24577;" />
+                                                                                                            </td>
+                                                                                                        </tr>
+                                                                                                    </table>
+                                                                                                </span>
+                                                                                            </div>
+                                                                                        </td>
+                                                                                        <td class="f" valign="top" width="100%">
+                                                                                            <table cellspacing="0" cellpadding="2" width="100%">
+                                                                                                <tr align="right">
+                                                                                                    <td>
+                                                                                                        &nbsp;
+                                                                                                    </td>
+                                                                                                </tr>
+                                                                                            </table>
+                                                                                        </td>
+                                                                                    </tr>
+                                                                                    <tr>
+                                                                                        <td class="fh3a" valign="top">
+                                                                                            <table cellspacing="2" cellpadding="0" width="100%" align="left" border="0">
+                                                                                                <tr>
+                                                                                                    <td width="1" rowspan="2">
+                                                                                                        <img height="50px" src="/NetImages/spacer.gif" width="1" />
+                                                                                                    </td>
+                                                                                                    <td class="txt4" style="padding-top: 4px" valign="top">
+                                                                                                        <table cellspacing="0" cellpadding="4" width="90%" align="left">
+                                                                                                            <tr>
+                                                                                                                <td class="txt4" valign="top" align="left">
+                                                                                                                    {{.Content}}
+                                                                                                                </td>
+                                                                                                            </tr>
+                                                                                                        </table>
+                                                                                                    </td>
+                                                                                                </tr>
+                                                                                            </table>
+                                                                                        </td>
+                                                                                    </tr>
+                                                                                </table>
+                                                                            </td>
+                                                                        </tr>
+                                                                    </table>
+                                                                </div>
+                                                            </td>
+                                                        </tr>
+                                                    </table>
+                                                
+                                            {{end}}
+                                            <div id="AspNetPager1">{{.Summary}}{{range .Pager}}{{.Before}}{{if .Selected}}<font color="Red"><b>{{.Label}}</b></font>{{else if .Disabled}}<a disabled="true">{{.Label}}</a>{{else}}<a href="#AspNetPager1" data-page="{{.Page}}">{{.Label}}</a>{{end}}{{.After}}{{end}}{{if .ShowInputBox}}&nbsp;&nbsp;&nbsp;&nbsp;<input type="text" name="AspNetPager1_input" style="width:30px" value="{{.PagerInput}}" /><input type="Submit" name="AspNetPager1" value="GO" />{{end}}{{if .Summary}}&nbsp;&nbsp;&nbsp;&nbsp;{{end}}</div>
+                                            <br />
+                                            <!-- Repeater End-->
+                                            <!-- Quick edit was commented out in the original; no editing controls. -->
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="4" valign="top" align="center">
+                                            <!--Repeater-->
+                                            <input id="bt_return" type="button" value=" &#36820; &#22238; " onclick="return bt_return_onclick()" class="bt" />
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </td>
+                </tr>
+                <tr align="right">
+                    <td>
+                        
+                    </td>
+                </tr>
+                <tr align="center">
+                    <td>
+                        &#39029;&#38754;&#25191;&#34892;&#26102;&#38388;&#65306;{{.LoadTime}}&nbsp;&#27627;&#31186;&#65281;</td>
+                </tr>
+            </tbody>
+        </table>
+        <input type="hidden" id="CommandType" name="CommandType" value="" />
+        <input type="hidden" id="hidHangBiaoShis" name="hidHangBiaoShis" value="" />
+<input type="hidden" name="action" value="page" />
+<input type="hidden" name="bookid" value="{{.Page.BookID}}" />
+<input type="hidden" name="csrf" value="{{.PagerToken}}" />
+<input type="hidden" id="AspNetPager1_page" name="page" value="{{.Page.Page}}" disabled="disabled" />
+    </form>
+</body>
+</html>

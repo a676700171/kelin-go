@@ -1,0 +1,94 @@
+{{define "album-link"}}{{if .URL}}<a href="{{.URL}}" data-album-link="{{.Key}}">{{.Label}}</a>{{else}}<span class="kl-album-pending" aria-disabled="true">{{.Label}} <small>{{.PendingReason}}</small></span>{{end}}{{end}}
+{{define "album-submit"}}<input type="submit"{{if .SubmitName}} name="{{.SubmitName}}"{{end}} class="btn" value="{{.SubmitLabel}}">{{end}}
+{{define "album-form"}}{{with .Form}}<form name="{{.Name}}" action="{{.ActionURL}}" method="{{.Method}}"{{if .Encoding}} enctype="{{.Encoding}}"{{end}} class="kl-album-form">
+{{range .Fields}}<label class="kl-album-field">{{if .Label}}{{.Label}}:{{end}}
+{{if eq .Kind "textarea"}}<textarea name="{{.Name}}" rows="{{.Rows}}"{{if .MaxLength}} maxlength="{{.MaxLength}}"{{end}}{{if .Required}} required{{end}} class="KL_textarea">{{.Value}}</textarea>
+{{else if eq .Kind "select"}}<select name="{{.Name}}" class="KL_select"{{if .Required}} required{{end}}>{{range .Options}}<option value="{{.Value}}"{{if .Selected}} selected{{end}}>{{.Label}}</option>{{end}}</select>
+{{else if eq .Kind "file"}}<input type="file" name="{{.Name}}"{{if .Required}} required{{end}}>
+{{else}}<input type="text" name="{{.Name}}" value="{{.Value}}"{{if .Size}} size="{{.Size}}"{{end}}{{if .MaxLength}} maxlength="{{.MaxLength}}"{{end}}{{if .Required}} required{{end}}>{{end}}</label>{{if .Hint}}<small>{{.Hint}}</small>{{end}}{{if and (ne .Name "sort") (or (ne .Name "swidth") $.Text)}}<br>{{end}}{{end}}
+{{if and (eq .ActionURL "/album/book_list.html") (ne .Name "sort")}}{{template "album-submit" .}}{{end}}
+{{range .HiddenFields}}<input type="hidden" name="{{.Name}}" value="{{.Value}}">{{end}}
+{{if and (ne .ActionURL "/album/book_list.html") (ne .Name "sort")}}{{template "album-submit" .}}{{end}}</form>{{end}}{{end}}
+{{define "album-confirmation"}}{{with .}}<a href="{{.LinkURL}}">{{.Label}}</a>{{end}}{{end}}
+{{define "album-pager"}}{{with .}}<div class="page">{{.Summary}} {{range .Links}}{{template "album-link" .}} {{end}}{{if .Jump}}{{template "album-form" (albumForm .Jump false)}}{{end}}</div>{{end}}{{end}}
+{{define "album-address"}}<span class="kl-album-address"><input type="text" readonly value="{{.}}" aria-label="相片地址"><button type="button" data-album-copy="{{.}}">点击复制</button></span>{{end}}
+{{define "album-reply"}}<span class="kl-album-reply-meta">{{.Floor}}. {{template "album-link" .Author}} {{.Date}}</span><br>{{.HTML}}{{end}}
+{{define "native-page-body"}}
+<main id="main" class="kl-native-main kl-member-album" data-native-slot="body" data-album-kind="{{.View.Kind}}" data-album-variant="{{.View.Variant}}" data-album-outcome="{{.View.Outcome}}">
+{{$data := .}}{{$v := .View}}
+{{if and $data.TopHTML (ne $v.Kind "PUBLIC_LIST")}}{{$data.TopHTML}}{{end}}
+{{if $data.PasswordGate}}{{if not $data.Text}}<div class="title">{{if or (eq $v.Lang "0") (eq $v.Lang "1")}}温馨提示：{{else}}Tips:{{end}}</div>{{end}}{{else}}{{if $v.Overview}}<div class="title">{{$v.Title}}</div>{{else if eq $v.Kind "REPLIES"}}<div class="subtitle">我要评论</div>{{else if and (ne $v.Kind "PUBLIC_LIST") (ne $v.Kind "CATEGORIES")}}<div class="subtitle">{{$v.Title}}</div>{{end}}{{end}}
+{{if $v.Message}}<div class="tip" role="status" data-album-info="{{$v.Info}}">{{if and $data.PasswordGate (eq $v.Outcome "PASSWORD_REJECTED")}}<b>{{$v.Message}}</b>{{else}}{{$v.Message}}{{end}}</div>{{end}}
+{{if $data.PasswordGate}}
+<div class="{{if $data.Text}}content{{else}}subtitle{{end}}" data-album-password-gate><form name="go" action="{{$v.PasswordPrompt.FormActionURL}}" method="post" accept-charset="utf-8" class="kl-album-form">
+<label>{{$data.PasswordLabels.Password}}:<br><input type="password" name="needpassword" class="txt" value="" autocomplete="off"></label><br>
+{{range $v.PasswordPrompt.HiddenFields}}<input type="hidden" name="{{.Name}}" value="{{.Value}}">{{end}}
+<input type="submit" name="go" class="btn" value="{{$data.PasswordLabels.Confirm}}"></form>
+{{$data.PasswordLabels.CurrentIP}}: {{$v.PasswordPrompt.ClientIP}}<br>{{$data.PasswordLabels.IPAdvice}}{{if $v.PasswordPrompt.ShowDisableHint}}<br>{{$data.PasswordLabels.DisableHint}}{{end}}</div>
+{{else if not $data.Safe}}
+{{with $v.Overview}}
+<div class="subtitle">最新上传</div><div class="content">{{range .Recent}}<a href="{{.Detail.URL}}"><img src="{{.Thumbnail.URL}}" alt="{{.Thumbnail.Alt}}"></a> {{end}}{{if .RecentNull}}没有记录<br>{{end}}</div>
+<div class="subtitle">相册分类</div><div class="content">{{template "album-link" .DefaultCategory}}<br>{{range .Categories}}{{template "album-link" .Link}}<br>{{end}}{{if .CategoriesNull}}还没有建分类。<br>{{end}}</div>
+{{if .Upload}}<div class="btBox"><div class="bt1">{{template "album-link" .Upload}} {{template "album-link" .AddCategory}}</div></div>{{end}}
+<div class="btBox"><div class="bt2">{{template "album-link" .ViewAll}}</div></div>
+{{end}}
+{{with $v.List}}
+{{if .LogoURL}}<div class="logo"><img src="{{.LogoURL}}" alt="LOGO"></div>{{end}}
+{{if $data.IntroductionHTML}}{{$data.IntroductionHTML}}{{end}}
+{{if and $data.TopHTML (eq $v.Kind "PUBLIC_LIST")}}{{$data.TopHTML}}{{end}}
+{{if eq $v.Kind "PUBLIC_LIST"}}<div class="btBox"><div class="bt2">{{if .Search}}{{template "album-form" (albumForm .Search $data.Text)}}{{end}}{{range .Navigation}}{{template "album-link" .}} {{end}}{{template "album-link" .Upload}}</div></div>
+{{else}}{{if .Upload}}<div class="btBox"><div class="bt1">{{template "album-link" .Upload}}</div></div>{{end}}{{if .Search}}<div class="content">{{template "album-form" (albumForm .Search $data.Text)}}</div>{{end}}{{end}}
+{{template "album-pager" .TopPager}}
+{{if and (eq $v.Kind "PUBLIC_LIST") (not $data.Text)}}<div class="kl-album-original-layout" data-original-layout="6*130*0">{{range .Rows}}<span class="kl-album-original-photo"><a href="{{.Detail.URL}}"><img src="{{.Thumbnail.URL}}" alt="{{.Thumbnail.Alt}}"><br>{{.Title}}</a></span>{{end}}</div>
+{{else}}{{range $i, $row := .Rows}}<div class="{{if eq (mod $i 2) 0}}line1{{else}}line2{{end}}">{{.IndexText}}. {{if .Hidden}}[隐藏]{{end}}{{template "album-link" .Detail}}({{.Clicks}}/{{.Replies}})
+{{if $data.Text}}<br><img src="{{.Thumbnail.URL}}" alt="{{.Thumbnail.Alt}}">{{if .Move}} {{template "album-link" .Move}} {{template "album-link" .Edit}} {{template "album-link" .Delete}}{{end}}<br>{{.UploadedAt}}
+{{else}}{{if .Move}} {{template "album-link" .Move}} {{template "album-link" .Edit}} {{template "album-link" .Delete}}{{end}}<br>{{.UploadedAt}}<br>{{range .Images}}{{template "album-address" .URL}}<br><img class="kl-album-list-image" src="{{.URL}}" alt="{{.Alt}}" width="300" height="300"><br>{{end}}{{end}}</div>{{end}}{{end}}
+{{if .RowsNull}}<div class="tip">{{if eq $v.Kind "PUBLIC_LIST"}}暂无记录！{{else}}没有记录{{end}}</div>{{end}}
+{{template "album-pager" .BottomPager}}
+{{if and .Navigation (ne $v.Kind "PUBLIC_LIST")}}<div class="btBox"><div class="bt2">{{range .Navigation}}{{template "album-link" .}} {{end}}</div></div>{{end}}
+{{end}}
+{{with $v.Detail}}
+<div class="content">{{template "album-link" .Author}} 上传于{{.UploadedAt}} {{template "album-link" .AuthorAlbum}} 人气:{{.Clicks}}<br>{{$data.ContentHTML}}{{template "album-pager" .ContentPager}}
+{{range .Images}}<img class="kl-album-full-image" src="{{.URL}}" alt="{{.Alt}}"><br>{{if .Download}}{{template "album-link" .Download}}<br>{{end}}{{if .SetAvatar}}{{template "album-confirmation" .SetAvatar}}{{end}}{{end}}</div>
+<div class="content">{{range .PreviousNext}}{{template "album-link" .}} {{end}}</div>
+<div class="subtitle">我要评论</div><div class="content">{{if .ReplyForm}}{{template "album-form" (albumForm .ReplyForm $data.Text)}}{{else}}<span aria-disabled="true">{{.ReplyPendingReason}}</span>{{end}}</div>
+{{range $i, $reply := $data.DetailReplies}}<div class="{{if eq (mod $i 2) 0}}line1{{else}}line2{{end}}">{{template "album-reply" .}}</div>{{end}}{{if .RepliesNull}}<div class="tip">暂无评论！</div>{{end}}
+{{if .MoreReplies}}<div class="content">{{template "album-link" .MoreReplies}}</div>{{end}}{{if .OwnerLinks}}<div class="btBox"><div class="bt1">{{range .OwnerLinks}}{{template "album-link" .}} {{end}}</div></div>{{end}}
+{{end}}
+{{with $v.Editor}}
+{{if .Upgrade}}<div class="content">{{template "album-link" .Upgrade}}</div>{{end}}
+{{if $data.GeneratedFiles}}<div class="tip">{{range $data.GeneratedFiles}}{{template "album-link" .}}<br>{{end}}</div>{{end}}
+{{if .OriginalDownload}}<div class="content"><img class="kl-album-full-image" src="{{.OriginalDownload.URL}}" alt="PIC"><br><div class="bt1">{{template "album-link" .OriginalDownload}}</div></div>{{end}}
+{{if .NumberForm}}<div class="content">{{template "album-form" (albumForm .NumberForm $data.Text)}}</div>{{end}}
+{{if .Form}}<div class="content">{{template "album-form" (albumForm .Form $data.Text)}}</div>{{end}}
+{{range .UploadAddresses}}<div class="content">{{template "album-address" .}}</div>{{end}}
+{{if .ReviewRequired}}<div class="tip">上传相片需要审核通过后才能显示。</div>{{end}}
+{{if $data.PresetDownloads}}<div class="subtitle">其它格式:</div><div class="content"><div class="bt1">{{range $data.PresetDownloads}}{{template "album-link" .}}<br>{{end}}</div></div>{{end}}
+{{end}}
+{{with $v.Categories}}
+{{if eq $v.Kind "CATEGORIES"}}{{if $v.BackURL}}<div class="subtitle"><a href="{{$v.BackURL}}">[返回源来页]</a><br></div>{{end}}{{end}}
+{{if .Form}}<div class="content">{{template "album-form" (albumForm .Form $data.Text)}}</div>{{end}}
+{{range $i, $row := .Rows}}<div class="{{if eq (mod $i 2) 0}}line1{{else}}line2{{end}}">{{.Order}}|{{.Title}} {{template "album-link" .Edit}} {{template "album-link" .Delete}}</div>{{end}}
+{{if .RowsNull}}<div class="tip">还没有建分类。</div>{{end}}{{if .Clear}}<div class="btBox"><div class="bt1">{{template "album-link" .Clear}}</div></div>{{end}}
+{{end}}
+{{with $v.Replies}}
+<div class="content">{{template "album-form" (albumForm .Form $data.Text)}}</div>{{template "album-pager" .TopPager}}
+{{range $i, $reply := $data.Replies}}<div class="{{if eq (mod $i 2) 0}}line1{{else}}line2{{end}}">{{template "album-reply" .}}</div>{{end}}
+{{if .RowsNull}}<div class="tip">暂无回复记录！</div>{{end}}{{template "album-pager" .BottomPager}}{{if .Navigation}}<div class="btBox"><div class="bt2">{{range .Navigation}}{{template "album-link" .}} {{end}}</div></div>{{end}}
+{{end}}
+{{if $v.Confirmation}}<div class="tip">{{template "album-confirmation" $v.Confirmation}}</div>{{end}}
+{{end}}
+<div class="btBox"><div class="bt2">{{range $v.ReturnLinks}}{{template "album-link" .}} {{end}}</div></div>
+{{if $data.BottomHTML}}{{$data.BottomHTML}}{{end}}
+<span class="kl-album-copy-status" role="status" aria-live="polite"></span>
+<script src="/Template/unified/kelin-member-album.js?v=20261117-original-v1" defer></script>
+</main>{{end}}
+{{define "member-album.html"}}<!doctype html>
+<html lang="{{.Layout.HTMLLang}}" data-kelin-unified="1">
+<head>{{template "native-head" .Layout}}</head>
+<body class="kl-native kl-native-reference">
+{{template "native-header" .Layout}}
+{{template "native-page-body" .}}
+{{template "native-footer" .Layout}}
+</body></html>{{end}}
+

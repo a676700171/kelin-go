@@ -1,0 +1,28 @@
+/* Preserve original flowing forms and skin classes; no card/grid redesign. */
+.kl-member-editors-page .kl-member-editors { overflow-wrap: anywhere; }
+.kl-member-editors-page form { margin: 0; }
+.kl-member-editors-page input:not([type="hidden"]),
+.kl-member-editors-page select,
+.kl-member-editors-page button {
+  box-sizing: border-box;
+  height: 32px;
+  min-height: 32px;
+  width: auto;
+  max-width: 100%;
+  padding: 2px 6px;
+  vertical-align: middle;
+  margin: 1px 0;
+  font: inherit;
+  line-height: normal;
+}
+.kl-member-editors-page input[type="submit"],
+.kl-member-editors-page button { width: auto; min-width: 0; }
+.kl-member-editors-page textarea {
+  box-sizing: border-box;
+  max-width: 100%;
+  min-height: 80px;
+  padding: 3px 6px;
+  font: inherit;
+}
+.kl-member-editors-page img { max-width: 100%; height: auto; vertical-align: middle; }
+.kl-member-editors-page .linkbtn { margin: 0; }

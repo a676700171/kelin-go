@@ -1,0 +1,28 @@
+/* Scoped original form flow; retain the existing skin and line typography. */
+.member-favorite-categories input:not([type="hidden"]),
+.member-favorite-categories select,
+.member-favorite-categories button {
+  box-sizing: border-box;
+  min-height: 32px;
+  width: auto;
+  max-width: 100%;
+  padding: 2px 6px;
+  font: inherit;
+}
+.member-favorite-categories input[type="submit"] {
+  padding: 2px 10px;
+}
+.member-favorite-categories .member-category-confirm {
+  display: inline;
+}
+.member-favorite-categories .member-category-link-button {
+  color: inherit;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  text-decoration: underline;
+}
+.member-favorite-categories .member-category-pending {
+  opacity: .7;
+}
+

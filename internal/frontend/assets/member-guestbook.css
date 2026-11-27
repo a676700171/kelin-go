@@ -1,0 +1,26 @@
+main.kl-native-main.kl-member-guestbook {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0;
+}
+main.kl-native-main.kl-member-guestbook input[type="text"],
+main.kl-native-main.kl-member-guestbook input[type="submit"],
+main.kl-native-main.kl-member-guestbook select {
+  box-sizing: border-box;
+  min-height: 32px;
+  height: 32px;
+  padding: 3px 6px;
+}
+main.kl-native-main.kl-member-guestbook textarea.KL_textarea {
+  box-sizing: border-box;
+  padding: 3px 6px;
+  line-height: 1.35;
+  margin: 0;
+}
+main.kl-native-main.kl-member-guestbook .showpage form {
+  display: inline;
+}
+main.kl-native-main.kl-member-guestbook [data-pending-reason],
+main.kl-native-main.kl-member-guestbook [data-guestbook-source-error] {
+  overflow-wrap: anywhere;
+}

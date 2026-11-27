@@ -1,0 +1,2 @@
+{{define "native_clan.html"}}<!doctype html><html lang="{{.Layout.HTMLLang}}"><head>{{template "native-page-head" .}}{{if .TimerTarget}}<meta http-equiv="refresh" content="{{.TimerSeconds}};url={{.TimerTarget}}">{{end}}</head><body>{{if not .Terminal}}{{template "native-header" .Layout}}{{end}}{{template "native-page-body" .}}{{if not .Terminal}}{{template "native-footer" .Layout}}{{end}}</body></html>{{end}}
+{{define "native-page-body"}}{{.Body}}{{end}}

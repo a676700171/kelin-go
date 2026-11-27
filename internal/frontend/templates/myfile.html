@@ -1,0 +1,75 @@
+{{define "myfile-link"}}
+  {{if .URL}}<a data-myfile-link="{{.Key}}" href="{{.URL}}">{{template "myfile-link-icon" .}}{{.Label}}</a>{{else}}<span data-myfile-link="{{.Key}}" class="kl-myfile-pending" aria-disabled="true" title="{{.PendingReason}}" aria-description="{{.PendingReason}}" data-myfile-state="pending" data-myfile-pending-reason="{{.PendingReason}}">{{template "myfile-link-icon" .}}{{.Label}}</span>{{end}}
+{{end}}
+{{define "myfile-link-icon"}}{{if eq .Key "posts"}}<img class="kl-myfile-menu-icon" src="/Template/default/img/tiezi.png" alt="">{{else if eq .Key "replies"}}<img class="kl-myfile-menu-icon" src="/Template/default/img/huitie.png" alt="">{{else if eq .Key "album"}}<img class="kl-myfile-menu-icon" src="/Template/default/img/img.png" alt="">{{else if eq .Key "friends-feed"}}<img class="kl-myfile-menu-icon" src="/Template/default/img/weibo.png" alt="">{{else if eq .Key "clan"}}<img class="kl-myfile-menu-icon" src="/Template/default/img/jiazu.png" alt="">{{else if eq .Key "guestbook"}}<img class="kl-myfile-menu-icon" src="/Template/default/img/icon_friendsnews.png" alt="">{{else if eq .Key "profile"}}<img class="kl-myfile-menu-icon" src="/Template/default/img/icon_qiandao.png" alt="">{{else if eq .Key "admin-site"}}<span class="kl-myfile-admin-mark" aria-hidden="true">1</span>{{else if eq .Key "admin-super"}}<span class="kl-myfile-admin-mark" aria-hidden="true">A</span>{{else if eq .Key "admin-editor"}}<span class="kl-myfile-admin-mark" aria-hidden="true">3</span>{{else if eq .Key "admin-class"}}<span class="kl-myfile-admin-mark" aria-hidden="true">M</span>{{else if eq .Key "admin-help"}}<img class="kl-myfile-menu-icon" src="/Template/default/img/admin.png" alt="">{{else if eq .Key "logout"}}<img class="kl-myfile-menu-icon" src="/Template/default/img/Logout.png" alt="">{{end}}{{end}}
+{{define "myfile-display-content"}}{{range .Parts}}{{if .Image}}<img class="kl-myfile-display-image" data-myfile-part="image" src="{{.Image.URL}}" alt="{{.Image.Alt}}">{{else}}<span data-myfile-part="text">{{.Text}}</span>{{end}}{{end}}{{end}}
+<!doctype html>
+<html lang="{{.Layout.HTMLLang}}" data-kelin-unified="1">
+<head>{{template "native-head" .Layout}}</head>
+<body class="kl-native kl-native-reference">
+{{template "native-header" .Layout}}
+{{template "myfile-body" .}}
+{{template "native-footer" .Layout}}
+</body>
+</html>
+{{define "native-page-body"}}{{template "myfile-body" .}}{{end}}
+{{define "myfile-body"}}
+<main class="kl-native-main kl-myfile-reference" data-native-slot="body">
+  <section class="kl-myfile myfile kl-myfile-reference" aria-labelledby="myfile-title">
+    {{if .Ready}}{{template "native-breadcrumb" .Layout}}{{end}}
+    <div class="filetop kl-myfile-top">
+      <a class="Home" href="{{.Layout.HomeURL}}" aria-label="{{.Layout.Labels.Home}}"><img src="/Template/default/img/home.png" alt=""></a>
+      <h1 id="myfile-title">{{if .PasswordRequired}}{{.PasswordLabels.Title}}{{else}}{{.Labels.PageTitle}}{{end}}</h1>
+      {{if .Ready}}<button id="myfile-back" class="Back" type="button" aria-label="{{.BackLabel}}"><img src="/Template/default/img/Back.png" alt=""></button>{{else}}<span></span>{{end}}
+    </div>
+    {{if .Ready}}
+    <div class="kl-myfile-user fileuser">
+      {{if .Member.AvatarURL}}<img class="kl-myfile-avatar" src="{{.Member.AvatarURL}}" alt="{{.Member.Nickname}}">{{end}}
+      <div class="r-item"><div class="name"><strong>{{.Member.Nickname}}</strong> <span class="kl-myfile-sex Sex">{{if .SexImageURL}}<img src="{{.SexImageURL}}" alt="{{.Member.Sex}}">{{else}}{{.Member.Sex}}{{end}}</span></div><p>{{.Member.Remark}}</p></div>
+    </div>
+    <nav class="kl-myfile-quick type mb" aria-label="{{.Labels.PageTitle}}">
+      {{range .QuickLinks}}<div>{{if eq .Key "mail"}}{{if .URL}}<a data-myfile-link="{{.Key}}" href="{{.URL}}">{{.Label}}{{if $.ShowMailCount}}<span class="kl-myfile-count Mail">{{$.Member.MessageCount}}</span>{{end}}</a>{{else}}<span data-myfile-link="{{.Key}}" class="kl-myfile-pending" aria-disabled="true" title="{{.PendingReason}}" aria-description="{{.PendingReason}}" data-myfile-state="pending" data-myfile-pending-reason="{{.PendingReason}}">{{.Label}}{{if $.ShowMailCount}}<span class="kl-myfile-count Mail">{{$.Member.MessageCount}}</span>{{end}}</span>{{end}}{{else}}{{template "myfile-link" .}}{{end}}</div>{{end}}
+    </nav>
+    <dl class="kl-myfile-values">
+      <div class="list"><dt>{{.Labels.ID}}</dt><dd class="Output">{{.Member.UserID}}</dd></div>
+      <div class="list"><dt>{{.Labels.Username}}</dt><dd class="Output">{{.Member.Username}}</dd></div>
+      <div class="list"><dt>{{.Labels.Identity}}</dt><dd class="Output">{{if .Member.IdentityImage}}<img class="kl-myfile-display-image" data-myfile-display="identity" src="{{.Member.IdentityImage.URL}}" alt="{{.Member.IdentityImage.Alt}}">{{else}}{{.Member.Identity}}{{end}} {{if .IdentityLink.URL}}<a data-myfile-link="identity" href="{{.IdentityLink.URL}}" aria-label="{{.IdentityLink.Label}}">{{if .Member.IdentityExpiry}}{{.Member.IdentityExpiry}}{{else}}{{.IdentityLink.Label}}{{end}}</a>{{else}}<span data-myfile-link="identity" class="kl-myfile-pending" aria-disabled="true" title="{{.IdentityLink.PendingReason}}" aria-description="{{.IdentityLink.PendingReason}}" data-myfile-state="pending" data-myfile-pending-reason="{{.IdentityLink.PendingReason}}">{{if .Member.IdentityExpiry}}{{.Member.IdentityExpiry}}{{else}}{{.IdentityLink.Label}}{{end}}</span>{{end}}</dd></div>
+      <div class="list"><dt>{{.Labels.Permission}}</dt><dd class="Output">{{.Member.Permission}}</dd></div>
+    </dl>
+    <details id="myfile-money" class="kl-myfile-fold">
+      <summary class="list"><span>{{.Member.MoneyName}}</span><strong class="Output">{{.Member.Money}}</strong></summary>
+      <div class="kl-myfile-links kl-myfile-money-links listcd">{{range .MoneyLinks}}{{template "myfile-link" .}}{{end}}</div>
+    </details>
+    <details id="myfile-rmb" class="kl-myfile-fold">
+      <summary class="list"><span>RMB</span><strong class="Output">{{.Member.RMB}}</strong></summary>
+      <div class="kl-myfile-links listrmb">{{range .RMBLinks}}{{template "myfile-link" .}}{{end}}</div>
+    </details>
+    <dl class="kl-myfile-values">
+      <div class="list"><dt>{{.Labels.Experience}}</dt><dd class="Output">{{.Member.Experience}}</dd></div>
+      <div class="list"><dt>{{.Labels.Level}}</dt><dd class="Output">{{if .Member.LevelContent}}<span data-myfile-content="level">{{template "myfile-display-content" .Member.LevelContent}}</span>{{else if .Member.LevelImage}}<img class="kl-myfile-display-image" data-myfile-display="level" src="{{.Member.LevelImage.URL}}" alt="{{.Member.LevelImage.Alt}}">{{else}}{{.Member.Level}}{{end}}</dd></div>
+      <div class="list"><dt>{{.Labels.Title}}</dt><dd class="Output">{{if .Member.TitleContent}}<span data-myfile-content="title">{{template "myfile-display-content" .Member.TitleContent}}</span>{{else if .Member.TitleImage}}<img class="kl-myfile-display-image" data-myfile-display="title" src="{{.Member.TitleImage.URL}}" alt="{{.Member.TitleImage.Alt}}">{{else}}{{.Member.Title}}{{end}}</dd></div>
+      <div class="list mb"><dt>{{.Labels.Medals}}</dt><dd class="Output">{{range .Medals}}<img class="kl-myfile-medal" src="{{.ImageURL}}" alt="{{.Name}}" title="{{.Name}}">{{end}} {{if .MedalMoreLink}}{{template "myfile-link" .MedalMoreLink}}{{end}} {{template "myfile-link" .MedalManageLink}}</dd></div>
+    </dl>
+    <div class="kl-myfile-activities">
+      {{range .ActivityLinks}}<div class="list">{{template "myfile-link" .}}{{if eq .Key "posts"}}<span class="kl-myfile-count Output">{{$.Member.PostCount}}</span>{{end}}{{if eq .Key "replies"}}<span class="kl-myfile-count Output">{{$.Member.ReplyCount}}</span>{{end}}</div>{{end}}
+    </div>
+    <details id="myfile-other" class="kl-myfile-fold">
+      <summary class="list mb"><img class="kl-myfile-menu-icon" src="/Template/default/img/shezhi.png" alt=""><span>{{.Labels.Other}}</span></summary>
+      <div class="kl-myfile-links listmore">{{range .OtherLinks}}{{template "myfile-link" .}}{{end}}</div>
+    </details>
+    {{if .AdminLinks}}<nav class="kl-myfile-admin" aria-label="{{.Labels.Admin}}">{{range .AdminLinks}}<div class="list">{{template "myfile-link" .}}</div>{{end}}</nav>{{end}}
+    <div class="kl-myfile-logout list">{{template "myfile-link" .LogoutLink}}</div>
+    <script>document.querySelector(".kl-myfile-reference #myfile-back").addEventListener("click",function(){window.history.back();});</script>
+    {{else if .PasswordRequired}}
+    <p class="kl-native-message{{if eq .Outcome "PASSWORD_REQUIRED"}} kl-native-message--info{{end}}" role="alert">{{.PasswordMessage}}</p>
+    <form name="go" action="{{.PasswordPrompt.FormActionURL}}" method="post" accept-charset="utf-8">
+      <div class="kl-native-field"><label for="needpassword">{{.PasswordLabels.Password}}</label><input type="password" id="needpassword" name="needpassword" autocomplete="current-password"></div>
+      {{range .PasswordPrompt.HiddenFields}}<input type="hidden" name="{{.Name}}" value="{{.Value}}">{{end}}
+      <input class="kl-native-button" type="submit" name="go" value="{{.PasswordLabels.Confirm}}">
+    </form>
+    <p class="kl-native-help">{{.PasswordLabels.CurrentIP}}: {{.PasswordPrompt.ClientIP}}<br>{{.PasswordLabels.IPAdvice}}{{if .PasswordPrompt.ShowDisableHint}}<br>{{.PasswordLabels.DisableHint}}{{end}}</p>
+    <div class="kl-native-links"><a href="{{.Layout.HomeURL}}">{{.Layout.Labels.Home}}</a></div>
+    {{else}}<p class="kl-native-message" role="alert">{{.Message}}</p>{{end}}
+  </section>
+</main>
+{{end}}

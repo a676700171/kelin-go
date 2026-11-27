@@ -1,0 +1,10 @@
+/* Restore the original form structure; the selected site CSS supplies its skin. */
+#main.kl-native-search-reference { width: 100%; max-width: none; min-width: 0; margin: 0; padding: 0; overflow-wrap: anywhere; }
+.kl-native-search-reference > .mains { min-width: 0; padding: 0; }
+.kl-native-search-reference #form1 { margin: 0; }
+.kl-native-search-reference .content { min-width: 0; }
+.kl-native-search-reference #key { width: auto; }
+.kl-native-search-reference :is(#key, #type, input.btn[type="submit"]) { box-sizing: border-box; max-width: 100%; height: 32px !important; min-height: 0 !important; }
+.kl-native-search-reference .btn[type="submit"] { width: 100%; }
+.kl-native-search-reference .bt2 { display: flex; }
+.kl-native-search-reference .bt2 > a { flex: 1 1 50%; width: 50%; min-width: 0; height: 32px !important; min-height: 0 !important; }

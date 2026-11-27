@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="{{.Layout.HTMLLang}}" data-kelin-unified="1">
+<head>{{template "native-head" .Layout}}</head>
+<body class="kl-native kl-native-reference">
+{{template "native-header" .Layout}}
+{{template "member-guestbook-body" .}}
+{{template "native-footer" .Layout}}
+</body>
+</html>
+{{define "native-page-body"}}{{template "member-guestbook-body" .}}{{end}}
+{{define "member-guestbook-link"}}{{if .URL}}<a href="{{.URL}}" data-guestbook-operation="{{.Key}}">{{.Label}}</a>{{else}}<span data-guestbook-operation="{{.Key}}" data-pending-reason="{{.PendingReason}}" title="{{.PendingReason}}">{{.Label}} <small>{{.PendingReason}}</small></span>{{end}}{{end}}
+{{define "member-guestbook-body"}}
+<main class="kl-native-main kl-member-guestbook" id="main" data-native-slot="body" data-guestbook-site="{{.Page.SiteID}}" data-guestbook-class="{{.Page.ClassID}}" data-guestbook-target="{{.TargetUserIDText}}" data-guestbook-order="{{.Order}}" data-guestbook-nonce="{{.SourceNonce}}" data-guestbook-page="{{.CurrentPage}}" data-guestbook-list-reached="{{.ListReached}}">
+{{if not .Text}}<div class="subtitle">{{.Title}}</div>{{end}}
+{{if .Denied}}<div class="tip" role="status">{{.Message}}</div>{{else}}
+{{if .Text}}<p align="left">{{end}}
+{{if .PublicError}}<span data-guestbook-source-error="1">{{.PublicError}}</span>{{if .Text}}<br>{{end}}{{end}}
+{{if .Info}}{{if not .Text}}<div class="tip">{{end}}<b role="status">{{.Message}}</b><br>{{if and (eq .Info "OK") .ModerationNotice}}<b>审核后显示！</b><br>{{end}}{{if not .Text}}</div>{{end}}{{end}}
+{{if .PendingReason}}<span data-guestbook-pending="1">{{.PendingReason}}</span>{{if .Text}}<br>{{end}}{{end}}
+{{if .Text}}{{template "member-guestbook-link" .Parent}} {{range .OrderActions}}{{template "member-guestbook-link" .}}{{end}}<br></p>{{else}}<div class="content">{{end}}
+{{if .FormReady}}
+<form name="f" action="{{.Form.ActionURL}}" method="post" accept-charset="utf-8" data-guestbook-form="{{if .Text}}text{{else}}html{{end}}" data-guestbook-source-input="{{.ContentInputName}}" data-guestbook-post-field="{{.ContentPostFieldName}}" data-guestbook-source-nonce="{{.SourceNonce}}">
+{{template "member-guestbook-face" .}}
+{{if .Text}}<input type="text" name="{{.ContentInputName}}" value="" maxlength="300" data-guestbook-content="1"><br>{{else}}<textarea name="content" rows="5" class="KL_textarea" style="width:100%" data-guestbook-content="1"></textarea><br>{{end}}
+{{range .Hidden}}<input type="hidden" name="{{.Name}}" value="{{.Value}}">{{end}}
+<input type="submit" class="btn" {{if .Text}}disabled data-guestbook-bridge-submit="1"{{else}}name="g"{{end}} value="我要留言">
+{{if .Text}}<noscript><span data-pending-reason="native TEXT content bridge needs JavaScript">原文本输入提交需要启用 JavaScript。</span></noscript>{{end}}
+</form>
+{{else}}<span data-guestbook-form-pending="1" data-pending-reason="{{.FormPending}}">{{template "member-guestbook-face" .}} {{.FormPending}}</span>{{end}}
+{{if not .Text}}</div><div class="btBox"><div class="bt2">{{range .OrderActions}}{{if .URL}}<a href="{{.URL}}" data-guestbook-operation="{{.Key}}" {{if or (and (eq .Key "newest") (ne $.Order "1")) (and (eq .Key "earliest") (eq $.Order "1"))}}class="btSelect"{{end}}>{{.Label}}</a> {{else}}{{template "member-guestbook-link" .}} {{end}}{{end}}</div></div>{{end}}
+{{if .Text}}{{with .PagerDisplay}}{{if .TopVisible}}<div data-guestbook-top-pager="1"><a href="{{.TopNextURL}}">下一页</a> <a href="{{.TopPreviousURL}}">上一页</a><br></div>{{end}}{{end}}{{end}}
+{{.ListStart}}
+<div data-guestbook-list="1">
+{{range .Rows}}{{if not $.Text}}<div class="{{if .Alternate}}line2{{else}}line1{{end}}" data-guestbook-entry="1">{{else}}<div data-guestbook-entry="1">{{end}}
+[{{.Number}}楼] [{{template "member-guestbook-link" .Reply}}]{{with .Delete}}[{{template "member-guestbook-link" .}}]{{end}}{{if .Content}}{{.HTML}}{{else}}<span data-guestbook-content-pending="1" data-pending-reason="{{.PendingReason}}">{{.PendingReason}}</span>{{end}}{{if $.Text}}<br>----------<br>{{end}}</div>{{end}}
+{{if .SourceListNil}}{{if .Text}}暂无留言记录！<br>{{else}}<div class="tip" data-guestbook-null-list="1">暂无留言记录！</div>{{end}}{{end}}
+{{range .PendingSlots}}<span data-guestbook-slot="{{.Key}}" data-pending-reason="{{.Reason}}">{{.Reason}}</span>{{end}}
+</div>
+{{.ListEnd}}
+{{with .PagerDisplay}}{{template "member-guestbook-pager" .}}{{end}}
+{{if .FooterLinks}}{{if .Text}}<p align="left">{{template "member-guestbook-link" .Parent}} {{template "member-guestbook-link" .MyFile}}{{range .Tail}}{{if .Break}}<br>{{else if .Link}}{{template "member-guestbook-link" .Link}}{{else}}{{.Text}}{{end}}{{end}}</p>{{else}}<div class="btBox"><div class="bt2">{{template "member-guestbook-link" .Parent}} {{template "member-guestbook-link" .MyFile}}</div></div>{{end}}{{end}}
+<script defer src="{{.ScriptURL}}"></script>
+{{end}}
+</main>
+{{end}}
+{{define "member-guestbook-face"}}{{if .FacePicker.URL}}<a href="{{.FacePicker.URL}}" data-guestbook-operation="face"><img src="{{.FaceURL}}" alt="表情"></a>{{else}}<span data-guestbook-operation="face" data-pending-reason="{{.FacePicker.PendingReason}}"><img src="{{.FaceURL}}" alt="表情"><small>{{.FacePicker.PendingReason}}</small></span>{{end}}{{end}}
+{{define "member-guestbook-pager"}}
+{{if .BottomVisible}}<div data-guestbook-pager="{{.Mode}}" data-guestbook-pager-source="{{.SourceLink}}" data-guestbook-pager-nonce="{{.SourceNonce}}" data-guestbook-pager-page="{{.BottomPage}}" data-guestbook-pager-count="{{.PageCount}}" data-guestbook-pager-total="{{.Total}}" data-guestbook-pager-field="page">
+{{if .LoadMore}}<div id="KL_show_next_list" style="display:none"></div><div class="btBox"><div class="bt1">{{if .PendingReason}}<span id="KL_loadmore" data-pending-reason="{{.PendingReason}}">加载更多({{.BottomPage}}/{{.PageCount}}) {{.PendingReason}}</span>{{else}}<a id="KL_loadmore" href="{{.NextURL}}" data-guestbook-loadmore="1"><span id="KL_show_loadimg"></span> <span id="KL_show_tip">加载更多({{.BottomPage}}/{{.PageCount}})</span></a>{{end}}</div></div>{{end}}
+{{if eq .Mode "grouped"}}<div class="pgs cl"><div class="pg">{{if .BottomPreviousVisible}}<a href="{{.PreviousURL}}" class="prev">&nbsp;&nbsp;</a>{{end}}{{range .Choices}}{{if .Selected}}<strong>{{.Number}}</strong>{{else}}<a href="{{.URL}}">{{.Number}}</a>{{end}}{{end}}<label><input type="text" name="custompage" class="px" size="2" title="输入页码，按回车快速跳转" value="{{.InputPage}}" data-guestbook-custompage="1"><span title="共 {{.PageCount}} 页"> / {{.PageCount}} 页</span></label> <a href="{{.NextURL}}" class="nxt">下一页</a>{{if .PendingReason}}<small data-pending-reason="{{.PendingReason}}">{{.PendingReason}}</small>{{end}}</div></div>{{end}}
+{{if eq .Mode "select"}}<div class="pgs cl"><div class="pg"><a href="{{.PreviousURL}}" class="nxt">上一页</a><a><select class="px" name="lp" data-guestbook-select="1" data-guestbook-select-first="{{.SelectFirst}}" data-guestbook-select-last="{{.SelectLast}}"><option value="{{.BottomPage}}" selected>第{{.BottomPage}}页</option></select></a> <a href="{{.NextURL}}" class="nxt">下一页</a>{{if .PendingReason}}<small data-pending-reason="{{.PendingReason}}">{{.PendingReason}}</small>{{end}}</div></div>{{end}}
+{{if .Classic}}{{if .BottomWrapped}}<div class="btBox"><div class="bt2">{{end}}<a href="{{.NextURL}}">下一页</a> <a href="{{.PreviousURL}}">上一页</a>{{if .BottomWrapped}}</div></div>{{end}}
+<div class="showpage">第 {{.BottomPage}}/{{.PageCount}} 页，共 {{.Total}} 条 <form name="go" method="get" action="/bbs/userguessbook.html" data-guestbook-page-form="1"><input type="text" name="page" value="{{.InputPage}}" {{if .TextForm}}title="输入页码" size="3" maxlength="8"{{else}}style="width:30px" data-role="none"{{end}}>{{range .Hidden}}<input type="hidden" name="{{.Name}}" value="{{.Value}}">{{end}}<input type="submit" name="go" class="urlbtn" value="翻页" data-role="none"></form>{{if .TextForm}}<br>{{end}}</div>{{end}}
+</div>{{end}}
+{{end}}

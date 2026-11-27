@@ -1,0 +1,72 @@
+server:
+  listen: "127.0.0.1:8080"
+  layout_version: "5"
+  diagnostics_listen: ""
+  read_header_timeout: 5s
+  read_timeout: 300s
+  write_timeout: 300s
+  idle_timeout: 60s
+  shutdown_timeout: 10s
+
+mysql:
+  host: "127.0.0.1"
+  port: 3306
+  database: "kelin_example"
+  username: "kelin_example"
+  password_env: "KELIN_MYSQL_PASSWORD"
+  charset: "utf8mb4"
+  collation: "utf8mb4_general_ci"
+  tls: "false"
+  connect_timeout: 3s
+  read_timeout: 5s
+  write_timeout: 5s
+  query_timeout: 5s
+  max_open_connections: 10
+  max_idle_connections: 5
+  connection_max_lifetime: 3m
+
+branding:
+  official_domain: "community.example.invalid"
+
+self_license:
+  state_file: "data/self-license.json"
+  can_issue: false
+  trusted_public_key: ""
+
+legacy:
+  app_settings:
+    InstanceName: "example"
+    KL_DelOnlineTime: "245"
+    KL_PAGE_TOP: ""
+    KL_PAGE_DOWN: ""
+    KL_PAGE_NOTVIP_TOP: ""
+    KL_PAGE_NOTVIP_DOWN: ""
+    KL_CHECKCODE: ""
+    KL_In_Open: "1"
+    KL_Open_Web: "1"
+    KL_CloseWeb_Tip: ""
+    KL_Open_Redirect: "0"
+    KL_GoVersion0: "Opera|SP|CE|QQ|Mini|series"
+    KL_GoVersion1: ""
+    KL_GoVersion4: ""
+    KL_GoVersion3: "Windows NT|MSIE|Firefox"
+    KL_GoVersion2: "Safari|iPhone|ios|Android|Opera|CE|UC|QQ|Phone|Mobile|Mozilla"
+    KL_OpenCache: "0"
+    KL_OpenCacheTime: "1"
+    KL_Kill_None: "0"
+    KL_OrderByNew: "100"
+    KL_CheckBBSCount: "100"
+    KL_CheckBBSreCount: "300"
+    KL_CheckIPTime: "0"
+    KL_LoginTime: "0"
+    KL_SendMSGCount: "500"
+    KL_In: "select|unicode|ascii|exec|insert|delete|master|truncate|declare|drop|create|eval|xp_|sp_|command|update"
+    KL_Filter_All: "card|display|"
+    KL_Allow_IP: ""
+  culture_resource: ""
+  admin_check_code: ""
+  check_ip_time: 0
+  smtp_address: ""
+  smtp_uid: ""
+  smtp_password: ""
+  smtp_email: ""

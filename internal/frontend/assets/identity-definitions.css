@@ -1,0 +1,8 @@
+/* Original four identity-definition pages; no shared style or new card shell. */
+.kl-identity-definitions#main{max-width:720px;padding:0;box-shadow:none}
+.kl-identity-definitions .content{overflow-wrap:anywhere}
+.kl-identity-definitions input[type=text],.kl-identity-definitions input[type=password],.kl-identity-definitions input[type=submit],.kl-identity-definitions button{box-sizing:border-box;min-height:32px;max-width:100%;font:inherit}
+.kl-identity-definitions textarea{width:100%;box-sizing:border-box;font:inherit;resize:vertical}
+.kl-identity-definitions .kl-identity-pending{display:inline-block;overflow-wrap:anywhere}
+.kl-identity-definitions .kl-identity-pending small{display:block;font-size:11px;line-height:1.2}
+.kl-identity-definitions .kl-identity-palette{overflow-x:auto}

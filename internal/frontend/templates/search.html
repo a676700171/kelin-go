@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="{{.Layout.HTMLLang}}" data-kelin-unified="1">
+<head>{{template "native-head" .Layout}}</head>
+<body class="kl-native kl-native-reference">
+  {{template "native-header" .Layout}}
+  {{template "native-page-body" .}}
+  {{template "native-footer" .Layout}}
+</body>
+</html>
+
+{{define "native-page-body"}}
+  <main class="kl-native-main kl-native-search-reference" id="main" data-native-slot="body">
+    <div class="mains">
+      {{if .ShowForm}}
+        <form id="form1" action="{{.SubmitURL}}" method="get" accept-charset="utf-8" aria-labelledby="search-title">
+          <div class="subtitle" id="search-title">{{.Labels.BodyTitle}}</div>
+          <div class="content">
+            <label for="key">{{.Labels.Keyword}}</label><br>
+            <input id="key" type="text" name="key" value=""><br>
+            <label for="type">{{.Labels.Type}}</label><br>
+            <select id="type" name="type">
+              <option value="title" selected>{{.Labels.PostTitle}}</option>
+              <option value="author">{{.Labels.Author}}</option>
+              <option value="pub">{{.Labels.MemberID}}</option>
+              <option value="days">{{.Labels.Days}}</option>
+            </select><br>
+            <input class="btn" type="submit" value="{{.Labels.Submit}}">
+            <input type="hidden" name="action" value="search">
+            <input type="hidden" name="siteid" value="{{.SiteID}}">
+            <input type="hidden" name="classid" value="{{.ClassID}}">
+            <input type="hidden" name="sid" value="{{.SID}}">
+          </div>
+          <div class="btBox"><div class="bt2">
+            <a href="{{.ParentURL}}">{{.Labels.Parent}}</a>
+            <a href="{{.HomeURL}}">{{.Labels.Home}}</a>
+          </div></div>
+        </form>
+      {{else}}
+        <div class="subtitle" id="search-title">{{.Labels.BodyTitle}}</div>
+        <div class="kl-native-message" role="alert">{{.Message}}</div>
+        <div class="btBox"><div class="bt2">
+          <a href="{{.ParentURL}}">{{.Labels.Parent}}</a>
+          <a href="{{.HomeURL}}">{{.Labels.Home}}</a>
+        </div></div>
+      {{end}}
+    </div>
+  </main>
+{{end}}

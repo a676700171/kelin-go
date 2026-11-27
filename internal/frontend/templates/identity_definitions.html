@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="{{.Layout.HTMLLang}}" data-kelin-unified="1">
+<head>{{template "native-head" .Layout}}</head>
+<body class="kl-native kl-native-reference">
+  {{template "native-header" .Layout}}
+  {{template "native-page-body" .}}
+  {{template "native-footer" .Layout}}
+</body>
+</html>
+
+{{define "identity-definitions-link"}}{{if .URL}}<a href="{{.URL}}">{{.Label}}</a>{{else}}<span class="kl-identity-pending" title="{{.PendingReason}}" aria-disabled="true">{{.Label}}<small>{{.PendingReason}}</small></span>{{end}}{{end}}
+
+{{define "identity-definitions-upload"}}
+  {{if .Upload}}<input type="file" name="book_file"{{if .Upload.Accept}} accept="{{.Upload.Accept}}"{{end}}>{{if .Upload.Hint}}<small>{{.Upload.Hint}}</small>{{end}}{{else}}<span class="kl-identity-pending">{{.UploadPendingReason}}</span>{{end}}
+{{end}}
+
+{{define "identity-definitions-form"}}
+<form name="f" action="{{.Form.ActionURL}}" enctype="multipart/form-data" method="post" accept-charset="utf-8" data-identity-form="{{if .ListReady}}add{{else}}modify{{end}}">
+  {{if .ListReady}}
+    <label>{{.Labels.Icon}}:{{template "identity-definitions-upload" .Form}}</label><br>
+    <label>{{.Labels.Name}}:<input type="text" name="subjectname" value="{{.Form.SubjectName}}"></label><br>
+  {{else}}
+    <label>{{.Labels.ModifyName}}:<br><input type="text" name="subjectname" value="{{.Form.SubjectName}}"></label><br>
+    <label>{{.Labels.ModifyIcon}}:{{template "identity-definitions-upload" .Form}}</label><br>
+  {{end}}
+  {{.Labels.Color}}:({{template "identity-definitions-link" .Form.ColorLink}})<br>
+  <label>#<input type="text" name="color" size="6" value="{{.Form.Color}}"></label>{{if .ListReady}}(&#20363;:ff0000){{end}}<br>
+  <label>{{.Labels.MoneyPercent}}:<input type="text" name="addpercent" value="{{.Form.AddPercent}}" size="5"></label>%<br>
+  <label>{{.Labels.ExperiencePercent}}:<input type="text" name="addpercent_exp" value="{{.Form.AddPercentExp}}" size="5"></label>%<br>
+  <label>{{if .ListReady}}{{.Labels.MonthlyRMB}}{{else}}{{.Labels.ModifyRMB}}{{end}}:<br>&#65509;<input type="text" name="ordernum" value="{{.Form.OrderNum}}" size="5"></label><br>
+  {{range .Form.HiddenFields}}<input type="hidden" name="{{.Name}}" value="{{.Value}}">{{end}}
+  <input type="submit" name="g" value="{{if .ListReady}}{{.Labels.Add}}{{else}}{{.Labels.Modify}}{{end}}">
+</form>
+{{end}}
+
+{{define "native-page-body"}}
+<main class="kl-native-main kl-identity-definitions" id="main" data-native-slot="body" data-identity-page="{{.Page}}">
+  {{if or (eq .Page "LIST") (eq .Page "MODIFY")}}<div class="title">{{index .Labels (printf "%s" .Page)}}</div>{{else}}<div class="subtitle">{{index .Labels (printf "%s" .Page)}}</div>{{end}}
+  {{if .ErrorText}}<div role="alert">{{.ErrorText}}</div>{{end}}
+  {{if .Message}}<div class="tip" role="status"><b>{{.Message}}</b></div>{{end}}
+  {{if .INFO}}<div class="tip" role="status"><b>{{if eq .INFO "NULL"}}{{if .ListReady}}{{.Labels.ListNull}}{{else}}{{.Labels.ModifyNull}}{{end}}{{else}}{{index .Labels .INFO}}{{end}}</b>{{if eq .INFO "MODOK"}} {{template "identity-definitions-link" (index .ReturnLinks 0)}}{{end}}</div>{{end}}
+  {{if .SourceLink.URL}}<div class="subtitle">{{template "identity-definitions-link" .SourceLink}}<br></div>{{end}}
+  {{if .PasswordPrompt}}
+    <div class="tip">{{if .PasswordRejected}}<b>{{.PasswordLabels.Rejected}}</b>{{else}}{{.PasswordLabels.Required}}{{end}}</div>
+    <div class="content">
+      <form name="f" action="{{.PasswordPrompt.ActionURL}}" method="post" accept-charset="utf-8" data-identity-password-prompt>
+        <label>{{.PasswordLabels.Password}}:<input type="password" name="needpassword" value="" autocomplete="current-password"></label><br>
+        {{range .PasswordPrompt.HiddenFields}}<input type="hidden" name="{{.Name}}" value="{{.Value}}">{{end}}
+        <input type="submit" name="g" value="{{.PasswordLabels.Confirm}}">
+      </form>
+      {{.PasswordLabels.CurrentIP}}:{{.PasswordPrompt.ClientIP}}<br>{{.PasswordLabels.IPAdvice}}<br>
+      {{if .PasswordPrompt.ShowDisableHint}}{{.PasswordLabels.DisableHint}}{{end}}
+    </div>
+  {{end}}
+  {{if .ListReady}}
+    <div class="content">
+      {{template "identity-definitions-form" .}}
+      <hr><b>{{.Labels.Columns}}</b><br>
+      <span data-identity-row="0">{{.Labels.Ordinary}}</span><br>
+      {{range .List.Rows}}<span data-identity-row="{{.ID}}"><b>{{.ID}}</b>_{{if .Image}}<img src="{{.Image.URL}}" alt="{{.Image.Alt}}">{{else}}{{.Name}}{{end}}_{{.Color}}_{{.AddPercent}}%_{{.AddPercentExp}}%_&#65509;{{.Rank}}.00 [{{template "identity-definitions-link" .Modify}}.{{template "identity-definitions-link" .Delete}}.{{template "identity-definitions-link" .Permission}}]</span><br>{{end}}
+      {{if .List.NoDefinitions}}{{.Labels.Empty}}<br>{{end}}
+    </div>
+    <div class="tip">{{.Labels.Policy}}<br><br>{{.Labels.Relation}}<br><b>{{.Labels.Permission}}</b>:{{.Labels.PermissionTip}}<br>{{.Labels.ColorTip}}&#12304;{{template "identity-definitions-link" .List.Preview}}&#12305;</div>
+    <div class="subtitle">{{.Labels.InfoTitle}}</div>
+    <div class="content">
+      <form name="f" action="{{.List.InfoForm.ActionURL}}" method="post" accept-charset="utf-8" data-identity-form="card_info">
+        <label>{{.Labels.InfoContent}}:<br><textarea name="content" rows="5">{{.List.InfoForm.Content}}</textarea></label><br>
+        {{range .List.InfoForm.HiddenFields}}<input type="hidden" name="{{.Name}}" value="{{.Value}}">{{end}}
+        <input type="submit" name="g" value="{{.Labels.Save}}">
+      </form>
+    </div>
+  {{end}}
+  {{if .ModifyReady}}<div class="content">{{if .Form}}{{template "identity-definitions-form" .}}{{end}}</div>{{end}}
+  {{if .DeleteReady}}<div class="tip">
+    {{with .Confirmation}}<form name="f" action="{{.ActionURL}}" method="post" accept-charset="utf-8" data-identity-delete-confirm>
+      {{range .HiddenFields}}<input type="hidden" name="{{.Name}}" value="{{.Value}}">{{end}}
+      <button type="submit" name="g">{{$.Labels.ConfirmDelete}}</button>
+    </form>{{end}}
+  </div>{{end}}
+  {{if .ColorReady}}<div class="content kl-identity-palette">{{template "identity-definitions-palette" .}}</div>{{end}}
+  <div class="btBox"><div class="{{if or .DeleteReady .ColorReady}}bt1{{else}}bt2{{end}}">{{range .ReturnLinks}}{{template "identity-definitions-link" .}} {{end}}</div></div>
+</main>
+{{end}}

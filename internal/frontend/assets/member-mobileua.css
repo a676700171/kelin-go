@@ -1,0 +1,16 @@
+main.kl-native-main.kl-member-mobileua {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0;
+}
+main.kl-native-main.kl-member-mobileua input[type="text"],
+main.kl-native-main.kl-member-mobileua input[type="submit"],
+main.kl-native-main.kl-member-mobileua select {
+  box-sizing: border-box;
+  min-height: 32px;
+  height: 32px;
+  padding: 3px 6px;
+}
+main.kl-native-main.kl-member-mobileua [data-pending-reason] {
+  overflow-wrap: anywhere;
+}

@@ -1,0 +1,36 @@
+{{define "native-page-head"}}{{template "native-head" .Layout}}{{if .RefreshURL}}<meta http-equiv="refresh" content="{{.Page.RefreshSeconds}};url={{.RefreshURL}}">{{end}}{{end}}
+{{define "native-alipay-wap-entry.html"}}<!doctype html>
+<html lang="{{.Layout.HTMLLang}}" data-kelin-unified="1">
+<head>{{template "native-head" .Layout}}{{if .RefreshURL}}<meta http-equiv="refresh" content="{{.RefreshSeconds}};url={{.RefreshURL}}">{{end}}</head>
+<body class="kl-native kl-native-reference">
+{{template "native-header" .Layout}}
+{{template "native-alipay-wap-entry-body" .}}
+{{template "native-footer" .Layout}}
+</body></html>{{end}}
+{{define "native-page-body"}}{{template "native-alipay-wap-entry-body" .}}{{end}}
+{{define "native-alipay-wap-entry-body"}}
+<main class="kl-native-main kl-native-alipay-wap-entry" id="main" data-native-slot="body">
+<div class="mains">
+<div class="subtitle">&#25903;&#20184;&#23453;&#30005;&#33041;&#29256;&#25903;&#20184;</div>
+<div class="content">
+{{if .Closed}}&#27492;&#25903;&#20184;&#25509;&#21475;&#20851;&#38381;&#20013;&#65292;&#22914;&#26524;&#26377;&#38656;&#35201;&#35831;&#32852;&#31995;&#31449;&#38271;&#24320;&#36890;&#65281;
+{{else if .Form}}&#25105;&#24403;&#21069;&#30340;RMB:&#65509;{{.RMB}}<br>
+<form name="f" action="{{.FormURL}}" method="get" data-alipay-wap-entry-form="recharge">
+{{.AmountLabel}}*:<br>
+<input type="text" class="txt" name="total_fee" value=""><br>
+<input type="hidden" name="action" value="go">
+<input type="hidden" name="siteid" value="{{.SiteID}}">
+<input type="hidden" name="userid" value="{{.UserID}}">
+<input type="hidden" name="r" value="{{.R}}">
+<input type="submit" name="g" class="btn" value="{{.NextLabel}}"><br>
+</form>
+{{else if .Go}}
+{{if .ShowError}}&#38169;&#35823;&#20449;&#24687;:<br>{{.Token}}{{.ERROR}}<br><br>{{end}}
+{{if .ShowPayment}}&#27491;&#22312;&#36827;&#20837;&#25903;&#20184;&#23453;&#25903;&#20184;&#30028;&#38754;&#65292;&#35831;&#31245;&#21518;...<br>&#22914;&#19981;&#33021;&#33258;&#21160;&#36339;&#36716;&#35831;<a href="{{.RefreshURL}}" data-alipay-wap-entry-action="payment">&#28857;&#20987;&#27492;&#36827;&#20837;</a>&#12290;<br><br>{{end}}
+<br><a href="{{.BackURL}}" data-alipay-wap-entry-action="back">{{.BackLabel}}</a>
+{{end}}
+</div>
+<div class="tip" data-alipay-wap-entry-slot="remark">{{.Remark}}</div>
+<div class="bt1"><a href="{{.ParentURL}}" data-alipay-wap-entry-action="parent">{{.ParentLabel}}</a></div>
+</div></main>
+{{end}}

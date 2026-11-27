@@ -1,0 +1,65 @@
+/* Original message layout, scoped to avoid resetting the shared site shell. */
+.kl-member-messages{max-width:720px;width:100%;margin:0 auto;box-sizing:border-box;line-height:30px}
+.kl-member-messages ul,.kl-member-messages li{list-style:none;margin:0;padding:0}
+.kl-member-messages a{text-decoration:none;color:#006cbf}
+.kl-member-messages img{border:none}
+.kl-member-messages .message-nav{background:#30ca71;overflow:hidden}
+.kl-member-messages .message-nav li{float:left;width:33.333%;text-align:center;line-height:32px}
+.kl-member-messages .message-nav li a,.kl-member-messages .message-nav li span{display:block;color:#fff}
+.kl-member-messages .message-nav li.on{background:#24a95c}
+.kl-member-messages .message-list{background:#f8f8f8;overflow:hidden}
+.kl-member-messages .message-list li{padding:0 15px 0 30px;position:relative;overflow:hidden;box-sizing:border-box}
+.kl-member-messages .message-list .Unread{position:absolute;left:0;top:0;bottom:0;width:30px;background:url(/Template/unified/member-message/di.png) no-repeat center;background-size:10px}
+.kl-member-messages .message-list .xinlist{display:block;padding:15px 0;border-bottom:1px solid #cdcdcd;position:relative;overflow:hidden;height:75px;box-sizing:border-box}
+.kl-member-messages .message-list .icon-w{display:block;width:45px;height:45px;border-radius:5px;overflow:hidden;position:absolute;top:15px;left:0}
+.kl-member-messages .message-list .icon-w img{width:100%;height:100%}
+.kl-member-messages .message-list .m-Contents{position:absolute;left:55px;right:0;color:#7c7c7c}
+.kl-member-messages .message-list h2{color:#333;font-size:15px;font-weight:normal;line-height:25px;height:25px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;margin:0}
+.kl-member-messages .message-list .right{float:right;color:#7c7c7c;font-size:12px}
+.kl-member-messages .message-list p{font-size:12px;line-height:25px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;margin:0}
+.kl-member-messages .message-search-form{background:#f8f8f8;height:32px;line-height:32px;display:flex;position:relative;border:none;overflow:hidden;border-bottom:1px solid #ccc;margin:0}
+.kl-member-messages .message-search-input{flex:1;min-width:0;display:block;padding:0 3px;height:32px;font-size:13px;color:#333;margin-right:45px;line-height:30px;background:#f8f8f8;border:0;border-radius:0;box-sizing:border-box}
+.kl-member-messages #message-search-word{text-indent:10px;border:none;background:#f8f8f8}
+.kl-member-messages .message-search-btn,.kl-member-messages .message-search-huifu{width:45px;height:32px;border:0;position:absolute;right:0;top:0;text-align:center;background:url(/Template/unified/member-message/iconfont-search.png) center no-repeat;background-size:25px;border-radius:0;box-sizing:border-box}
+.kl-member-messages .message-search-huifu{background-image:url(/Template/unified/member-message/iconfont-huifu.png)}
+.kl-member-messages .message-reply-form{height:80px;align-items:flex-start}
+.kl-member-messages .message-reply-form textarea{height:80px;line-height:24px;padding:3px;resize:vertical}
+.kl-member-messages .message-top{height:50px;width:100%;position:relative;text-align:center;line-height:25px;font-size:15px;background:#53b856;color:#fff;padding-top:5px;box-sizing:border-box}
+.kl-member-messages .message-top .data{font-size:12px;line-height:15px;margin:0}
+.kl-member-messages .message-top .back,.kl-member-messages .message-top .home{height:50px;width:45px;position:absolute;left:0;top:0;overflow:hidden;background:url(/Template/unified/member-message/iconfont-back.png) center no-repeat;background-size:20px}
+.kl-member-messages .message-top .home{left:auto;right:0;background-image:url(/Template/unified/member-message/iconfont-shuaxin.png)}
+.kl-member-messages .message-top .back a,.kl-member-messages .message-top .home a{display:block;width:100%;height:100%}
+.kl-member-messages .bfff{background:#fff}
+.kl-member-messages .message-chat{position:relative;clear:both;overflow:hidden;padding:10px}
+.kl-member-messages .message-chat .usertx img{width:50px;height:50px;border-radius:50%;display:inline-block}
+.kl-member-messages .message-chat .userlm{position:absolute;left:10px}
+.kl-member-messages .message-chat .userrm{position:absolute;right:10px}
+.kl-member-messages .message-chat .l,.kl-member-messages .message-chat .l2{background:#46c271;line-height:25px;position:relative;color:#29292a;margin:6px 10px 10px 65px;padding:6px 10px;border-radius:5px;overflow-wrap:anywhere;float:left;clear:both;min-width:min(150px,100%);max-width:calc(100% - 85px);font-size:15px;box-sizing:border-box}
+.kl-member-messages .message-chat .l:before,.kl-member-messages .message-chat .l2:before{content:' ';position:absolute;width:0;height:0;left:-14px;top:10px;border:7px solid;border-color:transparent #46c271 transparent transparent}
+.kl-member-messages .message-chat .r{background:#46c271;float:right;line-height:25px;position:relative;color:#fff;margin:6px 60px 10px 10px;padding:6px 10px;border-radius:5px;overflow-wrap:anywhere;clear:both;min-width:min(150px,100%);max-width:calc(100% - 85px);box-sizing:border-box}
+.kl-member-messages .message-chat .r:after{content:' ';position:absolute;width:0;height:0;right:-14px;top:10px;border:7px solid;border-color:transparent transparent transparent #46c271}
+.kl-member-messages .message-chat .date{float:right;font-size:12px;color:#f5f5f5;line-height:20px;padding:2px;width:100%;text-align:right;box-sizing:border-box}
+.kl-member-messages .message-chat .dl{color:#575757}
+.kl-member-messages .content{padding:5px 10px;overflow:hidden}
+.kl-member-messages .content form{display:block}
+.kl-member-messages input[type=text],.kl-member-messages input[type=password]{height:32px;max-width:100%;padding:1px 2px;border-radius:0;box-sizing:border-box}
+.kl-member-messages .content textarea{width:100%;min-height:80px;line-height:24px;border-radius:0;box-sizing:border-box}
+.kl-member-messages input[type=submit],.kl-member-messages button[type=submit]{height:32px;line-height:30px;border-radius:0;box-sizing:border-box}
+.kl-member-messages .btBox{padding:4px 0}
+.kl-member-messages .bt1,.kl-member-messages .bt2{margin:0 10px;overflow:hidden}
+.kl-member-messages .bt1>a,.kl-member-messages .bt1>span,.kl-member-messages .bt1>form{width:100%}
+.kl-member-messages .bt2>a,.kl-member-messages .bt2>span{width:50%}
+.kl-member-messages .bt1>a,.kl-member-messages .bt2>a,.kl-member-messages .bt1>span,.kl-member-messages .bt2>span,.kl-member-messages .urlbtn{float:left;display:block;min-height:32px;line-height:30px;text-align:center;border:1px solid #dbdbdb;background:linear-gradient(#fff,#f1f3f6);color:#555;box-sizing:border-box}
+.kl-member-messages .urlbtn{width:100%;font:inherit}
+.kl-member-messages .bt1>form{margin:0;display:block}
+.kl-member-messages .kl-member-message-pages{padding:0 10px;overflow-wrap:anywhere}
+.kl-member-messages .kl-member-message-pages a{display:inline-block;min-height:32px;padding:0 5px}
+.kl-member-messages [aria-disabled=true]{color:#767676}
+/* A native GET form replaces only the original inline page-jump script. */
+.kl-member-messages .kl-member-message-pagination .pg{max-width:100%}
+.kl-member-messages .kl-member-message-page-jump{display:inline-block;max-width:100%;margin:0;vertical-align:middle}
+.kl-member-messages .kl-member-message-page-jump label{display:inline-block;margin:0}
+.kl-member-messages .kl-member-message-page-jump input[name=page]{width:42px;min-width:0;height:32px;margin:0;vertical-align:middle}
+.kl-member-messages .kl-member-message-mobile-jump{display:inline-flex;align-items:center;max-width:100%;margin:0}
+.kl-member-messages .kl-member-message-mobile-jump input[name=page]{width:30px;min-width:0;height:32px;margin:0}
+.kl-member-messages .kl-member-message-mobile-jump input[type=submit]{width:auto;float:none;margin:0;padding:0 6px}

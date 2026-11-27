@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>修改用户信息</title>
+<link href="/netcss/style.css" rel="stylesheet" type="text/css">
+<link href="{{.CSSURL}}" rel="stylesheet" type="text/css">
+<script src="/netcss/My97DatePicker/WdatePicker.js"></script>
+<script defer src="{{.JSURL}}"></script>
+</head>
+<body class="kl-original-admin-user-modify">
+<form id="form1" name="form1" action="/admin/user-modify.html" method="post" accept-charset="utf-8">
+<input type="hidden" name="siteid" value="{{.SiteID}}">
+<input type="hidden" name="classid" value="{{.ClassID}}">
+<input type="hidden" name="userid" value="{{.Fields.UserID}}">
+<input type="hidden" name="csrf" value="{{.CSRF}}">
+{{if .UpdateMode}}<input type="hidden" name="update" value="{{.UpdateMode}}">{{end}}
+<table width="100%" border="0" cellpadding="0" cellspacing="0">
+<tr><td colspan="4"><table width="100%" border="0" cellpadding="0" cellspacing="0"><tr>
+<td width="12"><img src="/netimages/main_title_01.gif" width="12" height="24" alt=""></td>
+<td width="100%" background="/netimages/main_title_02.gif"><table width="100%" border="0" align="center" cellpadding="0" cellspacing="0"><tr>
+<td width="2%"><div align="center"><img src="/netimages/i08.gif" width="16" height="16" alt=""></div></td>
+<td width="98%" height="24" valign="middle">用户管理 &gt;&gt; 修改用户信息</td>
+</tr></table></td><td width="13"><img src="/netimages/main_title_03.gif" width="13" height="24" alt=""></td>
+</tr></table></td></tr>
+<tr><td valign="top"><table cellspacing="1" cellpadding="3" width="100%" border="0" class="TABLE6"><tbody><tr><td valign="top" align="left"><div class="txt4">
+{{if .Message}}{{if .ShowAlert}}<span hidden data-editor-alert="{{.Message}}"></span>{{else}}<div role="status" class="kl-original-admin-message">{{.Message}}</div>{{end}}{{end}}
+<table class="tableBorder" cellspacing="1" cellpadding="3" width="100%"><tbody>
+<tr><td class="column" colspan="2"><font face="宋体">基本信息 </font></td></tr>
+{{range .Basic}}
+<tr><td class="f" style="width:16%"><label for="{{.Name}}">{{.Label}}</label></td>
+<td {{if eq .Name "ddl_subtype"}}bgcolor="#C0C0C0"{{else}}class="fh3"{{end}}>
+{{template "admin-user-editor-control" .}}{{.Hint}}
+{{if eq .Name "tb_username"}} <input type="button" class="bt" value="修改我的用户名" data-editor-popup="{{$.RenameURL}}">{{end}}
+{{if eq .Name "ddl_right"}}
+<br><b>[00]超级管理员</b>：管理所有网站及所有数据。分正超级管理员(网站ID等于会员ID)和副超级管理员(网站ID不等于会员ID)，权限一样。
+<br><b>[01]站长</b>：管理自己网站内的所有数据，分正站长(网站ID等于会员ID)和副站长(网站ID不等于会员ID)，权限一样。
+<br><b>[03]总编辑</b>：管理自己网站内的所有栏目内容。不包排版，网站设置等，只管理栏目内容。
+<br><b>[04]总版主</b>：管理自己网站内的论坛栏目内容。
+<br><b>[02]普通</b>：某网站下的会员，可设为自定义访问角色或VIP等。
+<br><b>[**]栏目管理员(版主)</b>：只管理设定的栏目内容。此权限需要在修改栏目属性处添加。
+<br><b>提示:只有正的才能分配权限！副的能分配栏目管理员！</b>
+{{end}}
+{{if eq .Name "ddl_subtype"}} 【<a href="{{$.IdentityManagementURL}}" data-editor-popup="{{$.IdentityManagementURL}}">会员身份管理</a>】<br>
+<input id="tb_showIDEndTime" name="tb_showIDEndTime" type="text" value="{{$.Fields.AccessExpiry}}" style="width:200px" readonly>
+<label for="tb_changDate">更改日期：</label><input id="tb_changDate" name="tb_changDate" type="text" value="{{$.Fields.ChangeDate}}" size="20" style="width:105px">
+<img id="imgdate" style="cursor:pointer" src="/netimages/choose.gif" title="选择日期" alt="选择日期" role="button" tabindex="0" data-editor-date="tb_changDate"> (不改留空，正站长永久无期限)
+{{end}}</td></tr>
+{{end}}
+</tbody></table>
+<table class="tableBorder" cellspacing="1" cellpadding="3" width="100%"><tbody>
+<tr><td class="column" colspan="2"><font face="宋体">移动名片 </font></td></tr>
+{{range .Card}}<tr><td class="f" style="width:16%"><label for="{{.Name}}">{{.Label}}</label></td><td class="fh3">{{template "admin-user-editor-control" .}}{{.Hint}}</td></tr>{{end}}
+</tbody></table>
+<table class="tableBorder" cellspacing="1" cellpadding="3" width="100%"><tbody>
+<tr><td class="column" colspan="2"><font face="宋体">其他信息 </font></td></tr>
+{{range .Other}}<tr><td class="f" style="width:16%"><label for="{{.Name}}">{{.Label}}</label></td><td class="fh3">{{template "admin-user-editor-control" .}}{{.Hint}}</td></tr>{{end}}
+<tr><td class="fh3" colspan="2" align="center"><br>&nbsp;<input id="bt_ok" name="bt_ok" type="submit" class="bt" value="  保  存  ">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<input id="bt_return" name="bt_return" type="submit" class="bt" value="  返  回  "><br><br></td></tr>
+</tbody></table>
+</div></td></tr></tbody></table></td></tr>
+<tr><td align="right"></td></tr><tr><td align="center">页面执行时间：{{.ExecutionMilliseconds}}&nbsp;毫秒！</td></tr>
+</table></form>
+</body></html>
+{{define "admin-user-editor-control"}}
+{{if eq .Type "label"}}<span id="{{.Name}}">{{.Value}}</span>
+{{else if eq .Type "select"}}<select id="{{.Name}}" name="{{.Name}}">{{range .Options}}<option value="{{.Value}}"{{if eq .Value $.Value}} selected{{end}}>{{.Label}}</option>{{end}}</select>
+{{else if eq .Type "textarea"}}<textarea id="{{.Name}}" name="{{.Name}}" style="width:{{.Width}}px;height:83px">{{.Value}}</textarea>
+{{else}}<input id="{{.Name}}" name="{{.Name}}" type="{{.Type}}" value="{{.Value}}" style="width:{{.Width}}px"{{if .Readonly}} readonly{{end}}{{if eq .Type "password"}} autocomplete="new-password"{{end}}>{{end}}
+{{end}}

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="{{.Layout.HTMLLang}}" data-kelin-unified="1">
+<head>{{template "native-head" .Layout}}</head>
+<body class="kl-native kl-native-reference">
+{{template "native-header" .Layout}}
+{{template "native-page-body" .}}
+{{template "native-footer" .Layout}}
+</body></html>
+
+{{define "signin-inline"}}{{range .}}{{if .Text}}{{.Text}}{{else if .Image}}<img src="{{.Image.URL}}" alt="{{.Image.Alt}}">{{else if .Break}}<br>{{end}}{{end}}{{end}}
+{{define "signin-profile"}}{{if .}}<a href="{{.URL}}">{{.Label}}</a>{{end}}{{end}}
+{{define "signin-faces"}}<select name="FaceSelect" class="KL_select"><option value="">请选择</option>{{range .}}<option value="{{.Value}}">{{.Label}}</option>{{end}}</select>{{end}}
+{{define "signin-latest"}}{{if .Null}}<div class="tip">暂无签到记录！</div>{{else}}{{range $i,$row:=.Rows}}<div class="{{if eq (modSignin $i 2) 0}}line1{{else}}line2{{end}}">{{template "signin-profile" .Profile}}{{if .Content}}:{{template "signin-inline" .Content}}{{end}}{{if .Streak}} <span class="right">{{.Streak}}天</span>{{end}}</div>{{end}}{{end}}{{end}}
+{{define "signin-today"}}{{if .Null}}<div class="tip">暂无签到记录！</div>{{else}}{{range $i,$row:=.Rows}}<div class="{{if eq (modSignin $i 2) 0}}line1{{else}}line2{{end}}">{{if .Rank}}Top{{.Rank}}.{{end}}{{template "signin-profile" .Profile}}{{if .Date}} <span class="right">{{.Date}}</span>{{end}}</div>{{end}}{{end}}{{end}}
+{{define "signin-hot"}}{{if .Null}}<div class="tip">暂无签到记录！</div>{{else}}{{range $i,$row:=.Rows}}<div class="{{if eq (modSignin $i 2) 0}}line1{{else}}line2{{end}}">{{if .Rank}}Top{{.Rank}}.{{end}}{{template "signin-profile" .Profile}}{{if .Streak}}<span class="right">连续{{.Streak}}天</span>{{end}}</div>{{end}}{{end}}{{end}}
+
+{{define "native-page-body"}}
+<main class="kl-native-main kl-signin" id="main" data-native-slot="body" data-signin-kind="{{.Kind}}" data-signin-outcome="{{.Outcome}}" data-source-version="{{.SourceVersion}}">
+<div class="mains">
+{{if .IsIndex}}
+  {{if .TextBody}}每天签到.<a href="{{.HomeLink.URL}}">{{.HomeLink.Label}}</a><br>{{else}}<div class="subtitle">每天签到 <span class="right"><a href="{{.Home.RulesLink.URL}}">签到规则</a></span></div>{{end}}
+  {{if .Messages}}{{if not .TextBody}}<div class="tip">{{end}}{{range $i,$line:=.Messages}}{{if $i}}<br>{{end}}{{$line}}{{end}}{{if .TextBody}}<br>{{else}}</div>{{end}}{{end}}
+  {{if not .TextBody}}<div class="content">{{end}}您的签到次数：{{.Home.Total}}次<br>您已连续签到：{{.Home.Streak}}天
+  {{if .TextBody}}<br><a href="{{.Home.RulesLink.URL}}">查看签到规则</a><br>{{.Home.Greeting}}{{else}}{{if not .Home.CloseMessage}}<br>{{.Home.Greeting}}{{end}}{{end}}
+  <br><form name="f" action="{{.Home.Form.ActionURL}}" method="post" accept-charset="utf-8" data-signin-form="Signin">
+  {{if .TextBody}}<input type="text" name="content" value=""><br>表情:{{template "signin-faces" .Home.Form.Faces}}{{else}}{{if not .Home.CloseMessage}}<textarea name="content" rows="3" style="width:100%"></textarea><br>表情:{{template "signin-faces" .Home.Form.Faces}}<br>{{end}}{{end}}
+  {{if .TextBody}}<button type="submit">签到</button>{{else}}<input type="submit" name="g" class="btn" value="签到">{{end}}</form><br>
+  {{.Home.Countdown}}{{if .Home.Countdown}}<br>{{end}}{{if .Home.DayStar}}今日签到之星:{{template "signin-profile" .Home.DayStar}}{{else}}今日之星还未产生,快抢签到吧!{{end}}
+  {{if .TextBody}}<br>----------<br>大家的心情<br>{{else}}</div><div class="subtitle">签到列表</div>{{end}}
+  {{template "signin-latest" .Home.Latest}}
+  {{if .TextBody}}<a href="{{.Home.LatestMore.URL}}">{{.Home.LatestMore.Label}}</a><br>----------<br>今日签到之星<br>{{else}}<div class="btBox"><div class="bt1"><a href="{{.Home.LatestMore.URL}}">{{.Home.LatestMore.Label}}</a></div></div><div class="subtitle">今日签到之星</div>{{end}}
+  {{template "signin-today" .Home.Today}}
+  {{if .TextBody}}----------<br>签到风云榜<br>{{else}}<div class="subtitle">签到风云榜</div>{{end}}
+  {{template "signin-hot" .Home.Hot}}
+  {{if not .TextBody}}<div class="btBox"><div class="bt1">{{end}}<a href="{{.Home.HotMore.URL}}">{{.Home.HotMore.Label}}</a>{{if .TextBody}}<br>{{else}}</div></div>{{end}}
+{{else if or .IsNew .IsHot}}
+  {{if .TextBody}}{{.Title}}.[<a href="{{.Back.URL}}">{{.Back.Label}}</a>]<br>----------<br>{{else}}<div class="subtitle">{{.Title}}</div>{{end}}
+  {{range .Messages}}<div class="tip">{{.}}</div>{{end}}
+  {{if .Rows.Null}}<div class="tip">暂无签到记录！</div>{{else}}{{range $i,$row:=.Rows.Rows}}<div class="{{if eq (modSignin $i 2) 0}}line1{{else}}line2{{end}}">
+  {{if $.IsHot}}{{if .Rank}}Top{{.Rank}}.{{end}}{{template "signin-profile" .Profile}}{{if .Streak}}{{if not $.Manager}} {{end}}<span class="right">连续{{.Streak}}天</span>{{end}}
+  {{else}}{{template "signin-profile" .Profile}}{{if .Streak}}({{.Streak}}天){{end}}{{if .Date}} <span class="right">{{.Date}}</span>{{end}}
+  {{if .Delete}}<br>[<a href="{{.Delete.URL}}">{{.Delete.Label}}</a>]{{end}}{{if .Content}}{{if not $.Manager}}<br>{{end}}{{template "signin-inline" .Content}}{{end}}{{end}}</div>{{end}}{{end}}
+  {{if not .TextBody}}<div class="showpage">{{end}}共 {{.Pager.Total}} 条,第 {{.Pager.Page}}/{{.Pager.Pages}}页
+  {{if .Pager.Next}}<a class="urlbtn" href="{{.Pager.Next.URL}}">{{.Pager.Next.Label}}</a>{{end}}{{if .Pager.Previous}}<a class="urlbtn" href="{{.Pager.Previous.URL}}">{{.Pager.Previous.Label}}</a>{{end}}
+  {{if .Pager.Jump}}{{if .TextPager}}<br>{{end}}<form name="f" action="{{.Pager.Jump.ActionURL}}" method="post" accept-charset="utf-8" data-signin-form="page"><input type="text" name="page" size="3">{{if .TextPager}}<button type="submit">跳转</button>{{else}}<input type="submit" name="submit" class="urlbtn" value="跳转">{{end}}</form>{{end}}{{if not .TextBody}}</div>{{end}}
+{{else if .IsRules}}
+  {{if .TextBody}}签到规则.[<a href="{{.Back.URL}}">{{.Back.Label}}</a>]<br>{{else}}<div class="subtitle">签到规则</div><div class="content">{{end}}
+  *首次签到赠送预设的{{.Settings.FirstSigninCoin}}倍币，{{.Settings.FirstSigninExperience}}倍经验<br>
+  *每连续签到一天则递增币、经验，只要您每天坚持签到，那么每天获得的奖励都要比前一天丰厚！<br>*达到上限值后不再递增<br>*每日第一个签到者获得签到之星，展示一天<br>
+  *每日第一个签到者奖励{{.Settings.ALLFirstSigninCoin}}倍币，{{.Settings.ALLFirstSigninExperience}}倍经验<br>*每日第一个签到者赠送勋章<br>*一天只送出一次勋章<br>*所有奖励条件可以叠加
+  {{if .TextBody}}<br>参数设置<br>{{else}}</div><div class="subtitle">参数设置</div><div class="content">{{end}}
+  基础值：{{.Settings.Coin}}币/{{.Settings.Experience}}经验<br>每日递增：{{.Settings.CoinIncrease}}倍币/{{.Settings.ExperienceIncrease}}倍经验<br>递增上限：{{.Settings.ALLCoinIncrease}}天<br>
+  首次签到奖励：{{.Settings.FirstSigninCoin}}倍币/{{.Settings.FirstSigninExperience}}倍经验<br>全站当天首个签到奖励：<br>{{.Settings.ALLFirstSigninCoin}}倍币/{{.Settings.ALLFirstSigninExperience}}倍经验+夜猫勋章一枚{{if .TextBody}}<br>{{else}}</div>{{end}}
+{{else if .IsAdmin}}
+  {{if .TextBody}}系统信息.[<a href="{{.Back.URL}}">{{.Back.Label}}</a>]<br>{{else}}<div class="btBox"><div class="bt1"><a href="{{.Back.URL}}">{{.Back.Label}}</a></div></div>{{end}}
+  {{range .Messages}}{{if not $.TextBody}}<div class="tip">{{end}}{{.}}{{if $.TextBody}}<br>{{else}}</div>{{end}}{{end}}
+  {{if .TextBody}}{{.Title}}<br>{{else}}<div class="subtitle">{{.Title}}</div><div class="content">{{end}}
+  {{if .IsAdminIndex}}<a href="{{.Admin.InfoLink.URL}}">{{.Admin.InfoLink.Label}}</a><br><a href="{{.Admin.CoinLink.URL}}">{{.Admin.CoinLink.Label}}</a><br><a href="{{.Admin.OtherLink.URL}}">{{.Admin.OtherLink.Label}}</a>{{if not .TextBody}}</div><div class="content">温馨提示：web.config配置，1为关闭留言，0为开，没有此参数复制加入。<p>&lt;!--签到功能关闭留言和表情功能，只保留签到功能，以防发非法内容--&gt;<br><b>&lt;add key=&quot;KL_Signin_Close_Message&quot; value=&quot;1&quot;/&gt;</b></p>{{end}}
+  {{else}}<form name="f" action="{{.Admin.Form.ActionURL}}" method="post" accept-charset="utf-8" data-signin-form="{{.Kind}}">
+  {{if .IsInfo}}站点名称：<br><input type="text" name="Sitename" value="{{.Admin.Settings.SiteName}}"><br>表情设置：<br><input type="text" name="face" value="{{.Admin.Settings.Face}}"><br>(格式:说明1|说明2_图片1|图片2)<br>随机显示问候语(" | "分隔)：<br><input type="text" name="Greetings" value="{{.Admin.Settings.Greetings}}"><br><input type="hidden" name="DLLKEY" value="888"><br>
+  {{else if .IsCoin}}奖励币初始值：<br><input type="text" name="coin" value="{{.Admin.Settings.Coin}}"{{if .TextBody}} format="*N"{{end}}><br>奖励经验初始值：<br><input type="text" name="experience" value="{{.Admin.Settings.Experience}}"{{if .TextBody}} format="*N"{{end}}><br>
+  每日送币递增的倍数：<br><input type="text" name="CoinIncrease" value="{{.Admin.Settings.CoinIncrease}}"><br>每日经验递增的倍数：<br><input type="text" name="ExperienceIncrease" value="{{.Admin.Settings.ExperienceIncrease}}"><br>
+  最高递增天数：<br><input type="text" name="ALLCoinIncrease" value="{{.Admin.Settings.ALLCoinIncrease}}"{{if .TextBody}} format="*N"{{end}}><br>首次签到送几倍币：<br><input type="text" name="FirstSigninCoin" value="{{.Admin.Settings.FirstSigninCoin}}"{{if .TextBody}} format="*N"{{end}}><br>
+  首次签到送几倍经验：<br><input type="text" name="FirstSigninExperience" value="{{.Admin.Settings.FirstSigninExperience}}"{{if .TextBody}} format="*N"{{end}}><br>每日第一个签到送几倍币：<br><input type="text" name="ALLFirstSigninCoin" value="{{.Admin.Settings.ALLFirstSigninCoin}}"{{if .TextBody}} format="*N"{{end}}><br>每日第一个签到送几倍经验：<br><input type="text" name="ALLFirstSigninExperience" value="{{.Admin.Settings.ALLFirstSigninExperience}}"{{if .TextBody}} format="*N"{{end}}><br>
+  {{else if .IsOther}}发表心情字数上限：<br><input type="text" name="SigninCap" value="{{.Admin.Settings.SigninCap}}"{{if .TextBody}} format="*N"{{end}}><br>发表心情字数下限：<br><input type="text" name="SigninFloor" value="{{.Admin.Settings.SigninFloor}}"{{if .TextBody}} format="*N"{{end}}><br>首页展示最新签到数量：<br><input type="text" name="NewSigninTop" value="{{.Admin.Settings.NewSigninTop}}"{{if .TextBody}} format="*N"{{end}}><br>首页展示签到排行数量：<br><input type="text" name="StarSigninTop" value="{{.Admin.Settings.StarSigninTop}}"{{if .TextBody}} format="*N"{{end}}><br>{{end}}
+  请输入您的密码<br><input type="password" name="password" value="" autocomplete="current-password"><br><input type="hidden" name="Mod" value="{{.Kind}}">
+  {{if .TextBody}}<button type="submit">提交修改</button>{{else}}<input type="submit" name="submit" value="提交修改">{{end}}</form>{{end}}{{if .TextBody}}<br>----------{{else}}</div>{{end}}
+{{else}}{{if .TextBody}}Signin Error !!!<br>{{range .Messages}}{{.}}<br>{{end}}{{else}}<div class="subtitle">Signin Error !!!</div><div class="content">{{range .Messages}}{{.}}<br>{{end}}</div>{{end}}{{end}}
+{{if .AdminLink}}{{if .TextBody}}<br>【<a href="{{.AdminLink.URL}}">{{.AdminLink.Label}}</a>】{{else}}<div class="btBox"><div class="bt1"><a href="{{.AdminLink.URL}}">{{.AdminLink.Label}}</a></div></div>{{end}}{{end}}
+{{if not .TextBody}}<div class="btBox"><div class="bt2"><a href="{{.Back.URL}}">{{.Back.Label}}</a><a href="{{.HomeLink.URL}}">{{.HomeLink.Label}}</a></div></div>{{end}}
+</div></main>
+{{end}}

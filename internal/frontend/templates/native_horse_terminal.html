@@ -1,0 +1,15 @@
+<!doctype html><html lang="{{.Layout.HTMLLang}}" data-kelin-unified="1"><head>{{template "native-head" .Layout}}</head><body class="kl-native kl-native-reference">{{template "native-header" .Layout}}{{template "native-page-body" .}}{{template "native-footer" .Layout}}</body></html>
+{{define "horse-terminal-link"}}{{if .Link.Bound}}<a href="{{.Link.URL}}">{{.Label}}</a>{{else}}<span aria-disabled="true" data-native-pending="{{.Link.PendingReason}}">{{.Label}}</span>{{end}}{{end}}
+{{define "native-page-body"}}
+<main id="main" class="kl-native-main" data-native-slot="body" data-horse-terminal="{{.Kind}}">
+{{if .Compact}}<div class="kl-native-original-text">{{hrich .Content .PageContext}}
+{{if .Password}}<form method="post" action="{{.Password.ActionURL}}">输入密码:<br/><input type="password" name="needpassword"/><br/><input type="hidden" name="sid" value="{{.SID}}"/><input type="submit" value="{{.ConfirmLabel}}"/></form>{{else}}{{if .Back.PendingReason}} {{template "horse-terminal-link" (hlink .Back .BackLabel)}} {{else if .Back.Bound}} {{template "horse-terminal-link" (hlink .Back .BackLabel)}} {{end}}{{end}}
+<br/>{{template "horse-terminal-link" (hlink .Home .HomeLabel)}}</div>
+{{else}}<div class="subtitle">{{.Tips}}</div><div class="tip">{{hrich .Content .PageContext}}</div>
+{{if .Password}}<div class="content"><form name="go" action="{{.Password.ActionURL}}" method="post">输入密码:<br/><input type="password" name="needpassword" class="txt" value=""/><br/>
+{{range .Password.QueryFields}}<input type="hidden" name="{{.Name}}" value="{{.Value}}"/>{{end}}<input type="hidden" name="sid" value="{{.SID}}"/><input type="submit" name="go" class="btn" value="确定"/></form></div>
+<div class="ipline" style="font-size:12px">&nbsp;&nbsp;当前IP:{{.Password.ClientIP}}，如果老是提示输入密码，看IP是否老是在变。{{if .Password.ShowDisableHint}}(管理员可看：此验证可在web.config中参数KL_WAPAdmin_NeedPassWord设为1关闭。){{end}}</div>
+{{else}}{{if .Back.PendingReason}}<div class="btBox"><div class="bt1">{{template "horse-terminal-link" (hlink .Back .BackLabel)}}</div></div>{{else if .Back.Bound}}<div class="btBox"><div class="bt1">{{template "horse-terminal-link" (hlink .Back .BackLabel)}}</div></div>{{end}}{{end}}
+<div class="btBox"><div class="bt1">{{template "horse-terminal-link" (hlink .Home .HomeLabel)}}</div></div>{{end}}
+</main>
+{{end}}

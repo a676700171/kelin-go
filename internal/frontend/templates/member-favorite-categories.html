@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="{{.Layout.HTMLLang}}" data-kelin-unified="1">
+<head>{{template "native-head" .Layout}}</head>
+<body class="kl-native kl-native-reference">
+{{template "native-header" .Layout}}
+{{template "native-page-body" .}}
+{{template "native-footer" .Layout}}
+</body></html>
+
+{{define "member-category-link"}}{{if .URL}}<a href="{{.URL}}" data-link-key="{{.Key}}">{{.Label}}</a>{{else}}<span class="member-category-pending" aria-disabled="true" title="{{.PendingReason}}" data-link-key="{{.Key}}">{{.Label}}</span>{{end}}{{end}}
+{{define "member-category-hidden"}}{{range .}}<input type="hidden" name="{{.Name}}" value="{{.Value}}">{{end}}{{end}}
+
+{{define "native-page-body"}}
+<main class="mains member-favorite-categories{{if .Text}} member-category-text{{end}}" data-native-slot="body" data-category-kind="{{.Kind}}" data-category-outcome="{{.Outcome}}">
+{{if .Safe}}
+<div class="subtitle">{{.Title}}</div><div class="tip" role="alert">{{.Feedback.Text}}</div><div class="btBox"><div class="bt1">{{template "member-category-link" .Overview}}</div></div>
+{{else}}
+{{if not .Text}}<div class="{{if eq .Kind "DELETE"}}subtitle{{else}}title{{end}}">{{.Title}}</div>{{end}}
+{{if eq .Kind "DELETE"}}
+{{if .ErrorText}}<div class="member-category-error">{{.ErrorText}}</div>{{end}}
+<div class="tip">{{if .Confirmation}}<form action="{{.Confirmation.ActionURL}}" method="post" class="member-category-confirm">{{template "member-category-hidden" .Confirmation.HiddenFields}}<button type="submit" class="member-category-link-button">{{.ConfirmLabel}}</button></form><br>{{end}}{{if .Feedback.Text}}<b>{{.Feedback.Text}}</b><br>{{end}}</div>
+<div class="btBox"><div class="bt1"><a href="{{.Overview.URL}}" data-link-key="{{.Overview.Key}}">返回上级</a></div></div>
+{{else}}
+<div class="tip">{{if .Feedback.Text}}<b>{{.Feedback.Text}}</b><br>{{end}}</div>
+<div class="{{if .Text}}member-category-text-source{{else}}subtitle{{end}}"><a href="{{.SourceReturn.URL}}" data-link-key="{{.SourceReturn.Key}}">[返回源来页]</a><br></div>
+<div class="content">
+{{if .Form}}<form name="f" action="{{if eq .Kind "ADMIN"}}/bbs/myfav_admin.html{{else}}/bbs/myfav_admin_mod.html{{end}}" method="post">
+分类名称:<br><input type="text" name="subjectname" value="{{.Form.SubjectName}}"><br>
+排序号:<br><input type="text" name="ordernum" value="{{.Form.OrderNum}}" size="5">{{if eq .Kind "MODIFY"}}<br>{{end}}
+{{template "member-category-hidden" .Form.HiddenFields}}<input type="submit" name="g" value="{{.Submit}}"></form>{{end}}
+{{if eq .Kind "ADMIN"}}
+{{if .Text}}----------<br>{{else}}<hr>{{end}}排序号|分类名<br>
+{{range .Rows}}<span data-category-row="{{.ID}}">{{.OrderNum}}|{{.SubjectName}}[<a href="{{.Modify.URL}}" data-link-key="{{.Modify.Key}}">修</a>.<a href="{{.Delete.URL}}" data-link-key="{{.Delete.Key}}">删</a>]</span><br>{{end}}
+{{if .RowsNull}}没有建分类，请先添加<br>{{end}}
+{{end}}
+</div>
+{{if .Text}}----------<br>{{end}}
+<div class="btBox"><div class="{{if eq .Kind "ADMIN"}}bt1{{else}}bt2{{end}}">{{if .Clear}}<a href="{{.Clear.URL}}" data-link-key="{{.Clear.Key}}">清空我的分类</a><br>{{end}}<a href="{{.Overview.URL}}" data-link-key="{{.Overview.Key}}">返回上级</a> <a href="{{.Home.URL}}" data-link-key="{{.Home.Key}}">返回首页</a></div></div>
+{{if .ErrorText}}<div class="member-category-error">{{.ErrorText}}</div>{{end}}
+{{end}}{{end}}
+</main>
+{{end}}
+

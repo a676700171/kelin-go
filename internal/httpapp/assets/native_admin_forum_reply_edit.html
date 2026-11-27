@@ -1,0 +1,30 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head id="Head1"><title>{{text "title"}}</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link href="/NetCSS/style.css" rel="stylesheet" type="text/css" /></head>
+<body><form id="form1" method="post" action="{{.Action}}" accept-charset="utf-8" enctype="application/x-www-form-urlencoded">
+<table cellspacing="0" cellpadding="0" width="100%" border="0"><tbody>
+<tr><td colspan="4"><table width="100%" border="0" cellpadding="0" cellspacing="0"><tbody><tr>
+<td width="12"><img src="/NetImages/main_title_01.gif" width="12" height="24" alt="" /></td>
+<td width="100%" background="/NetImages/main_title_02.gif"><table width="100%" border="0" align="center" cellpadding="0" cellspacing="0"><tbody><tr>
+<td width="2%"><div align="center"><img src="/NetImages/i08.gif" width="16" height="16" alt="" /></div></td>
+<td width="98%" height="24" valign="middle">{{text "heading"}}</td></tr></tbody></table></td>
+<td width="13"><img src="/NetImages/main_title_03.gif" width="13" height="24" alt="" /></td>
+</tr></tbody></table></td></tr>
+<tr><td valign="top" align="left"><table class="TABLE6" cellspacing="1" cellpadding="3" width="100%"><tbody>
+<tr><td class="column" colspan="4"><font face="{{text "font"}}">{{text "edit"}}</font></td></tr>
+<tr><td class="f" style="width:16%"><font face="{{text "font"}}"><label for="FreeTextBox1">{{text "content"}}</label></font></td>
+<td colspan="3" class="fh3"><textarea id="FreeTextBox1" name="FreeTextBox1" style="height:274px;width:614px">
+{{.Content}}</textarea></td></tr>
+<tr><td class="fh3" colspan="4" align="center"><br />
+<input type="submit" id="bt_ok" value="{{text "save"}}" style="width:70px" class="bt" />
+&nbsp;&nbsp;&nbsp;&nbsp; &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;
+<input type="submit" id="Button1" value="{{text "return"}}" class="bt" /><br /><br />
+</td></tr></tbody></table></td></tr>
+<tr><td align="center">{{text "runtime"}}{{.LoadTime}}&nbsp;{{text "milliseconds"}}</td></tr>
+</tbody></table>
+{{if .ScopeWarning}}<div role="alert" data-reply-edit-scope-warning="1">{{.ScopeWarning}}</div>{{end}}
+{{if .Message}}<div role="alert" data-reply-edit-saved="{{if .Saved}}true{{else}}false{{end}}">{{.Message}}</div>{{end}}
+<input type="hidden" id="csrf" name="csrf" value="{{.Token}}" />
+<input type="hidden" id="native-reply-edit-action" name="action" value="" disabled="disabled" />
+</form><script type="text/javascript" id="native-admin-forum-reply-edit-script">{{.Script}}</script></body></html>

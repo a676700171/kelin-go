@@ -1,0 +1,4 @@
+.column { background-color:#78ABDE; font-weight:bold; font-size:9pt; }
+#DataGrid1 tbody tr { background-color:#DDEEFF; }
+#DataGrid1 tbody tr.fh { background-color:white; }
+[data-pending], [data-pending-reason] { cursor:pointer; }

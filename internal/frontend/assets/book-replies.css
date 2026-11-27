@@ -1,0 +1,55 @@
+.kl-native .kl-book-replies { min-width: 0; overflow-wrap: anywhere; }
+/* Outer carrier only; the selected .mains skin retains its one background/shadow. */
+.kl-native main.kl-native-main.kl-book-replies--reference { width: 100%; max-width: 720px; min-width: 0; margin: 0 auto; padding: 0; overflow-wrap: anywhere; }
+.kl-book-replies--reference > .mains { width: 100%; min-width: 0; padding: 0; }
+.kl-book-replies section, .kl-book-replies nav, .kl-book-replies form { min-width: 0; max-width: 100%; }
+.kl-replies-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.kl-book-replies--reference .bt4, .kl-book-replies--reference .bt2 { display: flex; flex-wrap: wrap; gap: 0; }
+.kl-book-replies--reference .bt4 > a, .kl-book-replies--reference .bt4 > .kl-replies-pending { flex: 1 1 25%; width: 25%; min-width: 0; min-height: 32px; height: auto; }
+.kl-book-replies--reference .bt2 > a, .kl-book-replies--reference .bt2 > .kl-replies-pending { flex: 1 1 50%; width: 50%; min-width: 0; min-height: 32px; height: auto; }
+.kl-book-replies--reference .bt4 > .kl-replies-pending, .kl-book-replies--reference .bt2 > .kl-replies-pending { text-align: center; }
+.kl-replies-pending { display: inline-block; max-width: 100%; overflow-wrap: anywhere; }
+.kl-replies-pending small { display: block; font-size: 11px; line-height: 1.5; }
+.kl-book-replies--reference #comment-post h3 { margin: 0; padding-top: 5px; }
+.kl-replies-write-notice { margin: 4px 0; }
+.kl-replies-compose { margin: 0; }
+.kl-replies-compose .num { margin: 0 0 4px; }
+.kl-native .kl-replies-compose .KL_textarea { box-sizing: border-box; width: 99%; min-width: 0; max-width: 100%; padding: 4px; color: #999; font: inherit; }
+.kl-replies-compose .gdpl { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.kl-replies-compose .gdpl label { display: inline-flex; align-items: center; gap: 3px; }
+.kl-native .kl-replies-compose .gdpl input[type=checkbox] { width: 14px; height: 14px; min-height: 14px; margin: 0; }
+.kl-replies-compose .gdpl y { font-size: 12px; color: #777; }
+.kl-native .kl-replies-compose .gdpl input[type=submit] { flex: 0 0 auto; width: auto; margin: 0; }
+.kl-native .kl-replies-compose select { box-sizing: border-box; max-width: 100%; height: 28px; padding: 0 4px; font: inherit; }
+.kl-replies-compose .fujian { display: inline-flex; gap: 4px; max-width: 100%; }
+.kl-replies-records, .kl-replies-row { min-width: 0; max-width: 100%; }
+.kl-replies-table { width: 100%; table-layout: fixed; border-collapse: collapse; }
+.kl-replies-avatar-column { width: 50px; padding: 0; vertical-align: top; text-align: center; }
+.kl-native .kl-book-replies .kl-replies-avatar { display: inline-block; width: 50px; height: 50px; max-width: 100%; margin-top: 5px; object-fit: cover; border: 0; border-radius: 50%; }
+.kl-replies-floor { margin: 0; text-align: center; overflow-wrap: anywhere; font-size: 14px; }
+.kl-replies-row-main { min-width: 0; padding-left: 5px; vertical-align: top; }
+.kl-replies-row-heading { min-width: 0; }
+.kl-replies-row-heading .right { float: right; }
+.kl-replies-nickname { min-width: 0; overflow-wrap: anywhere; }
+.kl-native .kl-book-replies .kl-replies-author-icon:not(:where(.Sex)) { max-height: 24px; max-width: 100%; width: auto; height: auto; vertical-align: middle; }
+.kl-replies-author-fields { margin: 0; }
+.kl-replies-author-fields > span { display: inline; margin-right: 8px; white-space: pre-wrap; }
+.kl-replies-content, .kl-replies-fragment { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+.kl-book-replies img { max-width: 100%; height: auto; }
+.kl-replies-content *, .kl-replies-fragment * { max-width: 100%; }
+.kl-replies-content pre, .kl-replies-fragment pre { white-space: pre-wrap; overflow-wrap: anywhere; overflow-x: auto; }
+.kl-replies-content table, .kl-replies-fragment table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; }
+.kl-replies-content td, .kl-replies-content th, .kl-replies-fragment td, .kl-replies-fragment th { overflow-wrap: anywhere; }
+.kl-replies-row-tail { margin: 0; text-align: right; }
+.kl-book-replies--reference .urlbtn { display: inline-flex; align-items: center; max-width: 100%; min-height: 32px; height: auto; }
+.kl-replies-signature { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.kl-replies-pagination { min-width: 0; max-width: 100%; padding: 4px 0; text-align: center; }
+.kl-replies-pagination .pg { display: inline-block; max-width: 100%; }
+.kl-native .kl-book-replies .kl-replies-jump { display: inline-flex; flex-wrap: nowrap; align-items: center; gap: 4px; min-width: 0; max-width: 100%; margin: 0; }
+.kl-native .kl-book-replies input:not([type=hidden]):not([type=checkbox]):not([type=radio]), .kl-native .kl-book-replies button { height: 32px; min-height: 32px; max-width: 100%; padding: 4px 8px; box-sizing: border-box; font: inherit; line-height: 20px; }
+.kl-native .kl-book-replies .kl-replies-jump input[type=number] { flex: 0 1 64px; width: 64px; min-width: 0; margin: 0; }
+.kl-native .kl-book-replies .kl-replies-jump button[type=submit], .kl-native .kl-book-replies .kl-replies-jump input[type=submit] { flex: 0 0 auto; width: auto; margin: 0; }
+.kl-native .kl-book-replies button { white-space: normal; overflow-wrap: anywhere; }
+@media (max-width: 480px) {
+  .kl-replies-row-heading .right { max-width: 100%; }
+}
